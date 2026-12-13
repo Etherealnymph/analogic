@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载 Windows 版 · OpenCircuit EDA</title>
+<link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0f16;color:#ecf3fb;font:15px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark}a{color:#66e3c4;text-decoration:none}a:hover{text-decoration:underline}
+header,main{width:min(94%,840px);margin:auto;padding:0 16px}header,.brand,.actions,.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between;padding-block:24px}.brand{font-size:20px;color:#ecf3fb;font-weight:650;gap:10px}
+article{margin-top:clamp(20px,8vh,84px);padding:clamp(20px,5vw,46px);border-radius:20px;border:1px solid #273749;background:linear-gradient(130deg,#13232d,#101823 67%)}
+small,code{font-family:Consolas,monospace;color:#9eb5c6}small{color:#66e3c4;letter-spacing:.1em}h1{font-size:clamp(27px,4vw,39px);margin:10px 0;line-height:1.28;letter-spacing:-.02em}h2{font-size:18px;margin:0 0 10px}p,li{color:#b1c2d2}
+.actions{margin:28px 0 15px;gap:24px}button,.get{cursor:pointer;border:0;border-radius:9px;background:#62e0bf;color:#081c1c;font:inherit;font-weight:700;padding:13px 22px;display:inline-flex;gap:10px;align-items:center}
+button:hover,.get:hover{background:#98f1d2;text-decoration:none}button:disabled{opacity:.65;cursor:wait}button svg{width:20px;height:20px}.meta{gap:8px 15px;color:#a7bacb;font-size:14px}progress{width:100%;accent-color:#53e5bd;height:8px;margin-top:24px}#status{margin:10px 0 0;font-size:14px;overflow-wrap:anywhere}code{overflow-wrap:anywhere}section{padding:28px 5%}ol{padding-left:1.4em}li{padding:3px 0}details{border-top:1px solid #2b3a48;padding:15px 0;color:#b1c2d2}summary{cursor:pointer}strong{color:#f4f9ff}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><img width="32" height="32" alt="" src="mark.svg">OpenCircuit EDA</a><a href="examples.html">浏览经典电路 ↗</a></header>
+<main>
+<article>
+<small>WINDOWS &nbsp; / &nbsp; x64 &nbsp; · &nbsp; v3.1.2</small>
+<h1>OpenCircuit EDA 桌面版</h1>
+<p>在电脑上编辑原理图、运行 ngspice 仿真，离线使用 131 个 CircuitJS 电路和 4 个测试台。程序自带运行环境，无需安装 Node.js。</p>
+<div class="actions">
+<button id="get" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>下载 Windows 版</span></button>
+<a href="characterize.html">直接在线仿真 →</a>
+</div>
+<div class="meta"><span>64 位便携版</span><span>EXE · 102.2 MiB</span><span>未签名</span></div>
+<progress id="progress" hidden max="100" aria-label="下载进度"></progress>
+<p id="status" role="status">下载完成后会自动核对 SHA-256，校验通过后保存一个 EXE 文件。</p>
+<a class="get" hidden id="save">再次保存 EXE</a>
+<noscript>请启用 JavaScript 后下载。</noscript>
+</article>
+<section>
+<h2>第一次使用</h2>
+<ol>
+<li>双击 <strong>OpenCircuit-EDA-3.1.2-Windows-x64.exe</strong>。便携版首次启动需要解压，请等待主窗口出现。</li>
+<li>首页可查看器件曲线。点击顶部的 <strong>电路工作台</strong> 编辑网表，或点击 <strong>经典电路</strong> 打开演示库。</li>
+<li>无工艺库时默认使用通用 MOS 示例。使用 RF018 时，请点 <strong>载入模型</strong>，选择已获授权的模型目录。下载包不含该工艺库。</li>
+</ol>
+<details><summary>查看文件校验值与版本说明</summary>
+<p>SHA-256<br><code>361d3dd3b41c1a753859d7a3870d6388f3408b9c726c577df637afbffa802d48</code></p><p>打开 PowerShell，在下载文件夹运行 <code>Get-FileHash .\OpenCircuit-EDA-3.1.2-Windows-x64.exe</code>，即可核对上面的校验值。浏览器和桌面版分别保存工程，切换环境可使用工程导出和导入。</p></details>
+</section></main>
+<script>
+'use strict';
+const info={"name":"OpenCircuit-EDA-3.1.2-Windows-x64.exe","bytes":107195461,"hash":"361d3dd3b41c1a753859d7a3870d6388f3408b9c726c577df637afbffa802d48","files":[{"url":"windows/3.1.2-361d3dd3b41c-01.bin","bytes":41943040},{"url":"windows/3.1.2-361d3dd3b41c-02.bin","bytes":41943040},{"url":"windows/3.1.2-361d3dd3b41c-03.bin","bytes":23309381}]};
+const button=document.querySelector('#get'), msg=document.querySelector('#status'), meter=document.querySelector('#progress'), save=document.querySelector('#save');
+async function download(){
+  button.disabled=true;
+  meter.hidden=false;
+  meter.value=0;
+  const stop=new AbortController();
+  let timer;
+  function resetTimer(){clearTimeout(timer);timer=setTimeout(()=>stop.abort(),90000)}
+  try{
+    const data=new Uint8Array(info.bytes);
+    let count=0;
+    msg.textContent='正在连接下载服务…';
+    for(const part of info.files){
+      resetTimer();
+      const r=await fetch(part.url,{signal:stop.signal});
+      if(!r.ok)throw Error('下载请求失败，HTTP '+r.status);
+      const reader=r.body.getReader();
+      let n=0;
+      for(;;){
+        const {value,done}=await reader.read();
+        if(done)break;
+        resetTimer();
+        if(n+value.length>part.bytes)throw Error('文件大小不符');
+        data.set(value,count);n+=value.length;count+=value.length;
+        meter.value=100*count/info.bytes;
+        msg.textContent='已接收 '+(count/1048576).toFixed(1)+' / 102.2 MiB';
+      }
+      if(n!==part.bytes)throw Error('文件不完整');
+    }
+    clearTimeout(timer);
+    msg.textContent='正在核对文件…';
+    const digest=await crypto.subtle.digest('SHA-256',data);
+    const hash=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+    if(hash!==info.hash)throw Error('SHA-256 校验失败');
+    save.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
+    save.download=info.name;
+    button.hidden=true;
+    save.hidden=false;
+    msg.textContent='校验通过。请在浏览器下载列表查看文件，如未开始保存，可点击下方按钮。';
+    save.click();
+  }catch(e){
+    stop.abort();
+    msg.textContent=(e.name==='AbortError'?'下载超时':e.message)+'。请检查网络后重试。';
+    button.querySelector('span').textContent='重新下载';
+    button.disabled=false;
+    meter.hidden=true;
+  }finally{clearTimeout(timer)}
+}
+if(location.protocol==='file:' || !window.crypto?.subtle){
+  button.disabled=true;
+  msg.textContent='请从部署后的 HTTPS 站点进入下载页，或使用本机预览服务显示的地址打开。';
+}else button.onclick=download;
+</script>
+</body></html>

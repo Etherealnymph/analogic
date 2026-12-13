@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CircuitJS 经典电路 · OpenCircuit EDA</title>
+<link rel="icon" href="./mark.svg">
+  <script type="module" crossorigin src="./assets/examples-R1UoycdW.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/navigation-wpfLPBye.js">
+  <link rel="modulepreload" crossorigin href="./assets/studio-icons-DT__OmqT.js">
+  <link rel="stylesheet" crossorigin href="./assets/navigation-D8nE0v2s.css">
+  <link rel="stylesheet" crossorigin href="./assets/studio-icons-B9Pv2s_v.css">
+  <link rel="stylesheet" crossorigin href="./assets/examples-CKR_eZPp.css">
+<script>
+if (location.protocol==='file:') document.addEventListener('DOMContentLoaded',()=>{
+ document.body.innerHTML='<main style="max-width:640px;margin:10vh auto;padding:30px;font:16px/1.9 system-ui;color:#cfe7f4;background:#102438;border-radius:15px"><h1>OpenCircuit EDA</h1><p>网页版需要通过 HTTP 或 HTTPS 打开。请从已部署的站点首页进入，或启动本机预览服务，使用终端显示的地址。</p><p>已下载桌面版时，直接双击 OpenCircuit EDA 即可。</p></main>';
+ document.body.style.cssText='display:block;overflow:auto;background:#0a0f16';
+});
+</script></head>
+<body class="examples">
+<header class="oc-shell">
+  <a class="oc-brand" href="./index.html" aria-label="OpenCircuit EDA 首页">
+    <img src="./mark.svg" width="30" height="30" alt="">OpenCircuit <b>EDA</b></a>
+    <nav aria-label="主导航"><a href="./index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>首页</a><a href="./characterize.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3V21H21M6 17C13 17 15 14 20 4M6 17Q14 17 20 11"/></svg>器件表征</a><a href="./workbench.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H6L9 3L14 21L17 12H22"/></svg>电路工作台</a><a href="./classic.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H9V9H3ZM15 15H21V21H15ZM9 6H18V15M6 9V18H11"/></svg>原理图编辑器</a><a href="./examples.html" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H10V11H3ZM14 4H21V11H14ZM3 15H10V21H3ZM14 15H21V21H14Z"/></svg>经典电路</a></nav>
+  <div class="utilities"><button id="wide" title="展开仿真画布"><i data-i="expand"></i></button></div>
+</header>
+<div class="demo-layout">
+  <aside id="catalog">
+    <h2>演示电路 <small id="count"></small></h2>
+    <input type="search" id="query" placeholder="搜索名称或观察内容…" aria-label="搜索电路">
+    <select id="category" aria-label="分类"></select>
+    <div id="list"></div>
+  </aside>
+  <main>
+    <section class="title-row">
+      <div><div class="title"><h1 id="title"></h1><span id="analysis"></span></div><p id="summary"></p></div>
+      <div class="actions">
+        <button id="previous" aria-label="上一个" title="上一个">←</button>
+        <button id="next" aria-label="下一个" title="下一个">→</button>
+        <button id="open"></button>
+      </div>
+    </section>
+    <div class="panel simulator" id="simulator"></div>
+  </main>
+</div>
+<footer><span id="engine"><b></b> 本机运行</span><span id="status" role="status"></span><button id="source">原始文件</button><button id="credits">关于 CircuitJS</button></footer>
+<dialog id="modal"><div class="modal-head"><h2>CircuitJS</h2><button id="close" aria-label="关闭"><i data-i="close"></i></button></div><div id="body"></div></dialog>
+
+</body></html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="切换阶跃响应、开环增益和共模扫描，对照五个工艺角的仿真波形。在下方选择电压与温度查看每组指标。" name="description"/>
+<title>Cadence 桥接工具箱 · Bridge Lab</title><link href="../../portal/mark.svg" rel="icon"/>
+<link href="web.css" rel="stylesheet"/>
+<script defer="" src="waveforms.js"></script>
+<script defer="" src="web.js"></script>
+</head>
+<body>
+<header>
+<div class="wrap top">
+<a class="brand" href="#home"><span aria-hidden="true" class="mark"><i></i><i></i><i></i><i></i><i></i></span>Bridge Lab</a>
+<nav aria-label="主要导航">
+<a href="#performance">性能实测</a><a href="#results">PVT 数据</a>
+</nav>
+<a class="toplink" href="../../index.html">← AnalogIC</a>
+</div>
+</header>
+<main id="home">
+<div class="wrap">
+<section class="hero">
+<div class="lead">
+<p class="eyebrow"><i></i> WINDOWS   /   VMWARE   /   IC618</p>
+<h1>Cadence<br/><span>仿真结果</span></h1>
+<p class="desc">切换阶跃响应、开环增益和共模扫描，对照五个工艺角的仿真波形。在下方选择电压与温度查看每组指标。</p>
+<div class="actions">
+<a class="primary" href="report/web.html">阅读仿真报告 →</a>
+<a class="secondary" href="#results">查看 PVT 数据 ↓</a>
+</div>
+<p class="fine">IC618  ·  Spectre  ·  45 组 PVT 工况</p>
+</div>
+<div class="scope">
+<div class="scope-head"><span><i></i> Spectre 波形</span><small>1.80 V   /   27 °C</small></div>
+<div aria-label="波形类型" class="scope-tabs" id="modes" role="group">
+<button aria-pressed="true" data-mode="step">阶跃响应</button><button aria-pressed="false" data-mode="ac">开环增益</button><button aria-pressed="false" data-mode="icmr">共模扫描</button>
+</div>
+<div class="graph">
+<canvas aria-label="五工艺角的差分阶跃响应。左右方向键可逐点查看。" id="chart" tabindex="0"></canvas>
+<output hidden="" id="readout"></output>
+</div>
+<div aria-label="选择要显示的工艺角" id="legend" role="group"></div>
+</div>
+</section>
+<section aria-label="项目验证范围" class="overview">
+<div><strong>685</strong><span>原生波形逐文件比对</span></div>
+<div><strong>45</strong><span>运放 PVT 工况</span></div>
+<div><strong>5</strong><span>MOS 工艺角</span></div>
+<div><strong>2</strong><span>通过 LVS 的版图子单元</span></div>
+</section><section class="section" id="results">
+<p class="eyebrow">PROJECT DATA   /   2026.11.28</p>
+<h2>五工艺角的运放仿真数据</h2>
+<p class="intro">以下为 IC618 上的 Spectre 18.1.0.077 仿真，工艺为 TSMC RF018，每端负载 10 pF。切换电源，选择表中任一工况查看详细指标。</p>
+<div class="pvt-head">
+<div aria-label="电源电压" class="rail" id="rails" role="group">
+<button aria-pressed="false" data-rail="1.62">1.62 V</button><button aria-pressed="true" data-rail="1.8">1.80 V</button><button aria-pressed="false" data-rail="1.98">1.98 V</button>
+</div>
+<output aria-live="polite" id="score"></output>
+</div>
+<div class="matrix">
+<div>
+<div class="matrix-label">输入共模范围 ICMR   ·   目标 &gt; 0.80 V</div>
+<div id="grid"></div>
+</div>
+<div aria-live="polite" id="case"></div>
+</div>
+<p class="caption">共 34 / 45 组通过全部表列条件。11 组未达标工况都出现在 1.62 V，限制项为输入共模范围。表中红色表示未达到严格大于 0.80 V 的条件。</p>
+<div class="links">
+<a href="report/web.html">查看七页仿真报告 →</a><a download="" href="data/pvt.csv">运放完整指标 ↓</a><a download="" href="data/compliance.csv">逐项判定 ↓</a><a download="" href="data/reference_by_corner.csv">电流基准 ↓</a>
+<a download="" href="data/ldo_summary.csv">LDO ↓</a><a download="" href="data/dac_summary.csv">DAC ↓</a><a download="" href="data/adc_summary.csv">ADC ↓</a><a download="" href="data/pll_native_summary.csv">PLL ↓</a>
+</div>
+</section>
+
+<section class="section" id="performance">
+<p class="eyebrow">PERFORMANCE</p>
+<h2>同一份波形，读两次要多久？</h2>
+<p class="intro">对比 virtuoso-bridge-lite 1.0.0 的解析逻辑和新版读取器。首次读取包含解析与缓存构建，重复读取复用同一进程中已解析的只读数组。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>原始 PSF ASCII</th><th>原读取器</th><th>新版首次</th><th>首次加速</th><th>缓存命中</th><th>重复读取加速</th></tr></thead>
+<tbody>
+<tr><td>ADC 正弦 · 46.01 MB</td><td>4,554.38 ms</td><td>1,696.65 ms</td><td>2.68×</td><td>0.174 ms</td><td><strong>26,123×</strong></td></tr>
+<tr><td>运放阶跃 · 1.88 MB</td><td>201.59 ms</td><td>64.28 ms</td><td>3.14×</td><td>0.181 ms</td><td><strong>1,115×</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption">Windows · Python 3.13.11 · NumPy 2.2.6。每项测 3 轮取中位数，每轮连续读缓存 1,000 次取平均。原读取器每次重新解析。加速比只计本地读取，SSH 传输与 Spectre 求解时间另计。</p>
+
+</section>
+
+
+</div>
+</main>
+<footer><div class="wrap"><span>Bridge Lab   /   Cadence 工具箱</span><a href="#home">返回顶部 ↑</a></div></footer>
+</body>
+</html>
