@@ -1,0 +1,6 @@
+# GitHub Pages site only. Keep the local workspace and library data private.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/pages/

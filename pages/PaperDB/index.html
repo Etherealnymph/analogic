@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperDB 论文库 · AnalogIC</title>
+<link rel="icon" href="../portal/mark.svg"><link rel="stylesheet" href="../portal/site.css">
+<link rel="stylesheet" href="../portal/library.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<script src="../portal/art.js" defer></script><script src="data.js" defer></script><script src="../portal/library.js" defer></script>
+</head><body>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="40" height="40" alt=""><b>Analog<span>IC</span></b></a>
+<div class="tools"><button id="theme" class="icon-btn" title="切换主题" aria-label="切换主题"><i data-i="moon"></i><i data-i="sun"></i></button><a class="to-web" href="../index.html#projects"><i data-i="left"></i> 返回工程</a></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><div id="icon"></div><div><h1>PaperDB 论文库</h1><p>按标题、作者或 DOI 检索题录。正文状态对应本机 PaperDB，部分条目为整场会议合订本。</p></div></div>
+<form id="filter" class="browser">
+<div class="searchline"><label class="field"><i data-i="search"></i><input type="search" id="q" aria-label="搜索" autocomplete="off"></label><button type="reset" class="clear">重置</button></div>
+<div id="facets" class="searchline"></div></form>
+<div class="line"><strong id="result" role="status"></strong><span id="edition"></span></div>
+<section id="matches"></section>
+<div id="pages" class="pagination"></div>
+</main>
+<footer><div class="wrap"><a href="../index.html">← AnalogIC</a><a href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站 ↗</a><a href="#">回到顶部 ↑</a></div></footer>
+</body></html>

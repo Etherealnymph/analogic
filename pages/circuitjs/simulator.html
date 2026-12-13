@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CircuitJS · AnalogIC</title><link rel="icon" href="../portal/mark.svg">
+<style>*{box-sizing:border-box}body{display:flex;flex-direction:column;height:100dvh;margin:0;background:#102943;color:#faf7ef;font:14px/1.5 "Microsoft YaHei",sans-serif}header{padding:10px 16px;display:flex;align-items:center;gap:20px}a{color:inherit;text-decoration:none;white-space:nowrap}a:hover{text-decoration:underline}b{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}small{font-size:12px;color:#cadfef}iframe{width:100%;border:0;flex:1;background:white}@media(max-width:620px){header{gap:10px;font-size:13px}small{display:none}}</style>
+<script src="lessons.js"></script></head>
+<body><header><a href="index.html">← 电路库</a><b id="name"></b><small><a href="about.html" target="_blank">CircuitJS 授权与源码 ↗</a></small><a href="../index.html">AnalogIC</a></header>
+<iframe id="sim" title="CircuitJS 电路模拟器" allowfullscreen></iframe>
+<script>
+const requested=new URLSearchParams(location.search).get('id');
+const key=Object.hasOwn(LESSONS,requested)?requested:Object.keys(LESSONS)[0];
+document.title=LESSONS[key][0]+' · CircuitJS';
+document.getElementById('name').textContent=LESSONS[key][0];
+document.getElementById('sim').src='circuitjs.html?id='+encodeURIComponent(key)+'&lang=zh';
+</script></body></html>

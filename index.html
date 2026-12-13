@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-root="pages/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="模拟 IC 工程、Cadence 前仿真报告、电路图与论文检索、CircuitJS 在线实验。">
+<title>AnalogIC · 观澜模拟集成电路</title>
+<link rel="icon" href="pages/portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="pages/portal/site.css">
+<script defer src="pages/portal/art.js"></script>
+<script defer src="pages/portal/projects.js"></script>
+<script defer src="pages/portal/home.js"></script>
+<script defer src="pages/portal/catalog.js"></script>
+<script defer src="pages/portal/files.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#projects">跳到工程导航</a>
+<header><div class="wrap bar">
+<a class="logo" href="#top"><img src="pages/portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航">
+<a href="#top" class="active">首页</a><a href="#projects">工程导航</a><a href="#files">文件索引</a><a href="#related">关联项目</a>
+</nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="wrap stage">
+<div class="copy">
+<div class="eyebrow"><span></span> GUANLAN <b>/</b> ANALOG IC LAB</div>
+<h1 id="title">模拟集成电路<span class="seal" aria-hidden="true">观澜</span></h1>
+<p>查找电路原图，检索芯片论文，在线运行电路实验。</p>
+<div class="actions"><a class="primary" href="#projects">浏览工程 <i data-i="down"></i></a><a href="pages/pre-simulation/Cadence前仿真总报告.pdf" target="_blank" rel="noopener"><i data-i="report"></i> 前仿真总报告</a></div>
+<div class="runtime" id="runtime" title="起点为北京时间 2026 年 12 月 14 日 00:00"><i data-i="pulse"></i><span id="elapsed-label">运行时间</span><time id="elapsed" role="timer"></time><small>北京时间</small></div>
+</div>
+<div id="ocean" aria-hidden="true"></div>
+</div>
+</section>
+<div class="wrap">
+<section class="block" id="projects">
+<div class="section-head"><h2><i data-i="grid"></i>工程导航</h2>
+<div class="tabs" id="filters" role="group" aria-label="按用途筛选">
+<button aria-pressed="true">全部</button><button aria-pressed="false">电路设计</button><button aria-pressed="false">文献资料</button><button aria-pressed="false">开发工具</button>
+</div></div>
+<div class="cards" id="cards"></div>
+<noscript>启用 JavaScript 后可以浏览完整文件目录。<a href="pages/pre-simulation/index.html">前仿真</a> / <a href="pages/cadence-bridge-v2/index.html">Bridge v2</a> / <a href="pages/reading/index.html">资料目录</a> / <a href="pages/PaperDB/index.html">PaperDB</a> / <a href="pages/circuit-reference/index.html">电路参考</a></noscript>
+</section>
+<section class="block" id="files">
+<div class="section-head"><h2><i data-i="folder"></i>文件索引</h2><div class="meta"><span id="totals"></span></div></div>
+<div class="browser">
+<div class="searchline">
+<label class="field"><i data-i="search"></i><input type="search" id="query" placeholder="搜索报告、原图和数据文件" aria-label="搜索文件和目录" autocomplete="off" spellcheck="false"></label>
+<select id="scope" aria-label="搜索范围"><option value="0">全部目录</option></select>
+<select id="kind" aria-label="文件类型"><option value="">全部类型</option><option value="doc">文档与论文</option><option value="circuit">电路与网表</option><option value="image">图片与原理图</option><option value="table">数据与波形</option><option value="code">代码与脚本</option><option value="html">网页</option><option value="zip">压缩包</option><option value="other">其他文件</option></select>
+</div>
+<div class="location"><div id="crumbs"></div><span id="count" aria-live="polite"></span></div>
+<div id="list" aria-label="文件列表"><p class="waiting">正在读取文件索引…</p></div>
+<div id="pages" class="pagination"></div>
+</div>
+</section>
+<section class="block" id="related"><div class="section-head"><h2><i data-i="wave"></i>观澜的其他项目</h2>
+<a class="more" target="_blank" rel="noreferrer" href="https://etherealnymph.github.io/web-projects/index.html">去主站看看 <i data-i="external"></i></a></div>
+<div class="related" id="related-items"></div></section>
+</div>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top"><img src="pages/portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><a href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站 ↗</a><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+</body></html>
