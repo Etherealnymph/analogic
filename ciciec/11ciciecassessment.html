@@ -1,0 +1,1015 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赛题难度与获奖评估 · 第十一届集创赛</title>
+<style>
+:root{--ink:#182e43;--muted:#466076;--line:#d2dee5;--accent:#0b6270;--wash:#ecf5f5;--paper:#fff;--surface:#f6f9fb}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--surface);margin:auto;max-width:1250px;font:16px/1.78 system-ui,"Microsoft YaHei",sans-serif;padding:24px clamp(16px,3vw,40px) 90px;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}header,footer{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+h1,h2,h3,h4{line-height:1.45;scroll-margin-top:22px}h1{font-size:clamp(26px,4vw,40px);margin:24px 0 8px}
+small{color:var(--accent);font-weight:bold;letter-spacing:.05em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 32px}
+.cards>div,nav,article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.cards>div{font-size:14px;color:var(--muted);border-top:3px solid var(--accent)}
+.cards strong{display:block;font-size:20px;color:var(--ink);margin:6px 0}
+footer{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+main{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
+nav{position:sticky;top:16px;max-height:calc(100vh - 36px);overflow:auto;padding:12px}
+nav a{display:block;padding:4px 10px;text-decoration:none;border-radius:6px;font-size:14px}
+nav .h2{font-weight:bold;margin-top:6px;font-size:16px}
+nav .h3{padding-left:22px;color:var(--muted)}
+nav a:hover,nav [aria-current]{background:var(--wash);color:var(--accent)}
+article{min-width:0;padding:clamp(15px,3vw,32px)}
+article>p:first-child{margin:0;color:var(--muted)}
+h2{margin:36px 0 14px;border-top:1px solid var(--line);padding-top:22px}
+h3{margin:34px 0 10px;color:var(--accent)}h4{font-size:17px;margin:25px 0 12px}
+.jump{font-size:14px}ul,ol{padding-left:1.4em}li{margin-bottom:12px}
+.sheet{overflow:auto;margin:16px 0 24px;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.72}
+th,td{padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--wash)}td:first-child{font-weight:600;min-width:110px;max-width:220px}
+tr:last-child td{border:0}tbody tr:nth-child(even){background:var(--surface)}
+code{background:var(--wash);padding:2px 4px;border-radius:4px}
+@media(max-width:850px){main{display:block}nav{position:static;max-height:none;margin-bottom:14px;display:flex;flex-wrap:wrap}nav .h3{display:none}nav .h2{font-size:14px;margin:0}table{min-width:570px}}
+@media(max-width:700px){.cards{grid-template-columns:1fr;gap:10px}.cards>div{padding:14px}.cards strong{margin:0}footer{margin-top:8px;padding-top:8px}h2{font-size:21px}header{gap:12px}}
+@media print{nav,header,.cards,.jump{display:none}main{display:block}.sheet{overflow:visible}table{min-width:0}tr{break-inside:avoid}article{padding:0;border:none}}
+</style><link rel="stylesheet" href="ciciec-theme.css" data-ciciec-theme-assets><script src="ciciec-theme.js"></script></head>
+<body id="top"><header><a href="11ciciecindex.html">← 第十一届集创赛目录</a><a href="11ciciecrecommend.html">选题推荐</a><a href="11cicieccompanies.html">企业调研</a></header>
+<h1>赛题难度与获奖评估</h1>
+从第一项练习到赛题验收，按团队基础和实验条件比较三个候选方向。工作量与获奖难度为团队估计。
+<div class="cards"><div><small>01　清集集团</small><strong>带隙基准</strong>先画温度补偿曲线<footer><a href="#learn-bg">学习路线</a><a href="#bg">达标指标</a></footer></div><div><small>02　慧创星瀚</small><strong>低功耗比较器</strong>先测翻转点和延迟<footer><a href="#learn-cmp">学习路线</a><a href="#cmp">达标指标</a></footer></div><div><small>03　青软晶尊</small><strong>热保护与 AES</strong>分组验证温度阈值与加解密<footer><a href="#learn-otp">学习路线</a><a href="#otp">达标指标</a></footer></div></div><main><nav aria-label="章节"><a class="h2" href="#effort">工作量对比</a><a class="h2" href="#learn">学习路线</a><a class="h3" href="#common">共同基础</a><a class="h3" href="#learn-bg">带隙基准</a><a class="h3" href="#learn-cmp">低功耗比较器</a><a class="h3" href="#learn-otp">热保护与 AES</a><a class="h2" href="#requirements">模块与指标</a><a class="h3" href="#resources">工艺库与软件</a><a class="h3" href="#bg">清集集团</a><a class="h3" href="#cmp">慧创星瀚</a><a class="h3" href="#otp">青软晶尊</a><a class="h3" href="#check">资源核对</a><a class="h3" href="#choose">定题建议</a><a class="h2" href="#awards">获奖难度</a><a class="h2" href="#references">比例与出处</a><a href="#top">↑ 页首</a></nav><article>
+<p>适用对象为已学完 Razavi、做过 AI 辅助 Cadence 运放仿真、倾向模拟芯片设计的本科团队。工时按全队累计人时估算，覆盖从零开始到完成整场备赛的方案、验证、提交和答辩。多人并行时，累计工时和日历用时会有差别。</p>
+<h2 id="effort">技术难度与总工作量</h2>
+<p><strong>五题从易到难：清集集团 → 慧创星瀚 → 青软晶尊 → 法动 → IEEE。</strong></p>
+<p><strong>前三题总工时比：清集集团 : 慧创星瀚 : 青软晶尊 ≈ 10 : 13 : 17。</strong> 若把三题工时加在一起，分别约占 25%、32.5%、42.5%。例如，清集集团按 100 人时作为排期基准，慧创星瀚和青软晶尊分别约为 130 和 170 人时。实际用时取决于工艺库、设备、指导老师和队员已有经验。</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>赛题</th>
+<th>技术难度</th>
+<th>单题内部工时分配</th>
+<th>主要工作量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://univ.ciciec.com/qingji.html">清集集团 · Bandgap 带隙基准</a></td>
+<td>中等</td>
+<td>电路设计与指标仿真 <strong>40%</strong>，版图与后仿 <strong>30%</strong>，制造封装与测试实操 <strong>20%</strong>，报告答辩 <strong>10%</strong></td>
+<td>在温度、供电和工艺角变化下压低温漂，同时检查启动、功耗和噪声。版图需通过 DRC/LVS，建议提取寄生后复验。</td>
+</tr>
+<tr>
+<td><a href="https://univ.ciciec.com/huichuang-xingzhan.html">慧创星瀚 · 低功耗比较器</a></td>
+<td>中高</td>
+<td>比较器设计与前仿 <strong>30%</strong>，版图与后仿 <strong>30%</strong>，测试板与 LabVIEW <strong>30%</strong>，报告答辩 <strong>10%</strong></td>
+<td>同时满足速度、失调和功耗指标，实现两档迟滞与锁存。分赛区做测试板和测试方案，国赛用 LabVIEW 测试组委会提供的商用比较器。</td>
+</tr>
+<tr>
+<td><a href="https://univ.ciciec.com/qingruan-jingzun.html">青软晶尊 · 过热保护＋AES 加密</a></td>
+<td>高</td>
+<td>模拟过热保护 <strong>40%</strong>，AES 数字设计与综合 <strong>30%</strong>，FPGA 验证与整体联调 <strong>20%</strong>，报告答辩 <strong>10%</strong></td>
+<td>模拟侧做准约 110°C 的触发点和约 95°C 的解除点，完成版图与验证。数字侧用标准向量核对 AES，再做综合与 FPGA 验证。</td>
+</tr>
+<tr>
+<td><a href="https://univ.ciciec.com/fadong.html">法动 · 无源均衡芯片</a></td>
+<td>很高</td>
+<td>暂未估算</td>
+<td>封装与 PCB 建模、三维电磁仿真、S 参数提取，对比加均衡器前后的全链路眼图。</td>
+</tr>
+<tr>
+<td><a href="https://univ.ciciec.com/ieee.html">IEEE · 并行存储／芯粒接口收发机</a></td>
+<td>最高</td>
+<td>暂未估算</td>
+<td>联调发送端、接收端、时钟和四路数据，在每路至少 10 Gb/s 的条件下兼顾眼图与能耗。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="learn">三道题分别要学什么</h2>
+<p>学完 Razavi、做过运放仿真后，可以直接从小实验开始。<strong>先复用已有的差分对、电流镜和反馈知识，再按选题补缺口。</strong> 下面是建议的学习顺序和组队练习，具体比赛要求见后面的达标清单。</p>
+<h3 id="common">三题共用的模拟设计基础</h3>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>学习顺序</th>
+<th>学什么</th>
+<th>做什么练习、怎样核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 电路基础</td>
+<td>复习 MOS 工作区、跨导、输出电阻、电流镜、差分对和负反馈。</td>
+<td>打开已有运放工程，标出各支路电流和关键管的饱和裕量。降低供电，找出最先偏离预期工作区的器件。</td>
+</tr>
+<tr>
+<td>2. 独立搭仿真</td>
+<td>在 Virtuoso 画原理图，用 ADE 和 Spectre 设置直流工作点、参数扫描、瞬态和交流分析。</td>
+<td>保存测试平台和测量表达式。改变一个参数，先预测曲线会往哪边走，再用仿真验证。</td>
+</tr>
+<tr>
+<td>3. 看最差情况</td>
+<td>区分工艺角、电压、温度（PVT）和器件随机失配。学习批量仿真与 Monte Carlo 统计。</td>
+<td>先跑典型角 TT，再换一个极端条件。记录指标、条件和失败原因。用 Python 或表格汇总，用手算抽查一个点。</td>
+</tr>
+<tr>
+<td>4. 从原理图到版图</td>
+<td>学习器件分指、对称布局、匹配、保护环和寄生效应，熟悉工艺库的版图规则。</td>
+<td>先画一对电流镜，完成设计规则检查（DRC）、版图与原理图一致性检查（LVS）。提取寄生（PEX）后复跑同一测试。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>用 AI 辅助时</strong>，可以让它整理测量表达式、生成数据处理脚本或检查测试用例。自己先画出预期波形，再核对节点、单位、激励和测量区间。能独立复现一次失败并说清原因，比只保留一张达标截图更有用。</p>
+<h3 id="learn-bg">学习路线 1 · 清集集团 · Bandgap 带隙基准</h3><a class="jump" href="#bg">查看本题模块与指标 ↓</a>
+<p>让芯片有一把稳定的电压标尺。先把两种随温度反向变化的电压按比例相加，再解决真实电路在低供电下能否启动、带负载时输出会不会偏移的问题。</p>
+<p><strong>第一项练习</strong>　先用理想偏置跑两只双极型晶体管（BJT）。交一张叠加曲线，标出 VBE、放大后的 ΔVBE 和两者之和，解释为什么相加后斜率变小。</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>学习顺序</th>
+<th>学什么</th>
+<th>做什么练习、怎样核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 温度补偿</td>
+<td>学习 BJT 的基极－发射极电压 VBE 与电流密度的关系，理解负温度系数 CTAT 和正比于绝对温度的 PTAT。</td>
+<td>在相同电流、不同发射极面积下扫 −40～125 °C。取高电流密度管减低电流密度管得到 ΔVBE。调节 k，观察 VREF ≈ VBE + k·ΔVBE 的斜率与曲率。</td>
+</tr>
+<tr>
+<td>2. 误差放大器与偏置</td>
+<td>复习虚短成立条件、输入共模范围、输出摆幅、电流镜误差和环路稳定性。</td>
+<td>把理想放大器换成晶体管级运放，在 1.62 V 下逐支路检查裕量。用稳定性分析查看环路增益与相位裕度，解释负载改变后的差异。</td>
+</tr>
+<tr>
+<td>3. 上电启动</td>
+<td>理解自偏置环路的零电流工作点、启动注入和正常工作后的退出条件。</td>
+<td>不强行给核心预置正常电压。分别快、慢上电，叠加电源、启动支路电流和 VREF 波形，检查是否在 100 μs 内建立并退出启动。</td>
+</tr>
+<tr>
+<td>4. 精度与抗干扰</td>
+<td>分清直流电源调整率、负载调整率、交流电源抑制比（PSRR）和积分噪声。</td>
+<td>分别扫电源和负载，交流分析测电源扰动传到输出的比例，噪声分析记录积分频带。换工艺角后标出最差结果。</td>
+</tr>
+<tr>
+<td>5. 版图与后续实操</td>
+<td>学习电阻阵列、BJT 单元匹配、走线压降和热梯度。晋级后再补制造、封装和器件测试。</td>
+<td>比较版图前后温漂和启动时间。后续练习读器件特性曲线，说明工艺或封装参数改变了什么。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议分工</strong>　适合做过运放仿真、喜欢反馈和精度分析的同学。可以分别负责基准核心与运放、启动与测试、匹配版图与后仿。</p>
+<p><strong>大创研究思路</strong>　固定供电、负载和电流预算，对比两种电阻比或补偿结构。用全温区峰峰值、启动时间和静态电流说明改善温漂的代价。</p>
+<h3 id="learn-cmp">学习路线 2 · 慧创星瀚 · 低功耗比较器</h3><a class="jump" href="#cmp">查看本题模块与指标 ↓</a>
+<p>当两个输入只差几毫伏时，电路要迅速给出高低电平。加入迟滞可以减少阈值附近的反复跳变，锁存则允许外部控制何时保留判断结果。</p>
+<p><strong>第一项练习</strong>　先搭差分输入、判决级与缓冲。用三角波找两个翻转点，再换阶跃测两个方向的延迟。交一张带阈值标记的曲线和一张延迟波形。</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>学习顺序</th>
+<th>学什么</th>
+<th>做什么练习、怎样核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 差分输入与判决</td>
+<td>从运放的线性放大转到大信号翻转。学习输入共模范围、增益、再生和输出充放电。</td>
+<td>先在 3.3 V 供电、1.65 V 共模下观察内部节点，再在 3.0 V 和 3.6 V 下扫共模。找出判决级和输出缓冲分别用了多少时间。</td>
+</tr>
+<tr>
+<td>2. 迟滞与失调</td>
+<td>学习正反馈和可切换反馈支路。用上扫、下扫的差分翻转电压区分窗口宽度和中心偏移。</td>
+<td>分别测 10 mV、30 mV 两档。若上扫为 +7 mV、下扫为 −3 mV，迟滞宽度是 10 mV，中心偏移为 +2 mV。单向扫描无法区分两者。</td>
+</tr>
+<tr>
+<td>3. 延迟与功耗</td>
+<td>学习过驱量、输入边沿、容性负载和传播延迟。区分静态电流与翻转电流。</td>
+<td>用 20 mV 过驱、10 pF 负载，从输入 50% 点量到输出中点。上升、下降各测 10 次，取两个平均值中较大者。静态电流另在无翻转时测。</td>
+</tr>
+<tr>
+<td>4. 锁存与统计</td>
+<td>学习 LE 控制的透明、保持与解锁时序，区分工艺变化和输入对的局部失配。</td>
+<td>保持期间改变输入，检查输出能否保持并在解锁后恢复。典型条件下跑至少 100 次 Monte Carlo，报告失调、迟滞、双向延迟的分布和合格率。</td>
+</tr>
+<tr>
+<td>5. 版图与板测</td>
+<td>学习输入对对称布局、数字输出隔离、PCB 去耦、探头负载和 LabVIEW 自动测试。</td>
+<td>对照前后仿延迟。晋级后画测试板，列出激励、采样和判定步骤，练习用机台测试组委会提供的商用比较器。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议分工</strong>　适合喜欢瞬态波形和调试的同学。可分为比较器核心、迟滞与锁存、失配统计与版图、PCB 与测试程序。后两项可兼任。</p>
+<p><strong>大创研究思路</strong>　保持输入激励和 10 pF 负载不变，扫描偏置电流。对比最慢方向延迟、静态电流和失调分布，判断降低电流后哪项先超限。</p>
+<h3 id="learn-otp">学习路线 3 · 青软晶尊 · 片上热保护 + AES-128</h3><a class="jump" href="#otp">查看本题模块与指标 ↓</a>
+<p>温度升高时发出保护信号，降温后再恢复。完整赛题还要在 FPGA 上验证 AES-128 加解密。两部分可以分工并行，先各自交出可复现的结果。</p>
+<p><strong>第一项练习</strong>　模拟组交一张带方向箭头的升降温曲线。数字组用同一组已知明文、密钥和标准密文分别验证加密与解密，并展示四个 32 位字的装载顺序。</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>学习顺序</th>
+<th>学什么</th>
+<th>做什么练习、怎样核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 模拟 · 温度传感</td>
+<td>学习温敏电压、参考电压、低电流偏置和温度斜率。理解比较器失调如何变成温度误差。</td>
+<td>扫温画出温敏与参考电压。在交点附近，若两者之差的斜率为 1 mV/°C，2 mV 的失调约带来 2 °C 的误差。用实际斜率重算。</td>
+</tr>
+<tr>
+<td>2. 模拟 · 双阈值保护</td>
+<td>学习正反馈、状态保持、上电状态和抗扰动。区分升温触发与降温恢复。</td>
+<td>从低温未保护状态升至 125 °C，再从高温保护状态降至 −40 °C。标出 110 ± 5 °C、95 ± 5 °C 两个窗口，检查 100 °C 时是否保留此前状态。</td>
+</tr>
+<tr>
+<td>3. 模拟 · 功耗与版图</td>
+<td>学习微安级电流分配、漏电、器件匹配和电源敏感性。</td>
+<td>在 1.8 V 下逐工艺角检查阈值。在 TT、1.8 V、25 °C 测完整保护电路平均电流是否 ≤20 μA，完成版图 DRC 和 LVS。</td>
+</tr>
+<tr>
+<td>4. 数字 · RTL 与接口</td>
+<td>先学 Verilog 的组合逻辑、时序逻辑、非阻塞赋值、复位、有限状态机和测试平台。</td>
+<td>暂时绕过算法，先写四次 32 位输入、128 位寄存、四次 32 位读出的回环测试。核对字序、ready 和 complete 的时机。</td>
+</tr>
+<tr>
+<td>5. 数字 · AES-128</td>
+<td>学习 ECB 单块处理、字节排布、密钥扩展、字节代换、行移位、列混合、轮密钥加及对应逆变换。</td>
+<td>先验证一轮，再做初始轮密钥加和 10 轮运算，末轮省略列混合。用 NIST 标准向量独立核对加密、解密，再测试更换密钥和连续输入。</td>
+</tr>
+<tr>
+<td>6. 数字 · FPGA 验证</td>
+<td>学习 Vivado 综合与实现、XDC 引脚和时钟约束、时序报告、JTAG 下载及 TFT 显示。</td>
+<td>先在目标器件 XC7A35T-2FGG484C 上综合，检查资源与时序，再上板对照仿真和显示结果。记录一次完整操作的时钟周期数。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议分工</strong>　喜欢模拟的同学负责传感、阈值和版图，学过数电的同学负责 RTL 与测试平台，熟悉 FPGA 的同学负责约束、下载和显示。无需每人学完两条线。</p>
+<p><strong>大创研究思路</strong>　大创可只研究热保护。固定电流预算，对比两种阈值生成方式在各工艺角的触发和恢复温度。如果按完整赛题准备，数字组从第一阶段就要参与。</p>
+<p><strong>怎么决定先做哪题</strong>　先做带隙的温度补偿和比较器的翻转测试。愿意反复分析反馈误差，就优先带隙。更喜欢看时序、调波形，就优先比较器。若有同学能独立完成 RTL 测试，并能拿到合适的工艺库和开发板，再把青软晶尊完整方案作为优先选择。</p>
+<h2 id="requirements">三道候选题的模块拆分与达标清单</h2>
+<p>依据截至 <strong>2026 年 12 月 14 日</strong>查到的第十一届公开赛题。以下模块是建议的工程分工。表中的基础、进阶和验证条件采用各题自己的口径。PVT 指工艺角、电源电压和温度，PEX 指寄生参数提取。</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>赛题</th>
+<th>建议拆分</th>
+<th>定题前最值得跑通的一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清集集团 Bandgap</td>
+<td><strong>5 个模块</strong></td>
+<td>用 0.18 μm PDK 跑通最低供电下的启动和温度扫描，再确认能做 DRC/LVS。</td>
+</tr>
+<tr>
+<td>慧创星瀚比较器</td>
+<td><strong>6 个模块</strong></td>
+<td>用支持失配模型的 0.18 μm CMOS PDK，验证 20 mV 过驱、10 pF 下的延迟，并测出两档迟滞窗口。</td>
+</tr>
+<tr>
+<td>青软晶尊</td>
+<td><strong>7 个模块，模拟 3＋数字 3＋联调 1</strong></td>
+<td>模拟组先出双向扫温曲线，数字组同时跑通 AES-128 加解密标准向量。定题前落实 40/55/65 nm 工艺与 FPGA 分工。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="resources">先查资源，再选题</h3>
+<p>前面的 <strong>5／6／7</strong> 指项目推进阶段。下面按<strong>可以单独画原理图、写 RTL、做测试或分配给队友的子模块</strong>继续拆。可选功能标为「可选」，团队可以合并画在同一个电路里。PDK 是代工工艺的设计套件，Cadence 是设计工具，赛题方给的实验平台还有自己的工具和库版本。需要同时核对节点、器件电压、模型、验证规则和校内授权。</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>赛题</th>
+<th>官方工艺／电源</th>
+<th>可以向学校询问的厂商与工艺</th>
+<th>最容易缺的配套</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bandgap</td>
+<td><strong>180 nm（0.18 μm）</strong>，1.8 V 标称、1.62～1.98 V 验证。公开赛题未指定厂商，支持方会安排设计软件申请。</td>
+<td>台积电 <strong>TSMC 0.18 μm Mixed-Signal/RF 1.8/3.3 V</strong>，或联电 <strong>UMC L180 MM/RF 1.8/3.3 V</strong>。如果学校已有其他厂商的合适 180 nm PDK，先查实际器件和规则。</td>
+<td>低电压下可用的器件、BJT 或所选拓扑用的温敏器件、高精度电阻与温度模型、噪声模型、DRC/LVS。</td>
+</tr>
+<tr>
+<td>比较器</td>
+<td><strong>180 nm CMOS</strong>，3.3 V 标称、3.0～3.6 V 验证。官方不统一发 PDK，队伍自行合法取得。</td>
+<td>同样可以询问台积电 <strong>TSMC 0.18 μm Mixed-Signal/RF 1.8/3.3 V</strong> 或联电 <strong>UMC L180 MM/RF 1.8/3.3 V</strong>，必须确认有可用 <strong>3.3 V MOS</strong>。</td>
+<td>3.6 V 验证条件下的器件允许工作范围、失配模型、ADE Monte Carlo、三个指定 PVT 条件下后仿所用的 PEX 规则、测试仪器。</td>
+</tr>
+<tr>
+<td>青软晶尊</td>
+<td><strong>40／55／65 nm 三选一</strong>，模拟 1.8 V 标称、1.71～1.89 V 验证。数字板测指定 <strong>XC7A35T-2FGG484C</strong>。</td>
+<td>例如有 1.8 V 选项的 <strong>TSMC 40G 混合信号/RF</strong>、有 1.8 V I/O 的 <strong>UMC L65N</strong>，或学校已合法取得的<strong>中芯国际 55/65 nm 混合信号工艺</strong>。实际器件选项和允许电压以 PDK 文档为准。</td>
+<td>对应工艺的 1.8 V 器件、规则和平台可复现性，以及 Vivado、目标 FPGA 和板级约束。</td>
+</tr>
+</tbody>
+</table></div>
+<p>上表列的是<strong>公开可查的候选工艺平台</strong>。可以先向老师问这些选项，最终要由老师报出<strong>本校实际可用的 PDK 名称和版本</strong>。公开赛题没有点名代工厂，也没有给出 SKIC-23-CC 预装工艺库的完整版本清单。公开 GF180MCU 工艺 PDK 可作为比较器练习候选，其低压器件标称 <strong>3.3 V</strong>。若要参赛，先验证器件、电压、工艺角与失配模型，以及工具和后仿规则是否满足本题。用于 Bandgap 练习或参赛前，还要实测 1.62～1.98 V 的工作余量。 <a href="https://univ.ciciec.com/qingji.html">清集集团赛题</a> · <a href="https://univ.ciciec.com/huichuang-xingzhan.html">慧创星瀚赛题</a> · <a href="https://univ.ciciec.com/qingruan-jingzun.html">青软晶尊赛题</a> · <a href="https://www.cmc.ca/tsmc-180-nm-cmos/">TSMC 180 nm 工艺说明</a> · <a href="https://europractice-ic.com/technologies/asics/tsmc/">TSMC 40 nm 工艺说明</a> · <a href="https://europractice-ic.com/technologies/asics/umc/">UMC 工艺说明</a> · <a href="https://www.smics.com/uploads/2019%20SMIC%20CSR%20Report%20Final-%26e8%268b%26b1%26e6%2696%2587.pdf#page=21">中芯国际工艺平台资料</a> · <a href="https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_14_1.html">GF180MCU 工作电压</a></p>
+<p>三题模拟部分都可考虑学校已有的 <strong>Cadence Virtuoso Schematic Editor → Spectre＋ADE Explorer/Assembler → Virtuoso Layout Suite → DRC/LVS → PEX（如需）</strong> 工作流。物理验证优先用实验室已配好且有工艺规则的 Calibre 或 Pegasus 等工具，PEX 用对应规则支持的 Quantus 或 Calibre 提取工具。问清工具版本、许可证、服务器账号、模型路径与后仿规则；能画原理图并跑过一次运放仿真，还需要另外确认版图和签核工具。 <a href="https://www.cadence.com/en_US/home/resources/datasheets/virtuoso-ade-suite-ds.html">Cadence ADE</a> · <a href="https://www.cadence.com/en_US/home/resources/datasheets/virtuoso-layout-suite-ds.html">Virtuoso Layout Suite</a> · <a href="https://www.cadence.com/en_US/home/tools/digital-design-and-signoff/silicon-signoff/pegasus-verification-system.html">Pegasus 与物理验证</a></p>
+<h3 id="bg">清集集团 · Bandgap 带隙基准</h3><a class="jump" href="#learn-bg">返回本题学习路线 ↑</a>
+<h4>5 个模块按顺序推进</h4>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>建议任务</th>
+<th>进入下一步的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 基准核心与偏置</td>
+<td>用 CTAT（随温度下降的量）和 PTAT（随温度上升的量）做一阶温度补偿，建立误差放大、偏置与电阻比。</td>
+<td>标称供电下有正确 DC 工作点，能说明基准电压和温漂由哪些器件与比例决定。</td>
+</tr>
+<tr>
+<td>2. 启动与输出级</td>
+<td>处理零电流工作点，检查输出级低压裕量、负载响应与环路稳定性。</td>
+<td>输出进入规定范围。先在 <strong>1.62 V</strong> 和低温工艺角跑启动，测建立时间和静态电流。</td>
+</tr>
+<tr>
+<td>3. 指标验证</td>
+<td>建立温度与电源扫描、负载扫描、PSRR、噪声、启动和静态电流测试平台，再跑五个工艺角。</td>
+<td>汇总每项最差值、对应条件和余量。建议先把所有硬指标跑过，再优化温漂。</td>
+</tr>
+<tr>
+<td>4. 版图与物理验证</td>
+<td>安排关键器件的匹配、对称和回流路径，完成 DRC/LVS。可做 PEX 后复测启动、噪声、PSRR 和温漂。</td>
+<td>DRC/LVS 通过，能解释版图取舍并提交原始工程。</td>
+</tr>
+<tr>
+<td>5. 制造、封装与测试实操</td>
+<td>晋级后练器件工艺和封装参数调优，再练材料、器件、成品测试及器件模型参数提取。</td>
+<td>分赛区和国赛各有 <strong>1 小时</strong>现场实操，答辩另计。样题及具体优化约束由竞赛方后续发布或现场指定。</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Bandgap 的电路子模块与验收任务</h4>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>可单独设计的电路</th>
+<th>在整题中做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 温敏器件与 CTAT 支路</td>
+<td>以 BJT 的 VBE 等随温度下降的量提供负温度系数。确定器件面积和偏置电流。如果选 MOS 型方案，替换为相应的温敏结构。</td>
+</tr>
+<tr>
+<td>② PTAT 支路</td>
+<td>用不同电流密度下的 ΔVBE 与电阻等结构产生正温度系数电流，检查比例和工作范围。</td>
+</tr>
+<tr>
+<td>③ 温度项加权与基准求和</td>
+<td>通过电阻比或电流镜比例合成 VREF，决定标称值和一阶温漂。</td>
+</tr>
+<tr>
+<td>④ 偏置与电流镜</td>
+<td>建立核心、误差放大器和输出级的偏置，分配完整电路的 150 μA 电流预算。</td>
+</tr>
+<tr>
+<td>⑤ 误差放大器与反馈补偿</td>
+<td>设置支路工作点，检查低压输入／输出裕量、环路增益及稳定性。可沿用已有运放经验。</td>
+</tr>
+<tr>
+<td>⑥ 上电启动</td>
+<td>上电时把核心推离零电流状态，进入正常工作点后退出。检查不同上电斜率和温度下的可靠性。</td>
+</tr>
+<tr>
+<td>⑦ 基准输出接口</td>
+<td>给出 VREF 输出，按负载调整率和稳定性决定是否需要独立缓冲级。需要时验证其功耗、驱动与裕量。</td>
+</tr>
+<tr>
+<td>⑧ 修调或曲率补偿（可选）</td>
+<td>基础指标过关后再考虑修调温漂或改进曲率。主要验收增加校准或器件后是否值得。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>仿真、版图和后续实操单独分工。</strong> Cadence 测试平台划分为 DC 工作点与温漂、电源／负载调整率、AC PSRR 和环路稳定性、积分噪声、启动瞬态与静态功耗五类；先出 TT 再做全角。版图工作包括匹配器件与比值定位、关键走线、电源和地、DRC/LVS；建议在时间允许时做 PEX 和前后对照。后续实操再按<strong>制造参数、封装参数、材料/器件/成品测试、模型参数提取、报告答辩</strong>分开练习。</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>Bandgap 要准备什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初赛工艺库</td>
+<td>一套合法可用的 <strong>180 nm</strong> PDK。查可用低压 MOS、匹配电阻、电容、是否有带模型的寄生或显式 BJT（由架构决定）、电阻温度系数和噪声模型、五角模型、器件额定范围及 DRC/LVS 规则。</td>
+</tr>
+<tr>
+<td>EDA 软件</td>
+<td>学校有 Cadence 时用 Virtuoso/Spectre/ADE 和版图验证链即可。官方还会安排 AI 辅助国产设计工具申请，其他设计软件可自行选择。向支持方确认该工具能否提供符合要求的 PDK 和版图验证能力。</td>
+</tr>
+<tr>
+<td>分赛区设备</td>
+<td>官方现场的 <strong>5 纳米虚实联动实验实训教学系统</strong>用于器件工艺和封装任务。初赛电路仍按 <strong>180 nm</strong> 做。关注样题和培训设备试用。</td>
+</tr>
+<tr>
+<td>国赛设备</td>
+<td>官方现场的 <strong>12 通道一体化测试机</strong>。练习 SMU、LCR、示波器和 ATE 的操作，以及材料手动测量、器件与成品自动测试和模型参数提取。</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://univ.ciciec.com/qingji.html">清集集团赛题 · 初赛软件及后续实操设备</a></p>
+<h4>初赛官方达标指标</h4>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>基础门槛或要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工艺／工作温度</td>
+<td><strong>0.18 μm</strong>，<strong>−40～125 °C</strong></td>
+</tr>
+<tr>
+<td>输入电源</td>
+<td><strong>1.8 V ±10%</strong>，即 <strong>1.62～1.98 V</strong></td>
+</tr>
+<tr>
+<td>输出基准</td>
+<td>可在 <strong>1.0～1.8 V</strong> 内选择，设计时给最低供电预留裕量</td>
+</tr>
+<tr>
+<td>积分噪声</td>
+<td><strong>&lt; 0.0002 V（200 μV）</strong></td>
+</tr>
+<tr>
+<td>电源抑制比 PSRR</td>
+<td><strong>&gt; 80 dB</strong></td>
+</tr>
+<tr>
+<td>负载调整率</td>
+<td><strong>&lt; 70 μV/mA</strong></td>
+</tr>
+<tr>
+<td>线性调整率</td>
+<td><strong>&lt; 70 ppm/V</strong></td>
+</tr>
+<tr>
+<td>上电建立时间</td>
+<td><strong>&lt; 100 μs</strong></td>
+</tr>
+<tr>
+<td>静态工作电流</td>
+<td><strong>&lt; 150 μA</strong></td>
+</tr>
+<tr>
+<td>工艺角</td>
+<td><strong>TT、SS、FF、SF、FS</strong>均须满足约束</td>
+</tr>
+<tr>
+<td>物理验证</td>
+<td><strong>DRC、LVS 通过</strong></td>
+</tr>
+<tr>
+<td>优化项</td>
+<td>温漂系数和版图面积尽量小。官网未给固定 ppm/°C 或面积上限。</td>
+</tr>
+</tbody>
+</table></div>
+<p>初赛交原理图、仿真、版图及验证工程，附 Word 和 PDF 技术文档。官网未给出积分噪声的积分频带、PSRR 的判定频点、负载扫幅和建立时间的误差带。内部预仿先记录采用的频带、激励、供电斜率和判定窗口，培训后以赛题方确认的口径复测。 <a href="https://univ.ciciec.com/qingji.html">清集集团赛题 · 分阶段任务与评分</a></p>
+<h3 id="cmp">慧创星瀚 · 低功耗比较器</h3><a class="jump" href="#learn-cmp">返回本题学习路线 ↑</a>
+<h4>6 个模块按顺序推进</h4>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>建议任务</th>
+<th>进入下一步的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 输入差分级与偏置</td>
+<td>确定输入拓扑、偏置电流和共模覆盖，先看标称失调与功耗。</td>
+<td>在 3.0 V 和 3.6 V 两种电源下都能覆盖基本共模范围。</td>
+</tr>
+<tr>
+<td>2. 判决级与输出缓冲</td>
+<td>完成小信号到逻辑电平的转换，按赛题的 20 mV 过驱、10 pF 负载测上升和下降延迟。</td>
+<td>标称最慢方向 ≤20 ns，输出高低电平合格。</td>
+</tr>
+<tr>
+<td>3. 两档迟滞</td>
+<td>通过可切换反馈实现 10 mV、30 mV 两个窗口。用双向直流扫描分开读窗口宽度与中心失调。</td>
+<td>两个档位各自达标，10 mV 档测得的标称输入等效失调 ≤5 mV。</td>
+</tr>
+<tr>
+<td>4. 锁存与控制</td>
+<td>做通透、保持和重新跟随的状态验证，记录控制时序，再检查锁存接入后对判决速度的影响。</td>
+<td>三种状态均正确。保持建立时间 ≤50 ns 属于进阶目标。</td>
+</tr>
+<tr>
+<td>5. PVT、版图和寄生后仿</td>
+<td>先过前仿矩阵和失配统计，再做对称匹配版图、DRC/LVS 和 PEX 后复验。</td>
+<td>九组前仿、规定三组后仿和不少于 100 次标称 Monte Carlo 数据齐全，核心面积达标。</td>
+</tr>
+<tr>
+<td>6. 测试板与 LabVIEW</td>
+<td>初赛写测试方案。分赛区完成一轮优化和测试板，准备学校仪器实测。国赛使用现场平台开发自动测试。</td>
+<td>能从激励、采样与计算走到数据保存、合格判定和样品分箱。</td>
+</tr>
+</tbody>
+</table></div>
+<h4>比较器的电路子模块、测试板与机台程序</h4>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>可单独设计的电路</th>
+<th>在整题中做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 偏置、电流镜与使能</td>
+<td>向输入和判决级分配电流，检查使能后的稳定时间和无翻转静态电流。</td>
+</tr>
+<tr>
+<td>② 输入差分级／前置放大</td>
+<td>决定共模范围、输入失调与增益。选择单一输入对还是更宽共模结构，并验证电源两端。</td>
+</tr>
+<tr>
+<td>③ 高增益或再生判决级</td>
+<td>将微小差分电压转成明确高低状态，重点优化 20 mV 过驱下的最慢方向延迟。</td>
+</tr>
+<tr>
+<td>④ 迟滞反馈支路</td>
+<td>产生可分离的正、负翻转阈值。可以用反馈电流、切换器件或电阻比实现。</td>
+</tr>
+<tr>
+<td>⑤ 迟滞档位选择</td>
+<td>在 10 mV 和 30 mV 两档之间切换，可与反馈支路合并。</td>
+</tr>
+<tr>
+<td>⑥ 锁存单元</td>
+<td>由 LE 控制透明、保持和解锁恢复。验证锁存时序以及断开输入跟随后输出是否保持。</td>
+</tr>
+<tr>
+<td>⑦ 输出缓冲与驱动</td>
+<td>提供符合 VOH/VOL 的逻辑输出、驱动 10 pF，检查判决和缓冲各自对延迟的贡献。</td>
+</tr>
+<tr>
+<td>⑧ 芯片连接与局部去耦</td>
+<td>组织输入、输出、电源、使能、档位和 LE 引脚，确定必要的模拟/数字隔离及内部去耦布局。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>验证与外设</th>
+<th>可交给队友的子任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>硅前测试平台</td>
+<td>为<strong>延迟、失调与迟滞、功耗、共模、输出电平、锁存功能/时序</strong>分别建测试。还须管理九组 PVT、≥100 次 Monte Carlo 资格判断及统计输出。</td>
+</tr>
+<tr>
+<td>版图与后仿</td>
+<td>匹配输入对及反馈元件，安排敏感节点走线，做核心版图尺寸检查、DRC/LVS、PEX 和三组角后仿。</td>
+</tr>
+<tr>
+<td>分赛区测试板</td>
+<td>电源及去耦、芯片座／焊盘、差分/DC 激励与共模注入、LE/档位控制、10 pF 负载与测量点、地线/连接器。若用洞洞板或转接板，仍需保证接线和测量条件可复现。</td>
+</tr>
+<tr>
+<td>实测与自动化</td>
+<td>准备示波器、信号源、源表/电源、万用表。国赛把 LabVIEW 工程分成激励配置、采集、参数计算、Pass/Fail、分箱、数据保存与异常处理。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>比较器要准备什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初赛工艺库</td>
+<td>自行取得 <strong>180 nm CMOS</strong> PDK，含 <strong>3.3 V NMOS/PMOS</strong>（前仿前核对 <strong>3.6 V</strong> 工况限制）、TT/SS/FF/FS/SF、<strong>失配统计模型</strong>、版图 PCell 和 DRC/LVS/PEX 规则。官方要求提交材料写清库名称、版本和器件类型，组委会不收 PDK 和模型文件。</td>
+</tr>
+<tr>
+<td>初赛软件</td>
+<td>EDA 不限。若用学校 Cadence，确认 <strong>Virtuoso＋Spectre＋ADE Monte Carlo</strong> 和签核提取链都可运行，尤其别把五角仿真当作有失配模型的证明。</td>
+</tr>
+<tr>
+<td>分赛区硬件</td>
+<td>自制测试板，先取得被测件、引脚定义、负载元件与实验室仪器的使用条件。赛题鼓励在学校完成部分参数实测。</td>
+</tr>
+<tr>
+<td>国赛硬件与软件</td>
+<td>官方提供 <strong>IECUBE-3100 或 IECUBE-3839、商用比较器和测试板卡</strong>，现场用 <strong>LabVIEW</strong>。能提前试用的话，优先学仪器 API／模板、数据读写与分箱。</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://univ.ciciec.com/huichuang-xingzhan.html">慧创星瀚赛题 · PDK、版图后仿与现场平台</a> · <a href="https://iecube.com.cn/proinfo.html?id=8">IECUBE-3100 平台说明</a> · <a href="https://www.iecube.com.cn/detail.html?id=30">IECUBE-3839 平台说明</a></p>
+<h4>初赛核心指标</h4>
+<p>工艺为 <strong>0.18 μm CMOS</strong>，电源标称 <strong>3.3 V</strong>、验证范围 <strong>3.0～3.6 V</strong>，温度范围 <strong>−40～125 °C</strong>，输出负载 <strong>10 pF</strong>。标称测试采用 <strong>TT / 3.3 V / 27 °C</strong>、输入共模 <strong>1.65 V</strong>，电源去耦 <strong>0.1 μF＋10 μF</strong>。各项按官方的具体激励和判读条件执行。</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>基础要求</th>
+<th>进阶要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标称传播延迟</td>
+<td><strong>≤20 ns</strong>，20 mV 过驱</td>
+<td><strong>≤10 ns</strong></td>
+</tr>
+<tr>
+<td>九组 PVT 最差传播延迟</td>
+<td><strong>≤50 ns</strong></td>
+<td><strong>≤40 ns</strong></td>
+</tr>
+<tr>
+<td>输入等效失调幅值</td>
+<td><strong>≤5 mV</strong>，用 10 mV 迟滞档，在 1.65 V 共模下测</td>
+<td><strong>≤2 mV</strong></td>
+</tr>
+<tr>
+<td>内部双档迟滞</td>
+<td><strong>10 mV、30 mV，各 ±30%</strong>，即 <strong>7～13 mV、21～39 mV</strong></td>
+<td>各 <strong>±15%</strong>，即 <strong>8.5～11.5 mV、25.5～34.5 mV</strong></td>
+</tr>
+<tr>
+<td>静态电流</td>
+<td><strong>≤300 μA</strong>，无翻转、输出无直流负载</td>
+<td><strong>≤100 μA</strong></td>
+</tr>
+<tr>
+<td>输入共模范围</td>
+<td><strong>1.2～2.4 V</strong>，3.0 V、3.6 V 两种供电下均满足</td>
+<td><strong>0.3～3.0 V</strong></td>
+</tr>
+<tr>
+<td>输出电平</td>
+<td><strong>VOH ≥0.8VDD，VOL ≤0.2VDD</strong></td>
+<td><strong>VOH ≥0.9VDD，VOL ≤0.1VDD</strong></td>
+</tr>
+<tr>
+<td>锁存功能／时序</td>
+<td>透明、保持、解锁恢复三个状态均正常</td>
+<td>保持建立时间 <strong>≤50 ns</strong></td>
+</tr>
+<tr>
+<td>核心版图面积</td>
+<td><strong>≤0.05 mm²</strong></td>
+<td><strong>≤0.03 mm²</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>传播延迟。</strong> 令输入阶跃中心对准翻转阈值，激励边沿 ≤1 ns，量输入 50% 点到输出高低电平中点的间隔。按赛题要求，上升和下降各重复 10 次取平均，使用两者较大值。</li>
+<li><strong>失调与迟滞。</strong> 对差分输入做双向扫描（赛题给出 −20～+20 mV，扫速 ≤1 mV/μs；也可逐点直流扫描）。两翻转点平均值给失调，差的绝对值给迟滞。记录两个迟滞档的阈值。</li>
+<li><strong>静态电流、共模和锁存。</strong> 静态电流在输入短接并偏置于 1.65 V、稳定 1 ms 以后读取。共模按 10 mV 步进扫描，以两种电源下均满足的范围报告。锁存时序按 5 ns 步进逼近可用时间。面积按核心版图边界框计算，扣除 IO pad 与 ESD，计入内部去耦电容。</li>
+</ul>
+<h4>官方仿真矩阵与后续验收</h4>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>验证</th>
+<th>必做范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>九组 PVT</td>
+<td><strong>TT</strong> 对应 3.3 V/27 °C、3.0 V/−40 °C、3.0 V/125 °C、3.6 V/−40 °C、3.6 V/125 °C。另加 <strong>SS</strong> 3.0 V/125 °C、<strong>FF</strong> 3.6 V/−40 °C、<strong>FS</strong> 3.3 V/27 °C、<strong>SF</strong> 3.3 V/27 °C。</td>
+</tr>
+<tr>
+<td>前仿九组全覆盖</td>
+<td>比较和锁存功能、延迟、静态电流、输出高低电平。</td>
+</tr>
+<tr>
+<td>前仿三重点角</td>
+<td>输入失调、迟滞、共模、锁存时序在 TT/3.3 V/27 °C、SS/3.0 V/125 °C、FF/3.6 V/−40 °C 跑。共模指标同时按表 1 的电源条件核对。</td>
+</tr>
+<tr>
+<td>Monte Carlo</td>
+<td><strong>TT / 3.3 V / 27 °C，≥100 次</strong>。统计输入失调、迟滞、上升和下降延迟的均值、标准差、极值和合格率。</td>
+</tr>
+<tr>
+<td>PEX 后仿</td>
+<td>在同三重点角比较功能、延迟、静态电流、输出电平、失调与迟滞，附 DRC/LVS 和前后仿对照。</td>
+</tr>
+</tbody>
+</table></div>
+<p>赛题不统一发 PDK，队伍应合法取得并在材料注明版本。分赛区提交优化前后对比、测试板和方案，实测环境按 <strong>25±5 °C</strong>记录，报告提供原始数据及未实测项目的替代依据。国赛现场用 <strong>IECUBE-3100 或 IECUBE-3839</strong> 与组委会提供的商用芯片做 LabVIEW 自动测试。 <a href="https://univ.ciciec.com/huichuang-xingzhan.html">慧创星瀚赛题 · 表 1～3、分赛区与国赛任务</a></p>
+<h3 id="otp">青软晶尊 · 片上热保护与 AES-128</h3><a class="jump" href="#learn-otp">返回本题学习路线 ↑</a>
+<h4>7 个模块，模拟与数字同时开始</h4>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>设计域／模块</th>
+<th>建议任务</th>
+<th>进入下一步的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模拟 1. 温敏、基准与偏置</td>
+<td>在选定 PDK 建温度感知和参考信号，先估两者斜率、供电变化及静态电流。</td>
+<td>在 1.71～1.89 V 范围内查工作点，温度曲线能跨过设计阈值。</td>
+</tr>
+<tr>
+<td>模拟 2. 阈值判决、迟滞和状态输出</td>
+<td>把温敏信号接入比较和迟滞电路，定义保护信号在升温、降温和窗口中间的状态。</td>
+<td>用两次有明确初始状态的温度扫描量出触发点和解除点，观察阈值附近扰动时的状态保持。</td>
+</tr>
+<tr>
+<td>模拟 3. PVT 和版图验证</td>
+<td>双向扫温和扫电源，汇总工艺角的阈值漂移。完成完整版图、DRC/LVS 和可复现工程。</td>
+<td>标称供电下的各工艺角阈值达标，典型静态电流达标，DRC/LVS 通过。</td>
+</tr>
+<tr>
+<td>数字 1. AES 轮运算与密钥扩展</td>
+<td>实现加解密的数据通路和轮控制，生成 10 轮子密钥，按 FIPS-197 对比中间状态和结果。</td>
+<td>先用同一个标准向量独立测加密和解密，再做多向量回归。</td>
+</tr>
+<tr>
+<td>数字 2. 32 位接口和 Testbench</td>
+<td>做分次装载、结果读回、方向选择和状态时序。个人建议重点回归复位、换密钥、连续交易和字序。</td>
+<td>输入分组和种子密钥各用四个 32 位字装载，结果用四个 32 位字读回，并与参考模型对拍。</td>
+</tr>
+<tr>
+<td>数字 3. 综合、实现和板级验证</td>
+<td>在指定 FPGA 型号上综合和实现，按同一时钟约束报告时序、资源与功耗。联调现场平台 TFT 的输入输出显示。</td>
+<td>可演示板上加、解密流程，有测试波形、实现报告及板级验证照片。</td>
+</tr>
+<tr>
+<td>联调 1. 双域复现与交付</td>
+<td>整理两套工程，厘清过热状态与 AES 任务使能可以怎样协调。</td>
+<td>能在 <strong>SKIC-23-CC</strong> 与 <strong>FPGA-51-32-CB</strong> 复现。国赛按赛题展示不少于四种 FPGA 验证方式。两部分允许保留相对独立成果。</td>
+</tr>
+</tbody>
+</table></div>
+<h4>青软晶尊的模拟电路、数字 RTL 与板测子模块</h4>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>模拟子模块</th>
+<th>设计或验证内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 温度敏感单元</td>
+<td>生成随温度变化的电压/电流，测量从 −40 °C 到 125 °C 的斜率、范围及可重复性。</td>
+</tr>
+<tr>
+<td>② 偏置与参考生成</td>
+<td>给温敏、判决和输出级供偏置，建立稳定参考或阈值电平，分配整机 20 μA 的静态电流预算。</td>
+</tr>
+<tr>
+<td>③ 高温和低温阈值设定</td>
+<td>设计约 110 °C 的触发阈值和约 95 °C 的恢复阈值，可用一个带反馈的判决单元合并实现。</td>
+</tr>
+<tr>
+<td>④ 比较与判决</td>
+<td>实现温敏信号与阈值比较，核实比较器失调、电源变化、噪声和器件失配对跳变点的影响。</td>
+</tr>
+<tr>
+<td>⑤ 迟滞与状态保持</td>
+<td>在两阈值之间保持先前状态，保证升温触发、降温恢复与阈值附近的抗扰动。</td>
+</tr>
+<tr>
+<td>⑥ 输出接口</td>
+<td>产生保护状态电平并明确有效极性和上电初始状态，按需要加整形、缓冲或电平转换。</td>
+</tr>
+<tr>
+<td>⑦ 启动、修调与扩展（视架构）</td>
+<td>若参考结构有零电流工作点则做启动；可配置阈值、独立预警、额外失配统计属于可选扩展。</td>
+</tr>
+<tr>
+<td>验证与版图</td>
+<td>建升温、降温、静态电流、供电/工艺角漂移及温度扰动测试；做 PDK 对应版图、DRC/LVS、工程复现。可追加 PEX、失配与前后对照作为优化依据。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>数字与联调子模块</th>
+<th>设计或验证内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 32 位输入与分次装载</td>
+<td>分开装载种子密钥与输入数据，各用四个 32 位字缓存成 128 位，固定字序。</td>
+</tr>
+<tr>
+<td>② 种子密钥寄存与密钥扩展</td>
+<td>实现 RotWord、SubWord、Rcon 与异或扩展，生成并组织 10 轮子密钥，考虑解密倒序访问。</td>
+</tr>
+<tr>
+<td>③ 状态寄存器与字节排布</td>
+<td>将 128 位块映射到 AES 状态矩阵，明确输入/输出字序和中间状态的字节索引。</td>
+</tr>
+<tr>
+<td>④ 加密轮运算</td>
+<td>实现 SubBytes、ShiftRows、MixColumns、AddRoundKey，处理起始轮异或和末轮省掉 MixColumns 的情况。</td>
+</tr>
+<tr>
+<td>⑤ 解密逆变换</td>
+<td>实现 InvSubBytes、InvShiftRows、InvMixColumns 和相应的轮密钥访问方式。可根据架构共用资源。</td>
+</tr>
+<tr>
+<td>⑥ 轮计数、加解密选择及控制 FSM</td>
+<td>根据复位、启动、装载和移位信号安排计算，输出 <code>ready</code> 和 <code>complete</code>。在接口说明中明确各信号的有效时机。</td>
+</tr>
+<tr>
+<td>⑦ 32 位结果输出</td>
+<td>把 128 位结果存入寄存器并分四次读出，验证读出与下一次操作的交界条件。</td>
+</tr>
+<tr>
+<td>⑧ RTL 验证与性能评估</td>
+<td>用 NIST 向量验证加解密，建议回归复位、字序、换密钥、连续分组。综合和布局布线后汇报 LUT/FF 等资源、时序、功耗和吞吐量。</td>
+</tr>
+<tr>
+<td>⑨ FPGA 板级封装和 TFT 演示</td>
+<td>接上板级时钟、复位、下载、外设和 TFT 输入输出，设置引脚、电平、时钟约束。国赛至少展示四种 FPGA 验证方式，具体组合按平台资料确认。</td>
+</tr>
+<tr>
+<td>⑩ 双域集成说明与复现</td>
+<td>记录模拟保护状态和数字使能的关系，包好可复现的模拟和数字工程、版本、运行步骤、波形/录屏、版图报告及答辩材料。赛题允许两域保留相对独立成果。</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>青软晶尊要准备什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模拟工艺库</td>
+<td>合法可用的 <strong>40/55/65 nm</strong> 任选一套。确认器件在 <strong>1.71～1.89 V</strong> 的允许工作范围（例如所用 1.8 V I/O／厚氧器件）、温敏器件及模型、工艺角、Cadence 可用器件库和 DRC/LVS。<strong>在拿到具体 PDK 之前无法承诺某个节点更省工。</strong></td>
+</tr>
+<tr>
+<td>模拟工具与官方复现平台</td>
+<td>可以用 <strong>Virtuoso＋Spectre＋ADE</strong>、校内规则支持的物理验证链完成设计。赛题各阶段不限设计平台，官方现场提供 <strong>SKIC-23-CC</strong> 和 <strong>FPGA-51-32-CB</strong>。向赛题方核对 SKIC 上可用的厂商、版本、EDA/签核工具和作品复现方式。小众工艺按赛题说明补足资源，涉及商用 PDK 时须先核对授权与提交方式。</td>
+</tr>
+<tr>
+<td>数字仿真与 FPGA 实现</td>
+<td><strong>Verilog/SystemVerilog＋AMD Vivado</strong>。可用 Vivado Simulator（XSIM）或学校已有 RTL 仿真器做功能回归，按官方 <strong>XC7A35T-2FGG484C</strong> 做综合、实现和功耗/时序报告。FPGA 流程使用其器件库、板级 XDC 和外设资料；这里的 40/55/65 nm PDK 用于模拟热保护。</td>
+</tr>
+<tr>
+<td>板测设备</td>
+<td><strong>FPGA-51-32-CB</strong> 及其 TFT 触摸屏、目标板的参考工程或外设文档、JTAG 下载链和电源。开发期可借相应 Artix-7 板做 RTL 验证，最终仍要核对官方型号、引脚和展示条件。</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://univ.ciciec.com/qingruan-jingzun.html">青软晶尊赛题 · 工艺、板卡与现场验证</a> · <a href="https://docs.amd.com/r/en-US/ug973-vivado-release-notes-install-license/Device-Availability-by-Subscription-Tier">AMD Vivado 器件支持</a></p>
+<h4>模拟域基本指标</h4>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>官网基本要求及口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工艺</td>
+<td><strong>40 nm／55 nm／65 nm</strong> 三选一。采用真实可验证的工艺，核心采用晶体管级实现。</td>
+</tr>
+<tr>
+<td>电源</td>
+<td>标称 <strong>1.8 V</strong>，验证范围 <strong>1.71～1.89 V</strong>，器件满足所用 PDK 耐压。</td>
+</tr>
+<tr>
+<td>升温触发阈值</td>
+<td><strong>110 °C ±5 °C</strong>，即 <strong>105～115 °C</strong>。在 <strong>1.8 V</strong> 下考虑工艺角。</td>
+</tr>
+<tr>
+<td>降温解除阈值</td>
+<td><strong>95 °C ±5 °C</strong>，即 <strong>90～100 °C</strong>。同样在 <strong>1.8 V</strong> 下考虑工艺角。</td>
+</tr>
+<tr>
+<td>静态电流</td>
+<td><strong>≤20 μA</strong>，典型工艺角、<strong>1.8 V、25 °C</strong>。按完整保护电路电源平均电流统计。</td>
+</tr>
+<tr>
+<td>扫温与验证</td>
+<td>双向扫描覆盖 <strong>−40～125 °C</strong>，分析不同工艺角和供电下的阈值与性能，完成 <strong>DRC、LVS</strong>。</td>
+</tr>
+<tr>
+<td>进阶优化</td>
+<td>降低跨 PVT 阈值漂移和静态电流，提高扰动下状态稳定性，兼顾失配和面积。Monte Carlo、独立预警及可配置阈值属于进阶或可选内容。</td>
+</tr>
+</tbody>
+</table></div>
+<p>两个标称阈值相差 <strong>15 °C</strong>，赛题按两个阈值分别验收。供电变化下的漂移要用数据展示，公开表中的 ±5 °C 判定口径是标称供电并考虑工艺角。 <a href="https://univ.ciciec.com/qingruan-jingzun.html">青软晶尊赛题 · 初赛基本要求与评分</a></p>
+<h4>数字域基本指标、接口和阶段交付</h4>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>官网要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算法与模式</td>
+<td><strong>AES-128 / FIPS-197，ECB</strong>，支持加密及解密。</td>
+</tr>
+<tr>
+<td>分组和原始密钥</td>
+<td>各 <strong>128 位</strong>，扩展产生 <strong>10 轮子密钥</strong>。工程验收要覆盖初始密钥参与运算及 10 轮。</td>
+</tr>
+<tr>
+<td>数据接口</td>
+<td><code>din</code>、<code>dout</code> 各 <strong>32 位</strong>。单个 128 位对象需要四次传输。</td>
+</tr>
+<tr>
+<td>控制与状态</td>
+<td><code>clk</code>、<code>rst</code> 输入各 1 位。<code>loadkey</code>、<code>loadshift</code>、<code>staenc</code>、<code>stadec</code> 各为 1 位输入且高有效。<code>complete</code>、<code>ready</code> 为 1 位输出。</td>
+</tr>
+<tr>
+<td>综合和实现</td>
+<td>芯片 <strong>XILINX XC7A35T-2FGG484C</strong>，评估时序、资源、功耗，报告吞吐量、延迟或架构优化前后差异。公开赛题没有统一的 MHz、LUT 数、功耗或吞吐固定达标值。</td>
+</tr>
+<tr>
+<td>分赛区板测与国赛扩展</td>
+<td>在 <strong>FPGA-51-32-CB</strong> 的 TFT 显示输入和输出。国赛利用指定平台外设完成 <strong>≥4 种验证方式</strong>。</td>
+</tr>
+</tbody>
+</table></div>
+<p>可用一条 NIST 向量做首次验收。明文 <code>00112233445566778899aabbccddeeff</code>，密钥 <code>000102030405060708090a0b0c0d0e0f</code>，密文 <code>69c4e0d86a7b0430d8cdb78070b4c55a</code>。反向解密应恢复原明文。接口联调时用它检查字序，避免仅靠加解密互逆漏掉同一套接线错误。 <a href="https://csrc.nist.gov/files/pubs/fips/197/final/docs/fips-197.pdf#page=39">NIST FIPS-197 示例向量</a></p>
+<p><strong>初赛以模拟域为主，数字也需交材料。</strong> 官方清单包含 RTL、Testbench／测试向量、实现报告、可复现实验记录和板级照片，模拟侧另交原理图、PVT、版图、DRC/LVS 与录屏。分赛区主要验收 AES 双向功能、实现报告和板级演示；国赛联合展示两域。选用特殊工艺时，提前确认现场复现方式以及相关 PDK 的授权范围。 <a href="https://univ.ciciec.com/qingruan-jingzun.html">青软晶尊赛题 · 初赛提交、分赛区接口与国赛展示</a></p>
+<h3 id="check">向老师或赛题方核对的资源</h3>
+<ul>
+<li>[ ] 阐明打哪道题，拿到<strong>厂商、完整工艺库名称、节点、版本和授权用途</strong>。能否由组员在同一台服务器复现，课程账户何时到期。</li>
+<li>[ ] 问清这套库提供的 <strong>MOS 工作电压、温敏器件、电阻/电容、温度噪声、PVT 和失配模型</strong>。Bandgap 优先做最低电压启动测试，比较器优先做 3.3 V 失配点测及 <strong>3.6 V</strong> 工况核对，青软晶尊优先检查 1.8 V 器件和温敏支路。</li>
+<li>[ ] 用小电路验证 <strong>Spectre 能网表/仿真、Virtuoso 能生成合法版图、DRC/LVS 能实际跑通</strong>。比较器还须试一次 <strong>PEX 后仿与 Monte Carlo</strong>。Bandgap 可把 PEX 作为优化验证。</li>
+<li>[ ] 晋级设备提前联系。Bandgap 问实训平台与样题练习，比较器问学校台架和 IECUBE/LabVIEW 试用，青软晶尊问 SKIC 预装工艺、官方板卡演示资料与数字队友的分工。</li>
+</ul>
+<h3 id="choose">定题建议</h3>
+<ul>
+<li><strong>先试 Bandgap。</strong> 现有运放经验最容易复用到基准环路。先做一个可以在 1.62 V 下正确启动、能扫温的前仿，再用表中 PSRR、噪声和调整率检查方案余量。</li>
+<li><strong>比较器作为第二方案。</strong> 当半导体工艺库支持失配模型与寄生提取，而且能获得测试板和仪器支持时，这题更适合往 ADC 前端、模拟信号链方向积累。</li>
+<li><strong>青软晶尊适合能并行分工的队。</strong> 先同时拿到一张 110/95 °C 升降温波形和一组 AES 加解密对拍记录，再比较两条线的资源与周期。模拟负责人还应尽早确认 40/55/65 nm PDK 和版图工具可用。</li>
+</ul>
+<h2 id="awards">前三题的相对获奖难度</h2>
+<p><strong>以拿到分赛区奖为目标，清集集团 : 慧创星瀚 : 青软晶尊 ≈ 10 : 12 : 15。</strong> 这是根据团队现有技能和赛题交付要求给出的选题评分，分数越高代表备赛风险越大。历史公示缺少三题各自完整的有效参赛分母，无法据此计算分题获奖概率。</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>赛题</th>
+<th style="text-align:right">难度分</th>
+<th>影响拿奖的关键条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清集集团</td>
+<td style="text-align:right"><strong>10</strong></td>
+<td>三题中最贴合现有模拟基础。初赛可以集中做一颗基准电路，把温漂、启动和后仿结果做扎实。</td>
+</tr>
+<tr>
+<td>慧创星瀚</td>
+<td style="text-align:right"><strong>12</strong></td>
+<td>除了电路本身，还要解决后仿、测试板和实验条件。尽早确认能合法取得 0.18 μm PDK，核实学校仪器能支持哪些测试。</td>
+</tr>
+<tr>
+<td>青软晶尊</td>
+<td style="text-align:right"><strong>15</strong></td>
+<td>初赛以模拟过热保护为主，也看数字任务进展。如果队里没有熟悉 Verilog 与 FPGA 的人，两条线都要从头学。如果有数字熟手从第一周并行负责，这题可与慧创星瀚放在同一档考虑。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="references">官方比例和往届参考</h2>
+<ul>
+<li><strong>本届分赛区</strong>：线上初赛决定哪些队伍晋级分赛区。进入线下评比后，一、二等奖的章程参考比例约为线下评比队伍的 40%、60%，现场表现未达到二等奖水平也可能获三等奖。原则上每题线下排名前 15%～40% 晋级国赛，组委会可按题目和赛区调整。前三题都仅限 A 组。 <a href="https://univ.ciciec.com/col.jsp?id=123">第十一届集创赛章程</a></li>
+<li><strong>本届国赛</strong>：章程列出一、二、三等奖参考比例为 20%、30%、50%，适用于总决赛评奖，表现未达到三等奖水平的入围队伍可能获优秀奖。 <a href="https://univ.ciciec.com/col.jsp?id=123">第十一届集创赛章程</a></li>
+<li><strong>往届整体参考</strong>：清华大学电子工程系对第十届的报道列出 8,800 余队报名、300 队晋级国赛、60 队获全国一等奖。按这份报道的口径，国赛队伍中的一等奖比例约为 20%。往届晋级与获奖名单可核对结果，选题时还需要本届所在赛区的分题有效参赛队数和晋级名额。 <a href="https://www.ee.tsinghua.edu.cn/info/1076/5368.htm">第十届赛事报道</a> · <a href="https://univ.ciciec.com/nd.jsp?fromMid=1688&amp;id=1079">第十届初赛晋级公示</a> · <a href="https://univ.ciciec.com/nd.jsp?id=1093">第十届国赛获奖公示</a></li>
+</ul>
+<p><strong>以拿分赛区奖为首要目标，当前顺序是清集集团、慧创星瀚、青软晶尊。</strong> 如果已找到能独立完成 AES 和 FPGA 验证的队友，可以把青软晶尊和慧创星瀚重新比较。如果目标是冲国奖，拿到本赛区的有效队伍数和晋级名额后再更新判断。</p>
+<a href="#top">↑ 返回选题对比</a></article></main>
+<script>
+const sections=[...document.querySelectorAll("article h2,article h3")];
+function track(){
+ const h=sections.filter(el=>el.getBoundingClientRect().top<=90).pop();
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+(h?h.id:"top")?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));
+}
+addEventListener("scroll",track,{passive:true});track();
+</script></body></html>
