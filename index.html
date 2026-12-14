@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="模拟 IC 工程、Cadence 前仿真报告、电路图与论文检索、OpenCircuit EDA 在线仿真与 Windows 下载、CircuitJS 经典电路及第十一届集创赛赛题。">
+<meta name="description" content="电路与系统课堂、Razavi-Bench 模拟电路推理跑分榜、模拟 IC 工程、Cadence 前仿真报告、电路图与论文检索、OpenCircuit EDA 在线仿真与 Windows 下载、CircuitJS 经典电路、第十一届集创赛赛题及中国大陆 IC 设计就业行情。">
 <title>AnalogIC · 观澜模拟集成电路</title>
 <link rel="icon" href="portal/mark.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
@@ -33,7 +33,7 @@
 <div class="copy">
 <div class="eyebrow"><span></span> GUANLAN <b>/</b> ANALOG IC LAB</div>
 <h1 id="title">模拟集成电路<span class="seal" aria-hidden="true">观澜</span></h1>
-<p>运行电路仿真，查找原理图与论文，浏览集创赛赛题。</p>
+<p>运行仿真，查找原理图与论文，进入<a href="doc/circuits-and-systems-classroom/index.html">电路与系统课堂</a>，查看<a href="razavi-bench/index.html">AI 跑分榜</a>、赛题和<a href="ic-careers/index.html">就业行情</a>。</p>
 <div class="actions"><a class="primary" href="#projects">浏览工程 <i data-i="down"></i></a><a href="pre-simulation/Cadence前仿真总报告.pdf" target="_blank" rel="noopener"><i data-i="report"></i> 前仿真总报告</a></div>
 <div class="runtime" id="runtime" title="起点为北京时间 2026 年 12 月 14 日 00:00"><i data-i="pulse"></i><span id="elapsed-label">运行时间</span><time id="elapsed" role="timer"></time><small>北京时间</small></div>
 </div>
@@ -44,9 +44,12 @@
 <section class="block" id="projects">
 <div class="section-head"><h2><i data-i="grid"></i>工程导航</h2>
 <div class="tabs" id="filters" role="group" aria-label="按用途筛选">
-<button aria-pressed="true">全部</button><button aria-pressed="false">电路设计</button><button aria-pressed="false">文献资料</button><button aria-pressed="false">开发工具</button><button aria-pressed="false">竞赛学习</button>
+<button aria-pressed="true">全部</button><button aria-pressed="false">电路设计</button><button aria-pressed="false">文献资料</button><button aria-pressed="false">开发工具</button><button aria-pressed="false">竞赛学习</button><button aria-pressed="false">就业行情</button>
 </div></div>
 <div class="cards" id="cards">
+<article class="card" data-cat="竞赛学习"><h3><a href="razavi-bench/index.html">Razavi-Bench 跑分榜</a></h3><p>比较 AI 模型的模拟电路推理得分、各轮表现和答题成本，每分钟自动刷新。</p><div class="links"><a href="razavi-bench/index.html">综合榜</a><a href="razavi-bench/index.html#part1">Part 1</a><a href="razavi-bench/index.html#part2">Part 2</a></div></article>
+<article class="card" data-cat="竞赛学习"><h3><a href="doc/circuits-and-systems-classroom/index.html">电路与系统课堂</a></h3><p>阅读放大器、采样和噪声讲义，探索 ADC、PLL 与 SerDes 互动实验。</p><div class="links"><a href="doc/circuits-and-systems-classroom/index.html#notes">技术讲义</a><a href="doc/circuits-and-systems-classroom/index.html#labs">互动实验</a><a href="doc/circuits-and-systems-classroom/index.html#docs">项目文档</a></div></article>
+<article class="card" data-cat="就业行情"><h3><a href="ic-careers/index.html">IC 设计就业行情</a></h3><p>自 <time datetime="2026-12-14">2026 年 12 月 14 日</time> 起，按日期查阅大陆招聘、薪酬、读研选组与行业展望。</p><div class="links"><a href="ic-careers/index.html">行情更新表</a><a href="ic-careers/README.md">统计口径</a></div></article>
 <article class="card" data-cat="电路设计"><h3>OpenCircuit EDA 3.1.2</h3><div class="links"><a href="opencircuit-eda/index.html">在线仿真</a><a href="opencircuit-eda/examples.html">经典电路</a><a href="opencircuit-eda/download.html">下载 Windows 版</a></div></article>
 <article class="card" data-cat="竞赛学习"><h3>第十一届集创赛 · CICIEC</h3><div class="links"><a href="ciciec/11ciciecindex.html">赛题目录</a><a href="ciciec/11ciciecrecommend.html">选题推荐</a><a href="ciciec/11cicieccompanies.html">企业调研</a></div></article>
 </div>

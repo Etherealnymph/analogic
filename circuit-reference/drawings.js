@@ -1,6 +1,6 @@
 /* Static, lazily loaded batches of original SVG files. Never insert SVG markup into the page. */
 (()=>{
- const pending=new Map(),cache=new Map(),urls=new Set(),items=new WeakMap();
+ const pending=new Map(),cache=new Map(),urls=new Map(),items=new WeakMap();
  window.loadDrawings=(name,base64)=>{
    const decode=pending.get(name);
    if(decode)decode(base64);
@@ -9,9 +9,9 @@
    if(cache.has(name))return cache.get(name);
    const p=new Promise((resolve,reject)=>{
      const s=document.createElement('script');
-     pending.set(name,resolve);
+     pending.set(name,data=>{pending.delete(name);resolve(data)});
      s.src='drawings/'+encodeURIComponent(name);
-     s.onload=()=>{pending.delete(name);s.remove()};
+     s.onload=()=>{s.remove();if(pending.delete(name))reject(new Error('绘图文件内容不完整'))};
      s.onerror=()=>{pending.delete(name);s.remove();reject(new Error('绘图文件未加载'))};
      document.head.append(s);
    }).then(async base64=>{
@@ -43,11 +43,11 @@
    try{
      const [file,id]=entry.drawing, list=await drawings(file);
      if(!b.isConnected||!list[id])return;
-     const url=URL.createObjectURL(new Blob([list[id]],{type:'image/svg+xml'}));
-     urls.add(url);
+     if(!urls.has(entry.id))urls.set(entry.id,URL.createObjectURL(new Blob([list[id]],{type:'image/svg+xml'})));
+     const url=urls.get(entry.id);
      const img=new Image();img.src=url;img.alt=entry.title+' 原理图';img.className='preview';
      b.replaceChildren(img);b.disabled=false;
-     b.onclick=()=>{
+     if(!b.onclick)b.onclick=()=>{
        dlg.querySelector('strong').textContent=entry.title;
        frame.classList.remove('zoom');scale.textContent='放大';
        big.src=url;big.alt=img.alt;dlg.showModal()
@@ -57,14 +57,19 @@
  const obs=new IntersectionObserver(entries=>{
    for(const e of entries)if(e.isIntersecting){obs.unobserve(e.target);render(e.target)}
  },{rootMargin:'300px'});
- window.diagramButton=r=>{
-   const b=document.createElement('button');b.type='button';b.disabled=true;
+ window.diagramButton=(r,openDetail)=>{
+   const b=document.createElement('button');b.type='button';b.disabled=!openDetail;
    b.className='preview-btn';b.textContent='正在载入原图…';b.title='放大原图';
+   if(openDetail){
+     b.onclick=openDetail;b.title='查看电路详情';
+     if(r.verified)b.classList.add('verified-drawing');
+   }
+   b.setAttribute('aria-label',b.title+' · '+r.title);
    items.set(b,r);obs.observe(b);return b;
  };
  window.resetDrawings=()=>{
    obs.disconnect();
-   for(const url of urls)URL.revokeObjectURL(url);
+   for(const url of urls.values())URL.revokeObjectURL(url);
    urls.clear()
  };
 })();

@@ -100,4 +100,4 @@ dialog code{background:var(--soft);font-size:14px;display:block;border-radius:8p
 .links .desktop::before{content:'';width:13px;height:14px;background:currentColor;clip-path:polygon(43% 2%,57% 2%,57% 52%,79% 32%,89% 43%,50% 79%,11% 43%,21% 32%,43% 52%,43% 2%,0% 2%,0% 85%,100% 85%,100% 100%,0% 100%,0% 2%)}
 .card:has(.desktop){border-color:color-mix(in srgb,#32b5a0 55%,var(--edge))}
 .card:has(.launch) .links{column-gap:14px}
-@media(min-width:1111px){.cards:has(>.card:nth-child(8)):not(:has([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.copy p a{color:var(--link);text-decoration:underline;text-underline-offset:4px}

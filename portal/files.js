@@ -1,6 +1,7 @@
 "use strict";
 (async()=>{
  const prefix=document.documentElement.dataset.root||'';
+ const classroom='doc/circuits-and-systems-classroom/';
  // When the original workspace is opened from disk the private catalog stays local.
  if(location.protocol==='file:'){
    await new Promise(resolve=>{
@@ -16,10 +17,11 @@
  // Public file browsing lists usable downloads and pages, not generated scripts.
  if(!local){
    const all=db.dirs, parents=new Set([0]);
-   function insideContest(i){while(i>0){if(all[i][1]==='ciciec')return true;i=all[i][0]}return false}
+   function inside(i,folder){while(i>0){if(all[i][1]===folder)return true;i=all[i][0]}return false}
    db.files=db.files.filter(([id,name])=>{
-     const include=(all[id][1]==='opencircuit-eda' && /^(?:workbench|examples|classic|download)\.html$/i.test(name))||
-       (/\.(?:s2p|docx|jpe?g|html)$/i.test(name) && insideContest(id))||
+     const include=(name.endsWith('.md')&&inside(id,'circuits-and-systems-classroom'))||
+       (all[id][1]==='opencircuit-eda' && /^(?:workbench|examples|classic|download)\.html$/i.test(name))||
+       (/\.(?:s2p|docx|jpe?g|html)$/i.test(name) && inside(id,'ciciec'))||
        /\.(?:png|pdf|csv)$/i.test(name)||/^(?:index|web|console|simulator)\.html$/.test(name)||all[id][1]==='examples';
      if(include)for(let i=id;i>0&&!parents.has(i);i=all[i][0])parents.add(i);
      return include
@@ -37,6 +39,9 @@
    if(info[key]!=null&&$('#'+id))$('#'+id).textContent=pretty(info[key]);
  }
  const descriptions={
+  'doc':'电路与系统课堂和设计资料',
+  'doc/circuits-and-systems-classroom':'电路与系统课堂 · 模拟电路讲义与互动实验',
+  'doc/circuits-and-systems-classroom/index.html':'电路与系统课堂 · ADC、PLL、SerDes、放大器、噪声与采样',
   'cadence-bridge/v1':'Cadence Bridge 初版 · 工具、波形与验证报告',
   'cadence-bridge/v2':'Cadence Bridge V2 · 控制台回放、交互波形与 PVT 结果',
   'cadence-bridge/v3-notes':'V3 开发笔记 · 常用操作与复现脚本',
@@ -51,6 +56,10 @@
   'reading':'模拟 CMOS 论文分类及阅读索引',
   'circuitjs':'经典电路实验及浏览器仿真入口',
   'ciciec':'第十一届集创赛 · 赛题、附件、选题推荐及企业调研',
+  'ic-careers':'中国大陆 IC 设计就业行情 · 岗位、薪酬与历期报告',
+  'razavi-bench':'Razavi-Bench · AI 模拟电路推理跑分榜',
+  'razavi-bench/index.html':'Razavi-Bench 实时跑分榜 · 模型排名、分卷得分、Token 与费用',
+  'ic-careers/index.html':'IC 设计就业行情 · 校招与社招薪资、模拟电路、PMIC、ADC、PLL、SerDes、射频、存储与传感器',
   'opencircuit-eda':'OpenCircuit EDA · 在线仿真与 Windows 版下载',
   'opencircuit-eda/download.html':'下载 Windows x64 便携版',
   'opencircuit-eda/examples.html':'CircuitJS 经典电路和 ngspice 测试台',
@@ -105,7 +114,11 @@
    else{
      label=node(copyOnly?'button':'a','main-name',item.title||item.name);
      if(copyOnly)label.onclick=()=>copyName(item.path,label);
-     else{label.href=window.filePrefix+localPath(item.path);label.target='_blank';label.rel='noopener'}
+     else{
+       const inClass=item.ext==='md'&&item.path.startsWith(classroom);
+       label.href=window.filePrefix+(inClass?classroom+'index.html#read/'+localPath(item.path.slice(classroom.length)):localPath(item.path));
+       label.target='_blank';label.rel='noopener'
+     }
    }
    label.title=item.path;box.append(label);
    const sub=isDir?descriptions[item.path]||'文件夹 · '+size(item.size):

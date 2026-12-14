@@ -1,8 +1,45 @@
 # AnalogIC · 观澜模拟集成电路
 
-[站点首页](index.html) · [文件索引](./index.html#files) · [前仿真总报告（PDF）](./pre-simulation/Cadence前仿真总报告.pdf)
+[站点首页](index.html) · [Razavi-Bench 跑分榜](./razavi-bench/index.html) · [电路与系统课堂](./doc/circuits-and-systems-classroom/index.html) · [IC 设计就业行情](./ic-careers/index.html) · [文件索引](./index.html#files) · [前仿真总报告（PDF）](./pre-simulation/Cadence前仿真总报告.pdf)
 
 AnalogIC 是一个面向模拟集成电路学习与设计的静态站点。你可以按拓扑查找电路原图，对照 Cadence 仿真报告分析性能，检索相关论文，也可以在浏览器里调整元件参数、观察波形。
+
+## Razavi-Bench 模拟电路推理跑分榜
+
+打开[综合榜](./razavi-bench/index.html)、[Part 1](./razavi-bench/index.html#part1) 或 [Part 2](./razavi-bench/index.html#part2)，比较 AI 模型分析模拟电路的表现。点击分布图中的柱形筛选分数段，展开模型行查看各轮成绩、评分分布和原站答卷。分卷排名按该卷得分排列，Token 用量与预估费用均按全卷统计。
+
+页面打开时从 [Razavi-Bench 原站](https://razavi-bench.tokenzhang.com/)读取最新成绩，在前台每 60 秒自动检查一次，也可手动刷新。首次使用需要联网。原站不可用时，页面会标明正在使用的备用源或上次同步时间。详见[数据来源和更新说明](./razavi-bench/README.md)。
+
+## 电路与系统课堂
+
+[技术讲义](./doc/circuits-and-systems-classroom/index.html#notes)收录 17 篇英文原文，配有中文标题和导读。按主题筛选，或按 `/` 搜索当前栏目中的标题、文件名与正文。打开讲义后可以使用章节目录、查看 Markdown 源码或下载原文。公式、图表与正文均可离线阅读。
+
+| 学习入口 | 可以怎么用 |
+| --- | --- |
+| [五管差分放大器](./doc/circuits-and-systems-classroom/index.html#read/5T-Differential-Amplifier-Analysis.md) | 从有源负载和差分对出发，推导增益、共模抑制比和噪声。 |
+| [比较器噪声计算](./doc/circuits-and-systems-classroom/index.html#read/Comparator-Noise-Calculation.md) | 结合概率分布图，从判决结果估算输入等效噪声。 |
+| [互动实验](./doc/circuits-and-systems-classroom/index.html#labs) | 按 ADC、PLL、SerDes、电路与系统筛选 15 项实验。点标题联网打开实验，点下方链接直接读本地 Markdown 中的实验说明或核查记录。 |
+| [项目文档](./doc/circuits-and-systems-classroom/index.html#docs) | 查看原作者的仓库说明、网站开发指南、课程核查等 6 份文档。 |
+
+内容来自 Token Zhang 的 [Circuits & Systems Classroom](https://github.com/Arcadia-1/circuits-and-systems-classroom/tree/e3586f7ff397dcf3037a6466da23a98084c69f67)，遵循 [MIT 许可](./doc/circuits-and-systems-classroom/LICENSE)。[课程原站](https://circuits-and-systems.tokenzhang.com/)与本地讲义按各自实际内容编目。修改讲义后，在工程根目录运行 `python -B portal/export.py --classroom-only` 刷新阅读页数据和公开索引，需安装 `beautifulsoup4` 和 `markdown-it-py`。只阅读无需安装依赖。
+
+## 中国大陆 IC 设计就业行情
+
+[打开行情更新表](./ic-careers/index.html)，点击日期查看当天报告。每次更新保留北京时间、材料链接和当期结论，同一天的旧版可在日期下展开。
+
+| 日期 | 更新时间（北京时间） | 更新内容 |
+| --- | --- | --- |
+| [2026-12-14](./ic-careers/index.html?issue=2026-12-14T11%3A02) | 11:02 · [初版 10:41](./ic-careers/index.html?issue=2026-12-14T10%3A41) | 增补模拟芯片设计、模拟版图、制造与封装招聘同比，新增 2027 年行业展望。 |
+
+| 入口 | 首期内容 |
+| --- | --- |
+| [行业展望](./ic-careers/index.html?issue=2026-12-14T11%3A02#forecast) | 对照国内生产、招聘和全球销售预测，按产品线列出判断与后续观察指标。 |
+| [设计方向对比](./ic-careers/index.html?issue=2026-12-14T11%3A02#tracks) | 11 个模拟与混合信号方向，按校招或社招样本单位数排序。展开查看岗位要求、项目建议与出处。 |
+| [薪酬样本](./ic-careers/index.html?issue=2026-12-14T11%3A02#pay) | 6 条校招、8 条社招报价与 4 项平台均值，按不同口径展示，可下载带来源的 CSV。 |
+| [公司与招聘](./ic-careers/index.html?issue=2026-12-14T11%3A02#companies) | 10 家企业，涵盖大陆芯片公司和联发科技（MediaTek）大陆岗位，分开记录经营指标、招聘计划与招聘入口。 |
+| [读研选组](./ic-careers/index.html?issue=2026-12-14T11%3A02#labs) | 按方向查 10 个代表课题组，含牛胜普、刘佳欣、孙楠。查看公开成果、招生依据与进组前值得问的问题。 |
+
+[项目说明与首期材料](./ic-careers/README.md)介绍数据范围、样本局限和更新方法。
 
 ## 在线仿真、下载与集创赛
 
@@ -21,8 +58,10 @@ AnalogIC 是一个面向模拟集成电路学习与设计的静态站点。你�
 
 | 模块 | 可以做什么 |
 | --- | --- |
+| [电路与系统课堂](./doc/circuits-and-systems-classroom/index.html) | 阅读电路讲义、公式和仿真图，按主题查找互动实验。 |
+| [Razavi-Bench 跑分榜](./razavi-bench/index.html) | 按模型、厂商和分数段查找成绩，对比模拟电路推理得分、满分率与成本。 |
 | [Cadence 前仿真](./pre-simulation/web.html) | 查看电流基准、全差分运放、LDO、DAC、ADC 和 PLL 的原图、测试条件与结果，共 689 项分析。 |
-| [电路参考库](./circuit-reference/) | 从 9,360 条电路记录中按拓扑、来源、器件数量和网表状态筛选，放大查看原图。 |
+| [电路参考库](./circuit-reference/) | 按拓扑、来源、器件数量或网表状态筛选，查看中文说明、原文和原理图，也可[只看原站 Verified 电路](./circuit-reference/index.html?verified=1)。 |
 | [PaperDB 论文库](./PaperDB/) | 按标题、作者、年份或 DOI 检索 JSSC 与 ISSCC 论文题录，跳转至出版页面。 |
 | [Cadence Bridge](./cadence-bridge/v2/web.html) | 对比五个工艺角的运放波形，查看 45 组工艺、电压与温度（PVT）条件下的指标。 |
 | [模拟 IC 阅读库](./reading/) | 按专题与难度选择文献，查看先修知识、推荐理由和阅读重点。 |
@@ -40,7 +79,7 @@ Cadence Bridge 展示已完成的仿真数据。需要实时修改电路并重�
 
 ## 项目文件放在哪里
 
-在本机工程中，每个项目只有一个一级目录。日常使用从首页或桌面快捷方式进入。日常更新只生成公开文件和索引。整站和单个项目的 ZIP 按需打包。
+从首页或桌面快捷方式进入各项目。课程和工具资料统一放在 `doc/` 下。日常更新只生成公开文件和索引。整站和单个项目的 ZIP 按需打包。
 
 | 项目目录 | 主要内容 |
 | --- | --- |
@@ -50,10 +89,14 @@ Cadence Bridge 展示已完成的仿真数据。需要实时修改电路并重�
 | `PaperDB/` | 论文检索、数据库、`audit/` 核查结果和 `archives/` 原始分卷 |
 | `reading/` | 模拟 CMOS 阅读页与 `library/` 阅读资料 |
 | `ciciec/` | 赛题、附件、选题推荐及企业调研 |
+| `ic-careers/` | IC 设计就业报告、薪酬样本、公司招聘、研究生选组和按期保存的来源 |
+| `razavi-bench/` | 模拟电路推理跑分榜、原站数据读取脚本与指标说明 |
 | `circuit-reference/` | 电路参考库、预览、网表与维护工具 |
 | `pre-simulation/` | 前仿真报告、原图和复现记录 |
 | `portal/` | 首页资源、预览服务、导出和打包工具 |
 | `deploy-to-github/` | 发布工具与使用说明 |
+| `doc/circuits-and-systems-classroom/` | 上游仓库快照、图表与交互实验源码，新增的中文导航页为 `index.html`，阅读器资源放在 `classroom/` |
+| `doc/tool/` | 本机保留的 `Toolbox/`（ADCToolbox）和 `gmoverid-skill/` 源码及中文 Word 指南，不随课堂网页发布 |
 | `docs/model/` | 各工程共用的本机工艺库，保留原路径 |
 
 ## 站点目录与部署

@@ -6,3 +6,36 @@
 .preview-btn{background:#fff;border:1px solid var(--edge);width:218px;height:145px;border-radius:11px;display:grid;place-items:center;color:#34536a;cursor:zoom-in;flex:none;overflow:hidden;font-size:13px}.preview-btn:disabled{opacity:1}.preview-btn:hover{border-color:var(--link)}.preview-btn .preview{display:block;width:100%;height:141px;object-fit:contain}
 .drawing-view{width:min(96vw,1550px);max-width:none;height:92dvh;max-height:none;padding:0}.drawing-view div{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--edge)}.drawing-view button{color:var(--link);white-space:nowrap}.drawing-view strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-right:auto}.drawing-view section{overflow:auto;background:white;height:calc(100% - 56px)}.drawing-view img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}.drawing-view .zoom img{width:225%;height:225%;min-width:1100px;cursor:zoom-out}
 @media(max-width:710px){.preview-btn{width:100%;height:200px}.preview-btn .preview{height:196px}.drawing-view{width:96vw}.drawing-view div{gap:10px;font-size:13px;padding:0 10px}}
+.reference-filters #facets{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr}
+.reference-filters #facets select,.reference-filters #facets input[type=number]{width:100%;min-width:0}
+.verified-filter{display:flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap;font-weight:600;color:var(--link);font-size:14px;gap:7px;border-radius:9px;background:var(--soft);min-height:40px}
+#facets .verified-filter input{flex:none;min-width:0;width:16px;height:16px;margin:0;accent-color:#087660}
+.verified-filter:has(:checked){background:#d7f1e6;color:#075b49}
+.reference-card{cursor:pointer;align-items:center}
+.reference-card:hover,.reference-card:focus-within{border-color:var(--link);box-shadow:var(--shadow)}
+.reference-card .preview-btn{cursor:pointer}
+.reference-card h2 button{text-align:left;overflow-wrap:anywhere;min-width:0}
+.reference-card .snippet{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;margin-top:8px}
+.reference-card .links button:hover{color:white}
+.reference-view{padding:0;width:min(1040px,94vw);max-height:92dvh}
+.reference-head{padding:18px 22px;display:flex;gap:20px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);background:var(--card);position:sticky;top:0;z-index:2}
+.reference-head h2{font:650 20px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+.reference-head button{white-space:nowrap;font-size:14px;color:var(--link);background:var(--soft);padding:6px 12px;border-radius:7px}
+.reference-content{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:start;gap:24px;padding:22px}
+.reference-image{text-align:center;color:var(--faint);position:sticky;top:110px}
+.reference-image .preview-btn{width:100%;height:min(53vh,480px);margin-bottom:6px}
+.reference-image .preview-btn .preview{height:100%;min-height:0;max-height:min(53vh,480px)}
+.reference-meta{border-top:1px solid var(--edge);margin-top:18px;padding-top:8px;color:var(--faint);font-size:13px;overflow-wrap:anywhere}
+.reference-meta p{margin:5px 0}
+.reference-info>a{display:inline-block;background:var(--accent);color:white;padding:8px 15px;border-radius:8px;margin-top:14px}
+.reference-info>a:hover{color:white;opacity:.9}
+@media(max-width:760px){
+  .reference-filters #facets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .verified-filter{font-size:12px;gap:4px}
+  .reference-card{align-items:stretch}
+  .reference-head{padding:13px 15px;gap:12px}
+  .reference-head h2{font-size:16px}
+  .reference-content{grid-template-columns:100%;gap:12px;padding:15px}
+  .reference-image{position:static}
+  .reference-image .preview-btn,.reference-image .preview-btn .preview{height:25dvh}
+}
