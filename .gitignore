@@ -135,6 +135,8 @@
 /doc/circuits-and-systems-classroom/web/*
 !/doc/circuits-and-systems-classroom/web/analytics/
 /doc/circuits-and-systems-classroom/web/analytics/*
+!/docs/
+/docs/*
 !/ic-careers/
 /ic-careers/*
 !/opencircuit-eda/
@@ -1619,6 +1621,10 @@
 !/razavi-bench/scores.js
 !/reading/data.js
 !/reading/index.html
+
+# Additional documents for Git upload
+!/docs/skill/
+!/docs/大学指南.md
 
 # Private project - local only
 /pre-simulation/20261215-HCXH11/
