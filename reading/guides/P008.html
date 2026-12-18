@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P008 · Design Techniques for Fully Integrated Switched-Capacitor DC-DC Converters</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P008">← 阅读库 · P008</a> <a href="../pdf.html?id=P008">查看论文</a></nav>
+<main><h1>P008｜选读卡片</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>Design Techniques for Fully Integrated Switched-Capacitor DC-DC Converters</strong>。Hanh-Phuc Le、Seth R. Sanders、Elad Alon；IEEE Journal of Solid-State Circuits (JSSC)，2011，46(9)，2120-2131。DOI：<a href="https://doi.org/10.1109/JSSC.2011.2159054">10.1109/JSSC.2011.2159054</a>。</p>
+<p>难度 <strong>3/5</strong>；先备：电荷守恒、周期稳态、电阻导通损耗、寄生电容与驱动。</p>
+<p><strong>实际已读范围</strong>：已读IEEE出版摘要和Berkeley作者书目；未读该JSSC论文全文。</p>
+<h2>为什么读它</h2>
+<p>先建立SC变换器的损耗模型，再读追求最高效率的单芯片，能避免只比较峰值。原始摘要明确讨论多拓扑和门极驱动，采用32 nm SOI原型验证；32相交错可配置三种拓扑，覆盖不同输出电压。<a href="https://ieeexplore.ieee.org/document/5948387/">IEEE摘要</a></p>
+<h2>全文阅读任务</h2>
+<p>把损耗拆成电荷转移相关损耗、开关导通损耗、底板寄生、门极驱动及控制开销，再看面积固定时如何分配开关与电容。拓扑改变时，重新核对各管浮动源端、栅压与耐压条件；不能只修改理想电容连接表。</p>
+<p><strong>教学检查</strong>：固定电容提高频率，有时降低等效输出阻抗，却增加切换损耗，所以最佳频率依赖负载、工艺电容密度和寄生参数。列出这些依赖条件后，再读P009 · Ramadass：数字电容调制开关电容变换器的电容调制方案与P014 · Ma：交叉耦合混合开关电容buck的混合SC-Buck。</p>
+<p>本卡片没有声称读过该文全文，也未把作者后续博士论文中的案例当作本JSSC原型。补充教材可从<a href="https://power.eecs.berkeley.edu/publications.html">Berkeley作者书目</a>查找。</p>
+<h2>原始来源</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/JSSC.2011.2159054">DOI出版入口</a>：题名、作者、年份、会刊定位；非已读全文声明。</li>
+<li><a href="https://ieeexplore.ieee.org/document/5948387/">IEEE Xplore原始出版页</a>：原始摘要、拓扑重构与原型条件、书目信息。</li>
+<li><a href="https://api.crossref.org/works/10.1109/JSSC.2011.2159054">Crossref出版元数据</a>：IEEE登记的书目信息；不用于替代电路正文。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2011.2159054">出版社/DOI入口</a></p>
+<p>关联阅读：P009；P014。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P014 · A Cross-Coupled Hybrid Switched-Capacitor Buck Converter With Extended Conversion Range and Enhanced DCR Loss Reduction</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P014">← 阅读库 · P014</a> <a href="../pdf.html?id=P014">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P014｜选读卡片</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>A Cross-Coupled Hybrid Switched-Capacitor Buck Converter With Extended Conversion Range and Enhanced DCR Loss Reduction</strong>。Qiaobo Ma、Huihua Li、Xiongjie Zhang、Anyang Zhao、Yang Jiang、Man-Kay Law、Rui P. Martins、Pui-In Mak；IEEE Journal of Solid-State Circuits (JSSC)，2024，59(10)，3192-3203。DOI：<a href="https://doi.org/10.1109/JSSC.2024.3416408">10.1109/JSSC.2024.3416408</a>。</p>
+<p>难度 <strong>4/5</strong>；先备：P008/P011；双路径功率流、伏秒平衡、DCR、浮动电平转换。</p>
+<p><strong>实际已读范围</strong>：已读IEEE原始摘要并核对澳门大学作者页与Crossref元数据；未读全文。</p>
+<h2>原文摘要与入选理由</h2>
+<p>该文通过交叉耦合混合SC-Buck功率通路扩大变比覆盖，并降低电感DCR相关损耗；摘要同时提到正负浮动域间的电平转换。它适合把拓扑分析推进到BCD芯片门极驱动与系统供电条件。<a href="https://ieeexplore.ieee.org/document/10584550/">IEEE原始摘要</a></p>
+<p>180 nm BCD原型面向2.7–4.2 V输入、1–1.8 V输出，并使用两只外部4.7 µH电感。该工作以集成功率管理芯片为核心，<strong>不是纯板级拓扑，也不是无外接功率元件电源</strong>；比较面积与效率时要保持这条系统边界。</p>
+<h2>阅读任务与自检</h2>
+<p>沿每个开关状态追踪负载、电容和电感三条电流路径，判断多少电流绕过电感、平均电感电流如何变化，以及新增开关会不会抵消DCR节省。接着检查跨0.5变比附近是否平滑，浮动驱动有无负压及器件应力问题。</p>
+<p><strong>教学检查</strong>：减小电感平均电流可以降低部分电阻损耗，但总损耗还包含纹波RMS与新增开关压降。仅展示平均电感电流下降，不能独立证明总效率提高。先读P008 · Le：全片上开关电容变换器设计方法和P011 · Kim：三电平DC-DC与DVFS，再按原文实测条件评估。</p>
+<h2>原始来源</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/JSSC.2024.3416408">DOI出版入口</a>：题名、作者、年份、会刊定位；非已读全文声明。</li>
+<li><a href="https://ieeexplore.ieee.org/document/10584550/">IEEE Xplore原始出版页</a>：原始摘要、180nm BCD原型、外部电感及工作范围。</li>
+<li><a href="https://api.crossref.org/works/10.1109/JSSC.2024.3416408">Crossref出版元数据</a>：IEEE登记的书目信息；不用于替代电路正文。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2024.3416408">出版社/DOI入口</a></p>
+<p>关联阅读：P008；P011。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

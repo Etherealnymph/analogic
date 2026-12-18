@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P010 · A Battery-Less Thermoelectric Energy Harvesting Interface Circuit With 35 mV Startup Voltage</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P010">← 阅读库 · P010</a> <a href="../pdf.html?id=P010">查看论文</a></nav>
+<main><h1>P010｜选读卡片</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>A Battery-Less Thermoelectric Energy Harvesting Interface Circuit With 35 mV Startup Voltage</strong>。Yogesh K. Ramadass、Anantha P. Chandrakasan；IEEE Journal of Solid-State Circuits (JSSC)，2011，46(1)，333-341。DOI：<a href="https://doi.org/10.1109/JSSC.2010.2074090">10.1109/JSSC.2010.2074090</a>。</p>
+<p>难度 <strong>3/5</strong>；先备：Boost基本原理、源内阻、启动能量、电源时序。</p>
+<p><strong>实际已读范围</strong>：已核对期刊出版信息、MIT官方论文介绍及其ISSCC会议版摘要；未读JSSC全文。</p>
+<h2>入选理由与证据边界</h2>
+<p>能量采集接口必须解决“从没有储能到开始运行”的问题。这项工作报告35 mV热电启动，但它采用<strong>机械辅助启动</strong>，不能描述为35 mV全电路自主冷启动。该限定可从MIT官方会议版摘要核对；本轮未读JSSC全文。<a href="https://dspace.mit.edu/entities/publication/972d08b9-547c-4fac-83a3-78d53752f531">MIT会议版入口</a></p>
+<h2>具体读法</h2>
+<p>把启动阶段、主功率转换阶段、储能阶段和负载供电阶段分开，逐项标注能量从哪里来。之后检查热电源内阻、开路电压、可用功率、启动所需时间，以及最大功率传输控制是否与启动阶段共用电路。</p>
+<p><strong>教学检查</strong>：若把热电源近似为电压源串电阻，最大可取功率与开路电压平方成正比，并随内阻增大而下降。因此，仅比较最低输入电压不足以判断谁更容易启动。源条件变化后，冷启动电路可能达到电压阈值，却仍没有足够能量完成整个供电时序。</p>
+<p><strong>版本</strong>：ISSCC2010与JSSC2011合并一项；<a href="https://doi.org/10.1109/ISSCC.2010.5433835">会议DOI</a>。与P001 · Banba：低压带隙基准的参考启动问题相联系，但不要把参考自身启动等同整个能量采集系统冷启动。</p>
+<h2>原始来源</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/JSSC.2010.2074090">DOI出版入口</a>：题名、作者、年份、会刊定位；非已读全文声明。</li>
+<li><a href="https://dspace.mit.edu/entities/publication/972d08b9-547c-4fac-83a3-78d53752f531">MIT官方会议版仓储</a>：相关ISSCC2010工作摘要，机械辅助启动的性质。</li>
+<li><a href="https://api.crossref.org/works/10.1109/JSSC.2010.2074090">Crossref出版元数据</a>：IEEE登记的书目信息；不用于替代电路正文。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2010.2074090">出版社/DOI入口</a></p>
+<p>关联阅读：P001。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

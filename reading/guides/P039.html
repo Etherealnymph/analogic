@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P039 · A 12-bit intrinsic accuracy high-speed CMOS DAC</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P039">← 阅读库 · P039</a> <a href="../pdf.html?id=P039">查看论文</a></nav>
+<main><h1>P039｜无校准的高精度电流舵 DAC：先把误差来源拆开</h1>
+<p><strong>A 12-bit intrinsic accuracy high-speed CMOS DAC</strong><br />
+José Bastos, Augusto M. Marques, Michel S. J. Steyaert, Willy Sansen. JSSC, 1998, 33(12):1959–1969.<br />
+<a href="https://doi.org/10.1109/4.735536">DOI：10.1109/4.735536</a></p>
+<h2>阅读状态</h2>
+<p><strong>简要选读卡片。</strong> 已核验IEEE出版记录、摘要和作者公开页面的可解析引言与结论；尚未完成全文原理图、公式及测量条件的逐项核读。本卡不提供未经核读的图号或晶体管连接解释。作者页面出现1999日期，原刊为1998年12月，按原刊归档。</p>
+<h2>原文可确认的内容</h2>
+<p>该工作在0.5 μm CMOS中采用6+2+4分段电流舵架构，实现不依赖校准、修调或动态平均的12位精度。摘要报告12位条件下300 MS/s，以及改变锁存器供电后的8位500 MS/s。这两组结果对应不同条件，应分别阅读。研究把电流源匹配、系统性梯度与开关控制的动态误差联系起来。[1–2]</p>
+<h2>为什么选它</h2>
+<p>本库把它作为DAC分区的基础入口，理由是它能把“编码决定哪些电流源相加”“器件失配改变电流权重”“开关时序制造动态毛刺”连接起来。这是教学选择，不是对全部DAC经典论文的穷尽排名。难度3/5：建议已学电流镜、基本MOS失配和频谱。</p>
+<h2>读前先区分三个问题</h2>
+<p>以下为一般电路学习提示，不表示本卡已验证原文全部推导：</p>
+<ol>
+<li>标称位数描述输入码字长度，不能直接替代动态有效性能。</li>
+<li>DNL关注相邻码步长，INL关注整体传输特性；高频SFDR还会受到时序和动态非理想因素影响。</li>
+<li>温度计编码可以减少某些大幅同步翻转，但不能自动消除电流源随机失配；分段比例还涉及译码和版图复杂度。</li>
+</ol>
+<h2>取得全文后优先检查</h2>
+<ul>
+<li>找到架构部分，画出6、2、4位分别控制哪些阵列。</li>
+<li>确認随机误差与线性、二次空间梯度在分析中如何区分。</li>
+<li>查看性能表和测试设置，分别记录输出负载、供电、输入频率及12位/8位条件。</li>
+<li>核对“最高更新率”和“目标频率下SFDR”是否属于同一工作点。</li>
+</ul>
+<h2>自检与下一篇</h2>
+<p><strong>为什么不能把12位与500 MS/s直接拼成一句性能结论？</strong> 因为摘要将500 MS/s放在降低锁存器供电后的8位条件下，两组实验条件不同。[1]</p>
+<p><strong>仅增加温度计编码是否足以保证高精度？</strong> 不足。编码和电流源实际匹配是不同问题；这是读全文时应验证的分析线索。</p>
+<p>之后阅读P040，比较“通过电路与版图获得固有精度”和“通过后台校准减轻失配”两种思路。这里的比较只说明研究问题，尚未做跨论文同条件数值排名。</p>
+<h2>来源</h2>
+<ol>
+<li><a href="https://ieeexplore.ieee.org/document/735536/">IEEE Xplore：出版信息和摘要</a>。</li>
+<li><a href="https://www.researchgate.net/publication/2977907_A_12-bit_intrinsic_accuracy_high-speed_CMOS_DAC">José Bastos作者公开页面：原刊正文的可解析部分</a>。</li>
+</ol>
+<p>核验日期：2026-10-11。全文图表核读及PDF文件仍待补充。</p>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/4.735536">出版社/DOI入口</a></p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

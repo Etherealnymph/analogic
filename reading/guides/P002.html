@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P002 · A 300 nW, 15 ppm/°C, 20 ppm/V CMOS Voltage Reference Circuit Consisting of Subthreshold MOSFETs</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P002">← 阅读库 · P002</a> <a href="../pdf.html?id=P002">查看论文</a></nav>
+<main><h1>P002｜Ueno：用MOS温度特性构成超低功耗电压基准</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>A 300 nW, 15 ppm/°C, 20 ppm/V CMOS Voltage Reference Circuit Consisting of Subthreshold MOSFETs</strong>。Ken Ueno、Tetsuya Hirose、Tetsuya Asai、Yoshihito Amemiya；JSSC，2009，44(7)，2047–2054。DOI：<a href="https://doi.org/10.1109/JSSC.2009.2021922">10.1109/JSSC.2009.2021922</a>。难度 <strong>3/5</strong>；推荐先读P001 · Banba：低压带隙基准。</p>
+<p><strong>完整导读</strong>：已读含仓储封面的9页PDF中完整论文正文；视觉核对PDF第3页Fig.1与式(1)–(10)、第5页Fig.3。以下定位使用印刷页，PDF页码比印刷起页多一页封面。<a href="https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/39949/1/jssc_ueno2009.pdf">原文</a>。</p>
+<h2>这篇解决什么问题</h2>
+<p>当常开偏置只能消耗几百纳瓦时，传统二极管带隙中的电阻、放大器和支路电流可能成为主要负担。该文适合用来学习另一条路线：把MOS阈值的负温漂与弱反型中正比于热电压的项相加。阅读目标是理解补偿成立的器件条件，以及“温漂小”为什么不代表“未经修调的绝对电压很准”。</p>
+<h2>原文事实与关键定位</h2>
+<p>2048页Fig.1是核心：一个修改的β倍增自偏置电路提供电流，另一组MOS形成电压关系。<strong>MR1作为电阻时工作在强反型线性区</strong>，不要把标题理解成每一只管都处于亚阈值。2050页Fig.3增加电源抑制、启动与滤波部分，实际设计应沿此完整图阅读。[原文，Fig.1、3]</p>
+<p>0.35 µm CMOS样品中，17个同晶圆样本的温度系数范围为7–45 ppm/°C，平均约15 ppm/°C，范围为−20至80 °C；7 ppm/°C是其中较好样品，不是全体保证值。作者还报告约745 mV输出及1.4–3 V供电范围内20 ppm/V线性调整率。[原文，Fig.7–12，pp.2051–2052]</p>
+<h2>先用指数关系理解核心：教学推演</h2>
+<p>弱反型MOS在漏源电压足够大时，可以写成</p>
+<p>$$
+I_D\approx K I_0\exp\left(\frac{V_{GS}-V_{TH}}{\eta V_T}\right).
+$$</p>
+<p>$K$为尺寸因子，$\eta$是亚阈值斜率因子。一般需漏源电压达到若干倍热电压，才能忽略反向指数项；低压角落若失去这个条件，不能继续使用简化式。</p>
+<p>让两只匹配器件通过相同电流，只改变尺寸，就可把指数电流关系变为栅源电压差。原文式(4)给出核心电阻管上的电压与 $\eta V_T\ln(K_2/K_1)$ 有关。因此并非“极低电流产生神奇精确电压”，而是电流比或尺寸比经过对数运算，留下可预测的温度项。</p>
+<p>再看式(7)，输出由数个栅源电压相加减组成：</p>
+<p>$$
+V_{REF}=V_{GS4}-V_{GS3}+V_{GS6}-V_{GS5}+V_{GS7}.
+$$</p>
+<p>把各项代入弱反型模型，公共阈值和电流项会有选择地抵消，剩余一个阈值项以及若干含热电压和尺寸比的项。若在目标范围内近似 $V_{TH}=V_{TH0}-\kappa T$，就可以通过尺寸比让一阶温度斜率接近零。文中的 $V_{TH0}$ 是模型外推参数，<strong>不是让芯片在0 K工作</strong>。</p>
+<p>理解到这里，应停下来检查两个问题：使用的器件是否具有相同阈值温度行为；这些电流比是否在全温范围保持不变。若不同支路出现漏电、有限输出阻抗或体效应差异，纸面上的公共项就不再真正公共。</p>
+<h2>完整电路中的代价与证据边界</h2>
+<p>电源扰动会经电流镜输出阻抗、器件体端和寄生电容到达参考节点。增加调节环路可削弱某些路径，但同时引入极点与启动约束。因此，PSRR应带频率、供电和滤波电容条件阅读。原文2052页的低频电源到输出传递约为−45 dB，属于带滤波条件下的频域结果，不能直接推成宽带噪声指标。[原文，Fig.3、9]</p>
+<p>下列判断属于设计分析：降低支路电流可能增大输出阻抗，采样电容抽取电荷时更容易拉动参考；延长恢复时间的同时，也可能使启动更慢。为ADC或RF偏置选用这类参考时，应先确定负载输入类型，再决定是否增加缓冲。缓冲器的功耗可能超过参考核心，因此总系统预算比“核心纳瓦数”更有意义。</p>
+<p>阈值温漂被补偿，并不意味着晶圆间阈值偏差被补偿。样本来自同一晶圆，所见离散程度不能自动代表批次间良率。原文同时给出器件过程波动的仿真，宜把同晶圆统计和全工艺变化分开看。[原文，§II-C及§IV]</p>
+<h2>自检题与答案</h2>
+<ol>
+<li>**为什么不能只采用理想电阻替换MR1后照抄尺寸？**其电阻值由MOS工作点决定，与参考电压和器件参数耦合；替换后自偏置方程改变。</li>
+<li>**文中的数十纳安支路电流等于总电源电流吗？**不等于。需把镜像、放大器和启动稳态漏电等支路相加；总功耗应由电源端计算。</li>
+<li>**7 ppm/°C和15 ppm/°C冲突吗？**不冲突，分别反映较好样品和样本平均；二者都必须附温区与样本条件。</li>
+</ol>
+<h2>小练习：区分三种误差</h2>
+<p>先按盒式定义计算：参考约745 mV，在100 °C跨度内最大与最小值相差0.48 mV时，温度系数约为</p>
+<p>$$
+\frac{0.48\times10^{-3}}{0.745\times100}\times10^6\approx6.4\ \mathrm{ppm/K}.
+$$</p>
+<p>这是根据取整数值的教学计算，不能据此否定原文7 ppm/°C的报告。再假设另一芯片全温曲线上移10 mV而形状基本不变：温漂仍可很小，但绝对误差明显增大。最后给电源加入10 mV正弦波，分析它属于随频率变化的电源耦合，而非温漂。完成这三步后，再写基准指标表就不容易混淆精度、稳定度和抑制能力。</p>
+<h2>来源与版本</h2>
+<ul>
+<li><a href="https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/39949/1/jssc_ueno2009.pdf">HUSCAP原文PDF</a>：上述公式、电路和统计依据。</li>
+<li><a href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/39949/">北海道大学仓储书目</a>：正式出版信息。</li>
+<li>正文参考文献[14]指向ESSCIRC 2008相关会议工作，题名为“A 0.3-µW, 7 ppm/°C CMOS voltage reference circuit for on-chip process monitoring in analog circuits”；此处不再计数，会议DOI未单独核验。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · 本地原文PDF</p>
+<p>关联阅读：P001。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

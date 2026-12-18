@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P033 · An Ultra-Low-Voltage Bias-Current-Free Fractional-N Hybrid PLL With Voltage-Mode Phase Detection and Interpolation</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P033">← 阅读库 · P033</a> <a href="../pdf.html?id=P033">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P033｜0.5 V 混合 PLL：用电压模式完成相位检测和插值</h1>
+<p><strong>选读卡片｜2025｜04 时钟与频率子系统｜RF优先｜难度 4/5</strong></p>
+<h2>文献</h2>
+<p>Liqun Feng, Xuansheng Ji, Longhao Kuang, Qianxian Liao, Su Han, Jiahao Zhao, Woogeun Rhee, Zhihua Wang. <em>An Ultra-Low-Voltage Bias-Current-Free Fractional-N Hybrid PLL With Voltage-Mode Phase Detection and Interpolation</em>. <strong>JSSC, 2025, 60(1):85–98</strong>. DOI：<a href="https://doi.org/10.1109/JSSC.2024.3456566">10.1109/JSSC.2024.3456566</a>。<a href="https://pure.skku.edu/en/publications/an-ultra-low-voltage-bias-current-free-fractional-n-hybrid-pll-wi/">作者机构记录与摘要</a>。</p>
+<p>**年份与阅读范围：**2024 年在线，2025 年正式卷期。已读机构作者摘要，未取得本地 PDF，未读电路细节、积分带宽或完整测量图。</p>
+<h2>为什么值得选</h2>
+<p>低电源电压会压缩晶体管堆叠和模拟信号摆幅的空间。摘要给出的路线包括占空比相关相位检测、无源电压模式相位插值，以及模拟比例路径和数字积分路径。这使它适合与 P030 · Maneatis：自偏置DLL与PLL 的传统自偏置思路对照，也符合 RF 频率合成的低功耗阅读方向。[出处：作者摘要；对照路线为导读建议。]</p>
+<h2>摘要层面已确认</h2>
+<p><strong>28 nm CMOS、2.42 GHz、0.5 V、0.78 mW</strong>；摘要报告 <strong>607 fs RMS</strong> 抖动、<strong>−59 dBc</strong> 带内分数杂散和 <strong>−245.4 dB</strong> FoM。所读摘要未给出抖动积分频带，不能据此与 P031 · Elmallah：环振fractional-N PLL 单凭 fs 数值排名。</p>
+<h2>读全文要解决的三个问题</h2>
+<ol>
+<li>相位误差如何变成电压或占空比，线性范围和分辨率由哪些器件量决定？</li>
+<li>模拟比例路径与数字积分路径分别控制什么，离散更新与路径延迟怎样影响稳定性？</li>
+<li>电源扰动如何耦合至相位检测、插值和振荡器，各路径是否有独立测量证据？</li>
+</ol>
+<p><strong>教学补充：</strong>“Bias-Current-Free”不等于没有功耗；动态充放电、时钟网络和数字运算依然消耗能量。用 $P\sim C V^2 f$ 只能估计动态开销，还要把噪声、建立时间及调制残差放进同一预算。这个一般关系不是对该芯片功耗组成的实测分解。</p>
+<h2>小练习与自检</h2>
+<p>建立比例路径连续、积分路径离散更新的二阶行为模型，扫数字更新延迟并检查极点；再加入相位检测增益随供电变化的模型。<strong>练习未运行，参数并非论文提取值。</strong></p>
+<p>自检：减小静态电流后是否可以忽略参考时钟功耗？<strong>不能；低功耗设计中动态时钟和校准开销可能成为主要部分。</strong></p>
+<p>**前置：**PLL、低电压 MOS、电压采样和相位插值；**关联：**P032 · Feng：DTC-free注入锁定滤波PLL 关注另一种分数量化噪声处理方式。</p>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2024.3456566">出版社/DOI入口</a></p>
+<p>关联阅读：P030；P031；P032。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

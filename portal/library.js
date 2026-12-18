@@ -70,6 +70,11 @@
  }
  function paper(r,body,bar){
    if(r.authors)body.append(el('p',r.authors,'note'));
+   if(mode==='reading'){
+     const local=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+     bar.append(link('HTML 导读','guides/'+r.id+'.html'),link(local||r.online?'查看 PDF':'打开本机 PDF','pdf.html?id='+r.id));
+     if(local)bar.append(link('下载 PDF',r.pdf,r.pdf.split('/').pop()));
+   }
    if(r.reason){
      body.append(el('p',r.reason));
      const d=el('details');d.append(el('summary','先修知识与关键词'),el('p',r.pre),el('p',r.tags,'note'));body.append(d)

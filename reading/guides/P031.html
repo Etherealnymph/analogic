@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P031 · A 3.2-GHz 405 fsrms Jitter -237.2 dB FoMJIT Ring-Based Fractional-N Synthesizer</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P031">← 阅读库 · P031</a> <a href="../pdf.html?id=P031">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P031｜环振 fractional-N：把倍频、TDC 与 DTC 校准放进同一系统</h1>
+<p><strong>选读卡片｜2022｜04 时钟与频率子系统｜难度 4/5</strong></p>
+<h2>文献</h2>
+<p>Ahmed Elmallah, Junheng Zhu, Amr Khashaba, Karim M. Megawer, Ahmed Elkholy, Pavan Kumar Hanumolu. <em>A 3.2-GHz 405 fsrms Jitter -237.2 dB FoMJIT Ring-Based Fractional-N Synthesizer</em>. <strong>JSSC, 2022, 57(3):698–708</strong>. DOI：<a href="https://doi.org/10.1109/JSSC.2022.3143468">10.1109/JSSC.2022.3143468</a>。<a href="https://experts.illinois.edu/en/publications/a-32-ghz-405-fsrms-jitter-2372-db-fomjit-ring-based-fractional-n-/">作者机构记录与摘要</a>。</p>
+<p>**访问与实际阅读：**已核实书目信息并阅读机构记录中的作者摘要；未取得本地全文，未阅读晶体管电路、时序图或测量积分区间。本卡片不提供未经读取的图号。正式期刊年份为 2022。</p>
+<h2>为什么值得选</h2>
+<p>摘要描述的架构结合参考倍频、二位 TDC、DTC 量化噪声抵消，以及片上误差校准。它适合接在 P030 · Maneatis：自偏置DLL与PLL 后阅读：从“让模拟参数跟踪”推进到“估计并修正具体误差源”。它的环振频率合成主题也便于与 LC VCO 方案比较面积和噪声预算。[出处：上述作者摘要。]</p>
+<h2>摘要层面已确认</h2>
+<p>该设计为 <strong>65 nm CMOS</strong>，从 <strong>96 MHz</strong> 参考产生 <strong>3.2 GHz</strong> 输出；摘要报告 <strong>1 V、11.7 mW</strong>，整数和分数模式积分 RMS 抖动分别为 <strong>306 fs、405 fs</strong>。所读摘要未说明积分上下限，因此这些数值不能直接与其他论文的抖动排序。标题中的 FoM 也不替代完整测试条件。</p>
+<h2>带着什么问题读全文</h2>
+<p>先画出每个误差的观测点和修正量：倍频器误差、TDC 判决阈值、DTC 增益及分段线性误差分别由谁观察？校准是否彼此耦合，收敛后是否持续消耗功率？再核对测试是否覆盖最坏分数频点、参考杂散和温度变化。</p>
+<p>**教学补充：**DTC 把数字码变成时间，码与延时的关系不线性时，原本应抵消的量化误差会留下确定性残差。校准精度之外，还要问它在多快的 PVT 漂移下仍有效。这个判断不是从 405 fs 一个数字就能得到。</p>
+<h2>小练习与自检</h2>
+<p>建立含二次误差的时间映射 $t(d)=ad+b+cd^2$，比较只校正增益与分段线性校正后的残差谱；保持同样的码序列以便公平比较。<strong>练习未运行。</strong></p>
+<p>自检：低 RMS 抖动是否证明分数杂散也低？<strong>不能；确定性谱线与宽带积分指标需要分别报告。</strong></p>
+<p>**前置：**PLL、量化噪声、DTC/TDC；**关联：**P037 · Zhang：MDLL后台DTC校准 专门看后台 DTC 校准，P032 · Feng：DTC-free注入锁定滤波PLL 研究不依赖 DTC 的另一条路线。</p>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2022.3143468">出版社/DOI入口</a></p>
+<p>关联阅读：P030；P032；P037。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

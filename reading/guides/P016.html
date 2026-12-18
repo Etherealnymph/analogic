@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P016 · Capacitor-Less Design of Power-Rail ESD Clamp Circuit With Adjustable Holding Voltage for On-Chip ESD Protection</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P016">← 阅读库 · P016</a> <a href="../pdf.html?id=P016">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P016｜选读卡片</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>Capacitor-Less Design of Power-Rail ESD Clamp Circuit With Adjustable Holding Voltage for On-Chip ESD Protection</strong>。Chih-Ting Yeh、Ming-Dou Ker；IEEE Journal of Solid-State Circuits (JSSC)，2010，45(11)，2476–2486。DOI：<a href="https://doi.org/10.1109/JSSC.2010.2075370">10.1109/JSSC.2010.2075370</a>。</p>
+<p>难度 <strong>3/5</strong>；先备：MOS寄生器件、RC瞬态、闩锁、ESD触发/保持电压。</p>
+<p><strong>实际已读范围</strong>：已读NYCU官方研究门户摘要并核对卷期页码；未读PDF正文。</p>
+<h2>保护问题与原文摘要</h2>
+<p>电源轨ESD钳位需在短暂静电事件中导通，同时避免正常上电误触发后持续锁住电源。该文研究无显式检测电容的触发设计及可调保持电压，采用65 nm、1.2 V CMOS验证。摘要中的面积节省针对<strong>检测电路</strong>，不能直接套到完整ESD网络面积。<a href="https://scholar.nycu.edu.tw/en/publications/capacitor-less-design-of-power-rail-esd-clamp-circuit-with-adjust/">NYCU官方摘要</a></p>
+<h2>阅读任务</h2>
+<p>分别找触发电压、保持电压、导通持续时间和关断条件，再检查不同上电斜率及异常电源波形。ESD快钳位、慢过压检测和功率过流关断属于不同任务；本条并未覆盖完整保护状态机。</p>
+<p><strong>教学检查</strong>：一张很快导通的波形还不能证明安全上电，因为还需保证事件结束后解除钳位。尝试画“正常上电”和“ESD事件”两条时间线，标出何时触发、何时退出以及判据来自哪个节点。原文未读全文，因此不在此给出虚构阈值或测试等级。</p>
+<p>关联：P005 · Lefebvre：温度系数可校准电流基准提示ESD焊盘漏电会影响纳安测量；保护器件除了泄放能力，也可能影响精密模拟接口。</p>
+<h2>原始来源</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/JSSC.2010.2075370">DOI出版入口</a>：题名、作者、年份、会刊定位；非已读全文声明。</li>
+<li><a href="https://scholar.nycu.edu.tw/en/publications/capacitor-less-design-of-power-rail-esd-clamp-circuit-with-adjust/">NYCU官方研究门户</a>：电路用途、65nm CMOS实现及检测电路面积摘要。</li>
+<li><a href="https://api.crossref.org/works/10.1109/JSSC.2010.2075370">Crossref出版元数据</a>：IEEE登记的书目信息；不用于替代电路正文。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2010.2075370">出版社/DOI入口</a></p>
+<p>关联阅读：P005。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

@@ -28,6 +28,7 @@ const others=[
   ["globe","芯片工作台","查看观澜的芯片设计项目","workbench.html"]
 ];
 function action(text,where,cls=""){
+ if(cls==="download")return '<a download href="'+rootPath+localPath(where)+'">'+text+'</a>';
  if(where[0]==="#")return '<button class="'+cls+'" data-browse="'+where.slice(1)+'">'+text+'</button>';
  return '<a class="'+cls+'" target="_blank" rel="noopener" href="'+rootPath+localPath(where.split("#")[0])+(where.includes("#")?"#"+encodeURIComponent(where.split("#")[1]):"")+'">'+text+'</a>'
 }

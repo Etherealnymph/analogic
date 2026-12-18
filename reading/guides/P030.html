@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P030 · Low-Jitter Process-Independent DLL and PLL Based on Self-Biased Techniques</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P030">← 阅读库 · P030</a> <a href="../pdf.html?id=P030">查看论文</a></nav>
+<main><h1>P030｜自偏置如何让 PLL／DLL 的动态参数跟随工作频率</h1>
+<p><strong>全文导读｜经典｜04 时钟与频率子系统｜入门优先｜难度 3/5</strong></p>
+<h2>文献与阅读边界</h2>
+<p>John G. Maneatis. <em>Low-Jitter Process-Independent DLL and PLL Based on Self-Biased Techniques</em>. <strong>JSSC, 1996, 31(11):1723–1732</strong>. DOI：<a href="https://doi.org/10.1109/JSSC.1996.542317">10.1109/JSSC.1996.542317</a>。<a href="https://ieeexplore.ieee.org/document/542317/">IEEE入口</a>｜<a href="https://class.ece.iastate.edu/djchen/ee507/Maneatis.pdf">课程公开原论文PDF</a>。原文参考文献[2]列出同题 ISSCC 1996 工作，当前以期刊版计一项。</p>
+<p>已取得十页扫描原文，完成全文 OCR 辅助阅读，并目视核对 Fig.1–2、关键推导页和 Table II。扫描文字中的符号以原页为准。以下比例关系是教学化整理，条件在公式旁写明。</p>
+<h2>1. 设计问题与传统瓶颈</h2>
+<p>PLL 的工作频率变化时，VCO 增益、所需偏置及环路动态常一起变化。若电荷泵电流与滤波器参数固定，原本合适的阻尼和相对带宽可能失去平衡。原文把电荷泵、延迟单元和滤波网络的参数联系到同一组内部偏置，以器件比、电容比组织动态参数，而不是分别设定多个无关联的绝对电流。</p>
+<p>**教学解释：**设想把同一时钟电路从低速逐渐调到高速。如果只调振荡器而保持“纠错力度”固定，单位时钟周期内闭环能纠正的比例也会变化。自偏置是在电路里建立共同的标尺，使控制能力随对象一起变化。</p>
+<h2>2. 从器件级到闭环的阅读路线</h2>
+<p>原文 Fig.1 的延迟单元采用差分输入和对称 PMOS 负载；Fig.2 通过半单元复制与反馈产生偏置，使输出摆幅边界与控制电压联系起来。先画清“控制电压—负载—尾电流—延迟”的路径，再读电荷泵。</p>
+<p>**教学化近似：**在平方律近似和固定有效负载成立时，可用下面的尺度关系帮助理解原文，而不要把它们当成先进短沟道器件的精确模型：</p>
+<p>$$
+g_m\propto\sqrt{I_D},\qquad
+t_d\sim\frac{C_{\mathrm{eff}}}{g_m},\qquad
+f_{\mathrm{VCO}}\sim\frac{1}{2nt_d}\propto\sqrt{I_D}.
+$$</p>
+<p>在 DLL 中，相位误差通过电荷泵改变延迟，延迟链本身不增加一个“频率到相位”的积分。PLL 中 VCO 则额外提供相位积分，因此同一套电荷泵、电容并不能直接照搬：PLL 需要适当的零点形成阻尼。</p>
+<p>原文的自偏置设计使电荷泵电流随偏置电流变化，并用可跟踪的等效电阻组织 PLL 滤波器。理解比例即可抓住机制：</p>
+<p>$$
+I_{\mathrm{CP}}\propto I_D,\qquad R\propto I_D^{-1/2}.
+$$</p>
+<p>**教学推论：**前者使调节能力随频率提升，后者使零点相关时间常数同步变化。真正的创新在于这些关系由匹配电路自然产生，仍须保证复制支路、电荷泵与主振荡器处于有效工作区。Fig.11–12 解释了如何通过偏置缓冲器和额外电荷泵实现所需控制量。</p>
+<p>原文式(21)–(22)把阻尼和归一化自然频率写成电容比及器件／环路比例的函数。固定其他比例时，其趋势可写成：</p>
+<p>$$
+\zeta\propto\sqrt{\frac{C_1}{C_B}},\qquad
+\frac{\omega_n}{\omega_{\mathrm{ref}}}\propto\sqrt{\frac{C_B}{C_1}}.
+$$</p>
+<p>这里 $C_B$ 是原文所定义的等效缓冲级电容参数，不能直接替换为随手测得的某个寄生电容；完整系数须回到原式和定义。两种趋势也提示：提高阻尼与提高带宽并非独立旋钮。</p>
+<h2>3. 原图与测量导航</h2>
+<table>
+<thead>
+<tr>
+<th>原文位置</th>
+<th>建议完成的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fig.1–2，p.1723–1724／PDF第1–2页</td>
+<td>标出复制单元、负载和尾电流；找出 Bias Init. 支路</td>
+</tr>
+<tr>
+<td>Fig.7–8，p.1727／第5页</td>
+<td>充放电如何匹配，控制节点怎样减少非理想扰动？</td>
+</tr>
+<tr>
+<td>Fig.11–12，p.1728／第6页</td>
+<td>两条控制作用怎样形成所需滤波行为？</td>
+</tr>
+<tr>
+<td>式(21)–(22)，p.1729／第7页</td>
+<td>哪些是绝对量，哪些是比例，哪些假设已使用？</td>
+</tr>
+<tr>
+<td>Table II，p.1731／第9页</td>
+<td>供电扰动下的峰峰抖动与工作范围是否同一种条件？</td>
+</tr>
+</tbody>
+</table>
+<p>测试芯片采用 <strong>0.5 μm N-well CMOS 门阵列</strong>。Table II 给出 PLL 在 <strong>3.3 V</strong> 下 <strong>2.5 kHz–550 MHz</strong> 的工作范围；在 <strong>250 MHz、叠加 500 mV／1 MHz 方波供电扰动</strong>的测试中，输入跟踪抖动为 <strong>384 ps 峰峰值</strong>，周期间抖动为 <strong>144 ps 峰峰值</strong>。这些是带有刻意供电扰动的指标，不能直接与现代文章的积分 RMS 抖动横比。[数据出处：原文 Table II。]</p>
+<h2>4. 代价与实际使用边界</h2>
+<p>“Process-Independent”应理解为主要动态参数在所用模型下由可匹配比例决定。电容失配、短沟道行为、布线寄生和有限输出阻抗仍会造成误差。自偏置也不是无启动电路：Fig.2 已画出初始化支路，极低偏置下的捕获速度还需单独分析。</p>
+<p>连续时间环路近似还要求带宽充分低于参考频率。调大电流并不保证更好：采样、额外极点和延迟可能先损害相位裕度。供电抑制必须结合复制偏置的响应速度及供电扰动频率检查。</p>
+<h2>5. 自检问答</h2>
+<ol>
+<li><strong>为什么 DLL 和 PLL 不能使用完全相同的稳定性结论？</strong> VCO 把频率误差积成相位，PLL 比纯延迟控制路径多一个积分。</li>
+<li><strong>自偏置是否让绝对振荡频率也不随工艺变化？</strong> 不是；它主要组织参数间的跟踪关系，目标频率仍由闭环与参考决定。</li>
+<li><strong>只把电荷泵电流设为与偏置电流成比例够吗？</strong> PLL 的阻尼还取决于滤波零点和对象增益，必须一起跟踪。</li>
+<li><strong>384 ps 能否当成芯片固有 RMS 随机抖动？</strong> 不能，原文是特定供电扰动下的峰峰跟踪抖动。</li>
+</ol>
+<h2>6. 分析／仿真练习（尚未执行）</h2>
+<p>建立含非线性 VCO 增益的电荷泵 PLL 行为模型，分别使用固定参数和随偏置跟踪的参数。在参考频率变化十倍时，比较归一化带宽、阻尼和以参考周期计的稳定时间，再加入采样与一个偏置支路极点，观察连续时间预测何时失效。启动从接近零偏置另测，不能用已锁定的小信号结果替代。该练习未运行，也不等同于晶体管级复现。</p>
+<p>**下一篇：**器件噪声与时刻敏感性见 P029 · Hajimiri：振荡器相位噪声与ISF；数字辅助环振合成器见 P031 · Elmallah：环振fractional-N PLL。</p>
+<hr />
+<p>总目录 · 本分区索引 · 本地原文PDF</p>
+<p>关联阅读：P029；P031。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

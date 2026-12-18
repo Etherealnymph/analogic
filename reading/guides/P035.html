@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P035 · A 0.3-μm CMOS 8-Gb/s 4-PAM Serial Link Transceiver</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P035">← 阅读库 · P035</a> <a href="../pdf.html?id=P035">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P035｜早期 CMOS PAM4：用幅度等级交换通道带宽</h1>
+<p><strong>选读卡片｜2000｜07 IO接口子系统｜入门第二篇｜难度 3/5</strong></p>
+<h2>文献</h2>
+<p>Ramin Farjad-Rad, Chih-Kong Ken Yang, Mark A. Horowitz, Thomas H. Lee. <em>A 0.3-μm CMOS 8-Gb/s 4-PAM Serial Link Transceiver</em>. <strong>JSSC, 2000, 35(5):757–764</strong>. DOI：<a href="https://doi.org/10.1109/4.841504">10.1109/4.841504</a>。<a href="https://www.researchgate.net/publication/2978268_A_03-spl_mum_CMOS_8-Gbs_4-PAM_serial_link_transceiver">作者公开原论文页面</a>｜<a href="https://profiles.stanford.edu/thomas-lee">Stanford作者出版目录</a>。</p>
+<p>**阅读边界：**本次仅阅读原论文标题页和摘要，未读后续电路与测量图，未下载本地 PDF。公开全文存在不代表已完成全文阅读。<a href="https://api.crossref.org/works/10.1109/4.841504">Crossref出版者记录</a>少列了第四位作者；本卡按原论文标题页及作者机构目录保留 Thomas H. Lee。1999 年会议版本有目录线索，但扩展关系未充分核实，不另计一篇。</p>
+<h2>选读理由与已确认内容</h2>
+<p>摘要报告 <strong>0.3 μm CMOS、8 Gb/s、4-PAM</strong> 收发器，利用发送预整形与接收均衡处理通道 ISI，并讨论 <strong>10 m 同轴电缆</strong>链路。它适合接在 P034 · Yang：三倍过采样高速收发机 后，把“提高每秒符号数”延伸为“提高每个符号承载的比特数”。[出处：原论文摘要。]</p>
+<h2>阅读前先算清的交换关系</h2>
+<p>**以下是一般调制原理的教学推导：**理想 PAM4 每个符号携带两位，因此 8 Gb/s 对应 4 Gbaud。若 NRZ 与 PAM4 使用相同总电压范围，四电平的相邻电平间距约为两电平间距的三分之一；提高幅度编码密度会压缩判决裕量。不能据“符号率减半”就断言整条链路功耗减半。</p>
+<p>阅读全文时要找：发送端如何生成各电平、预整形怎样决定系数、接收均衡抬高高频时是否同时放大噪声、多个判决阈值如何跟踪，以及时钟恢复在低信噪比下的限制。当前卡片不填写未经阅读的图号和阈值失调数据。</p>
+<h2>小练习与自检</h2>
+<p>在相同峰峰输入范围与同一低通通道下比较 NRZ 和 PAM4，分别固定净比特率与符号率进行两组实验；观察比较条件改变后结论为什么变化。<strong>练习尚未执行。</strong></p>
+<p>自检：PAM4 的“8 Gb/s”是“8 Gbaud”吗？<strong>不是；不计额外编码开销时为 4 Gbaud。</strong></p>
+<p>**前置：**P034 · Yang：三倍过采样高速收发机、ISI、采样与均衡；**下一篇：**P036 · Ye：112 Gb/s收发机与RX四抽头FFE 的采样式四抽头 FFE。</p>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/4.841504">出版社/DOI入口</a></p>
+<p>关联阅读：P034；P036。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

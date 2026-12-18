@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P013 · A 4-Phase DAB Current-Mode Hysteretic Controlled Buck Converter With Relaxed Inductor Requirements and Enhanced DC and Dynamic Performance</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P013">← 阅读库 · P013</a> <a href="../pdf.html?id=P013">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P013｜选读卡片</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>A 4-Phase DAB Current-Mode Hysteretic Controlled Buck Converter With Relaxed Inductor Requirements and Enhanced DC and Dynamic Performance</strong>。Lei Zhao、Junyao Tang、Kang Wei、Cheng Huang；IEEE Journal of Solid-State Circuits (JSSC)，2024，59(5)，1556–1566。DOI：<a href="https://doi.org/10.1109/JSSC.2023.3318175">10.1109/JSSC.2023.3318175</a>。</p>
+<p>难度 <strong>4/5</strong>；先备：Buck电流模式、迟滞控制、RC/DCR感测、传播延时。</p>
+<p><strong>实际已读范围</strong>：已读IEEE原始摘要并通过Crossref核验题名作者、2024卷期；未读全文。</p>
+<h2>先纠正一个缩写</h2>
+<p>此处DAB指**double-adaptive-bound（双自适应边界）**控制，不是隔离式电源中的dual-active-bridge。论文讨论四相Buck的定频电流模式迟滞控制，针对环路延时造成的直流偏差，以及RC感测时间常数与电感DCR不匹配等实际问题。<a href="https://ieeexplore.ieee.org/document/10269145/">IEEE原始摘要</a></p>
+<h2>阅读任务</h2>
+<p>拿到全文后，首先找上下阈值由哪些量更新、如何维持频率、怎样修正直流误差；再沿电流感测链检查延时与增益。原型是180 nm CMOS配合小型外部电感，不能当作片上磁件案例。年份按2024正式JSSC卷期记，2023为在线年份。</p>
+<p><strong>教学检查</strong>：比较器延时期间电感电流仍在爬升，电流过冲近似等于当时斜率乘延时。即便阈值完全精确，也会产生实际电流偏差；RC感测失配又会让估计电流的形状变化。两类误差应分别建模，避免把感测校准和控制延时补偿视为同一件事。</p>
+<p>推荐先读P011 · Kim：三电平DC-DC与DVFS功率级与数字控制部分。本卡片未读全文，具体自适应算法和图号留待原文核对。</p>
+<h2>原始来源</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/JSSC.2023.3318175">DOI出版入口</a>：题名、作者、年份、会刊定位；非已读全文声明。</li>
+<li><a href="https://ieeexplore.ieee.org/document/10269145/">IEEE Xplore原始出版页</a>：摘要、DAB释义、原型参数与出版信息。</li>
+<li><a href="https://api.crossref.org/works/10.1109/JSSC.2023.3318175">Crossref出版元数据</a>：IEEE登记的书目信息；不用于替代电路正文。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2023.3318175">出版社/DOI入口</a></p>
+<p>关联阅读：P011。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

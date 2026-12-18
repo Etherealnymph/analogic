@@ -2,6 +2,7 @@
 (()=>{
 const ns='http://www.w3.org/2000/svg';
 const small={
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
  search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
  moon:'<path d="M20.8 14.2A9 9 0 0 1 9.8 3a9.1 9.1 0 1 0 11 11.2Z"/>',
  sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
@@ -40,7 +41,10 @@ const icons={
  books:['#27516f','#61a1b2','#e2f4f5',`<path d="M6 16q14-2 26 5 10-7 26-5v34q-14-2-26 4-12-6-26-4z" fill="url(#books-g)"/><path d="M10 11q11-2 22 6 10-8 22-6v33q-12-1-22 6-10-7-22-6z" fill="#fffbeb"/><path d="M32 17v33M16 20l10 3m-10 4 10 3m-10 4 7 2M38 32l10-3m-10 10 10-3"/><path d="M40 13v13l4-4 4 2V10l-8 2z" fill="#ef704a"/>`],
  lab:['#86501a','#ecae42','#fff3c8',`<path d="M18 10h28M23 10v13L9 47q-3 7 5 7h36q8 0 5-7L41 23V10z" fill="#fffdf6"/><path d="M14 38q10-7 19-3t16 1l6 11q3 7-5 7H14q-8 0-5-7z" fill="url(#lab-g)"/><path d="m29 19 7-2-5 8h5l-8 10 3-8h-5z" fill="#ffb32a" stroke-width="1.6"/><circle cx="22" cy="43" r="2" fill="#fff"/><circle cx="40" cy="46" r="2.7" fill="#fff"/><path d="M48 12h8m-4-4v8M7 24h7m-3-3v6"/>`]
 };
-window.badge=k=>{const [ink,mid,pale,body]=icons[k];return `<svg viewBox="0 0 64 64" aria-hidden="true" class="badge"><defs><linearGradient id="${k}-g" x2=".32" y2="1"><stop stop-color="${pale}"/><stop offset="1" stop-color="${mid}"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="${pale}" opacity=".55"/><g fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`};
+window.badge=k=>{
+ const body=icons[k][3].replace(/fill="[^"]*"/g,'fill="none"').replace(/stroke="[^"]*"/g,'');
+ return `<svg viewBox="0 0 64 64" aria-hidden="true" class="badge"><defs><linearGradient id="${k}-g" gradientUnits="userSpaceOnUse" x1="5" y1="5" x2="54" y2="45"><stop stop-color="#009AE4"/><stop offset=".5" stop-color="#6C78D2"/><stop offset="1" stop-color="#9F50A3"/></linearGradient></defs><g fill="none" stroke="url(#${k}-g)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`
+};
 const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),num=x=>+x.toFixed(1);
 const path=(d,s,w=1,f='none',op=1)=>`<path d="${d}" stroke="${s}" stroke-width="${w}" fill="${f}" opacity="${op}"/>`;
 const rect=(x,y,w,h,f,s='none',sw=1,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
@@ -59,9 +63,19 @@ function tide(y,size,shift,base,edge,n){
  return path(curve(0)+'V432H0Z',edge,2,base)+many(n,i=>path(curve(i+1),edge,i%4===0?1.45:.73,'none',i%6===0?.9:.58))}
 const plateau=(z,r,fill,side,edge)=>`<g transform="translate(0 ${z})">${path('M'+(-r*1.92)+' 0 0 '+num(r*1.04)+' '+num(r*1.92)+' 0v15L0 '+num(r*1.04+15)+' '+(-r*1.92)+' 15Z',ink,1.4,side)}${path('M0 '+num(r*1.04)+'v15L'+num(r*1.92)+' 15V0Z',ink,1,'#081f3c')}${path('M'+num(-r*1.92)+' 0 0 '+num(-r*1.04)+' '+num(r*1.92)+' 0 0 '+num(r*1.04)+'Z',edge,2,fill)}</g>`;
 function legs(behind){
- return [1,-1].map(sign=>`<g transform="translate(0 ${behind?30:0}) scale(${sign} ${behind?-1:1})">`+many(15,i=>{
- let x=12+i*11.7, y=102-i*6.32;
- return path(`M${x} ${y}l23 12v13l14 8v6l-9 5-16-9V23`.replace('V23','v-13')+'l-20-11z',ink,1.4,'url(#pin)')+path(`M${x-4} ${y+2}l23 12v13l13 7`,cream,1.4)
+ return [1,-1].map(sign=>`<g transform="scale(${sign} 1)">`+many(15,i=>{
+ const x=12+i*11.7, y=102-i*6.32;
+ if(behind){
+   // Only the in-plane slope reverses. Both rows bend down towards the PCB.
+   const bendX=x+27, bendY=12-y;
+   return `<g transform="translate(${num(bendX)} ${num(bendY)})">`+
+     path('M0 13l16-9v5l-9 5-7 4Z',ink,1.4,'#b36b35')+
+     path('M0 13l16-9-9-5-16 9Z',ink,1.4,gold)+
+     path('M0 0v13l-9-5V-5Z',ink,1.4,'#b36b35')+
+     path('M0 0l-9-5-27 15 9 5Z',ink,1.4,'url(#pin)')+
+     path('M-3 0l-22 12',cream,1.4)+'</g>'
+ }
+ return path(`M${x} ${y}l23 12v13l14 8v6l-9 5-16-9v-13l-20-11z`,ink,1.4,'url(#pin)')+path(`M${x-4} ${y+2}l23 12v13l13 7`,cream,1.4)
  })+'</g>').join('')}
 function die(){
  let g=rect(-76,-76,152,152,'#082b50',gold,1.7,4)+rect(-68,-68,136,136,'url(#silicon)','#87b4c3',2);

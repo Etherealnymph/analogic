@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P029 · A General Theory of Phase Noise in Electrical Oscillators</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P029">← 阅读库 · P029</a> <a href="../pdf.html?id=P029">查看论文</a></nav>
+<main><h1>P029｜用 ISF 理解 CMOS 振荡器的相位噪声</h1>
+<p><strong>全文导读｜经典｜04 时钟与频率子系统｜RF 优先｜难度 4/5</strong></p>
+<h2>文献与阅读边界</h2>
+<p>Ali Hajimiri, Thomas H. Lee. <em>A General Theory of Phase Noise in Electrical Oscillators</em>. <strong>JSSC, 1998, 33(2):179–194</strong>. DOI：<a href="https://doi.org/10.1109/4.658619">10.1109/4.658619</a>。<a href="https://authors.library.caltech.edu/records/r11pe-dnn76">机构记录</a>｜<a href="https://people.engr.tamu.edu/spalermo/ecen620/general_pn_theory_hajimiri_jssc_1998.pdf">原论文 PDF</a>。</p>
+<p>本次阅读了 16 页原文与附录，目视核对关键图、公式及测量页；另阅读并目视核对了 <a href="https://docenti.ing.unipi.it/b.neri/Corrections%20to%20phase%20noise%20tutorial%20lee.pdf">2008 年更正讨论</a>（JSSC 43(9):2170，DOI：<a href="https://doi.org/10.1109/JSSC.2008.2005028">10.1109/JSSC.2008.2005028</a>）。1998 年勘误条目已核实，但本次没有单独读取该页。以下明确区分原文结论与为学习补充的分析。</p>
+<h2>1. 要解决的问题</h2>
+<p>同样大小的器件噪声，为何注入振荡周期中的不同时刻，会造成不同相位误差？原文用周期变化的脉冲敏感函数 ISF 描述这一现象，并把电流噪声映射到相位噪声；它也讨论了随周期变化的噪声强度与低频噪声上变频。关键入口是原文 Fig.4、式(10)–(11)和式(27)。</p>
+<p>**教学解释：**自由振荡器没有一个外部时钟规定“现在应当走到哪一相位”。扰动如果把轨迹沿周期方向推前一点，之后即使振幅恢复，时间偏移也能保留。只把振荡器看成固定增益的线性放大器，会丢失“在什么时候注入”这个变量。</p>
+<p>对理想 LC 正弦振荡的电容节点，在电压峰值注入少量电荷主要改变能量，在过零附近则更容易移动过零时间。这个直觉不能原封不动套到所有环振内部节点：应先取得该节点的真实 ISF。</p>
+<h2>2. 核心机制与公式</h2>
+<p>小电荷扰动下，可把式(10)–(11)写成便于仿真的形式：</p>
+<p>$$
+\Delta\phi\approx\Gamma(\theta)\frac{\Delta q}{q_{\max}},\qquad
+\phi(t)=\frac{1}{q_{\max}}\int_{-\infty}^{t}\Gamma(\omega_0\tau)i_n(\tau),d\tau.
+$$</p>
+<p>这里相位单位为 rad，电荷单位为 C；归一化方式确定后，ISF 为无量纲函数。假设电路已处于稳定振荡、小扰动可线性叠加，并且观察的是振幅暂态消退后的相位误差。</p>
+<p>对于本文所用白电流噪声条件，采用 <strong>2008 年讨论式(4)</strong> 的最终表达：</p>
+<p>$$
+\mathcal L(\Delta\omega)=10\log_{10}!\left(
+\frac{S_i\Gamma_{\mathrm{rms}}^2}{2q_{\max}^2(\Delta\omega)^2}
+\right).
+$$</p>
+<p>这里采用该文的电流噪声谱约定，$S_i$ 以 $\mathrm{A^2/Hz}$ 表示，$\Delta\omega$ 以 rad/s 表示。若转换为双边谱或以 Hz 写频偏，必须同步转换系数。初刊式(21)和涉及 Fourier 直流项的推导有更正历史；不要从不同版本拼接系数。</p>
+<p>**教学推论：**在这些假设下，使有效电荷摆幅加倍、同时保持噪声谱和 ISF 不变，公式给出的白噪声项下降约 6 dB；实际晶体管尺寸、电流和负载同时变化时，这个“其余条件不变”往往不成立。因此增大摆幅不是无条件的最优解。</p>
+<p>若噪声强度也随周期变化，原文式(27)引入有效 ISF。用 $i_n(t)=\alpha(t)i_{n0}(t)$ 表示周期包络时：</p>
+<p>$$
+\Gamma_{\mathrm{eff}}(\theta)=\Gamma(\theta)\alpha(\theta).
+$$</p>
+<p>这个乘积说明，降低“相位最敏感时刻”的噪声，可能比均匀降低全周期噪声更划算。低频上变频还与有效敏感函数的直流分量有关，不能只观察输出波形是否美观或差分是否对称。</p>
+<h2>3. 原图、假设与证据导航</h2>
+<table>
+<thead>
+<tr>
+<th>阅读位置</th>
+<th>要核对的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fig.4，p.181／PDF 第3页</td>
+<td>注入时刻怎样决定振幅和相位扰动？</td>
+</tr>
+<tr>
+<td>式(10)–(11)，p.182／第4页</td>
+<td>为什么相位响应包含持续项？</td>
+</tr>
+<tr>
+<td>Fig.14、式(27)，p.186／第8页</td>
+<td>噪声包络如何改变有效敏感性？</td>
+</tr>
+<tr>
+<td>Fig.25、27，p.191／第13页</td>
+<td>哪些曲线是实测？电路是否同一工艺、同一频率？</td>
+</tr>
+<tr>
+<td>Appendix A，p.192／第14页</td>
+<td>如何从瞬态扰动提取 ISF？</td>
+</tr>
+</tbody>
+</table>
+<p>原文既有模型与仿真，也有不同振荡器的实测，不能合并成一套芯片指标。例如 p.191 涉及 <strong>2 μm CMOS、60 MHz 的七级环振</strong>以及 <strong>0.5 μm CMOS、200 MHz 的四级差分环振</strong>。不要给整篇文章补上一个统一供电、电流或 FoM。</p>
+<h2>4. 可以迁移什么，代价在哪里</h2>
+<p>最有用的迁移方式是按节点建立“噪声强度 × 相位敏感性”的预算，然后决定改尾电流源、转换沿、摆幅还是负载。提取一个输出节点的 ISF 并不自动覆盖所有内部噪声源；存在相关噪声时，简单相加各源功率也可能遗漏交叉项。</p>
+<p>这套小扰动分析不能直接预测大脉冲导致的停振、跳周期或注入锁定。实际设计还需要稳态噪声分析、启动检查和版图后验证。本文不提供一套可以跨工艺直接复制的晶体管尺寸。</p>
+<h2>5. 自检问答</h2>
+<ol>
+<li><strong>为什么振幅恢复不等于相位恢复？</strong> 自由振荡轨迹对时间平移没有唯一恢复目标，振幅方向可以稳定，沿轨迹方向仍保留偏移。</li>
+<li><strong>ISF 最小的时刻就一定无噪声问题吗？</strong> 只对所考察注入节点和小扰动成立；其他节点或不同噪声类型仍可能贡献相位误差。</li>
+<li><strong>差分输出对称就没有闪烁噪声上变频吗？</strong> 不能据此判断，应检查各噪声源对应的有效 ISF 及其直流分量。</li>
+<li><strong>为什么必须把 2008 年讨论一起保存？</strong> 归一化、谱边数与 Fourier 直流项处理都会影响系数，旧版公式不能未经核对直接代入。</li>
+</ol>
+<h2>6. 分析／仿真练习（尚未执行）</h2>
+<p>搭建一个稳定工作的 CMOS 环振，记录周期；在同一节点的 16 个等间隔相位分别注入小电荷，等待振幅恢复，再用 $\Delta\phi=2\pi\Delta t/T$ 提取 ISF。将注入电荷减半，检查归一化 ISF 是否基本重合，以检验小扰动条件。随后改变上升／下降沿对称性，在<strong>重新调回相同频率</strong>后比较有效 ISF 的均方根和直流分量。练习用于理解机理，未声称复现原论文测量或获得 PDK 级验证。</p>
+<p>**下一篇：**闭环时钟基础见 P030 · Maneatis：自偏置DLL与PLL；低电压 RF 频率合成见 P033 · Feng：0.5 V混合PLL。</p>
+<hr />
+<p>总目录 · 本分区索引 · 本地原文PDF</p>
+<p>关联阅读：P030；P033。</p>
+<p>补充原文：2008年相关更正/评论PDF。此附件不另计研究数量；具体版本关系见本篇导读。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

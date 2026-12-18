@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P037 · A Fractional-N Digital MDLL With Background Two-Point DTC Calibration</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P037">← 阅读库 · P037</a> <a href="../pdf.html?id=P037">查看论文</a></nav>
+<main><h1>P037｜后台双点 DTC 校准：先让误差可观察</h1>
+<p><strong>选读卡片｜2022｜08 片上辅助数字子系统｜服务模拟时钟｜难度 4/5</strong></p>
+<h2>文献与版本</h2>
+<p>Qiaochu Zhang, Shiyu Su, Cheng-Ru Ho, Mike Shuo-Wei Chen. <em>A Fractional-N Digital MDLL With Background Two-Point DTC Calibration</em>. <strong>JSSC, 2022, 57(1):80–89</strong>. DOI：<a href="https://doi.org/10.1109/JSSC.2021.3098009">10.1109/JSSC.2021.3098009</a>。<a href="https://qiaochuzhang.github.io/publications/index.html">作者目录</a>｜<a href="https://api.crossref.org/works/10.1109/JSSC.2021.3098009">出版者元数据</a>。</p>
+<p>2021 年在线，2022 年正式卷期；关联 ISSCC 2021 论文29.4、pp.410–412，会议题名另带 “Achieving −60dBc Fractional Spur”。本库以期刊版计一项。</p>
+<p>**实际阅读：**已读<a href="https://www.researchgate.net/publication/353501843_A_Fractional-N_Digital_MDLL_With_Background_Two-Point_DTC_Calibration">原论文摘要</a>、作者目录及出版者元数据；IEEE 全文下载未成功。未阅读电路图、具体训练时序和测量积分区间，故仅提供卡片。</p>
+<h2>为什么归入辅助数字</h2>
+<p>核心学习对象是为模拟时间转换电路服务的误差估计：摘要描述利用内嵌 TDC 观察 DTC 误差，在后台估计增益和偏移，并结合抖动与噪声抵消处理量化及非线性影响。摘要报告 <strong>65 nm CMOS</strong>及 <strong>−60 dBc 分数杂散</strong>。这不是纯数字逻辑性能论文。[出处：作者摘要。]</p>
+<h2>读全文前的模型</h2>
+<p>**教学模型，不是论文的完整实现：**把 DTC 的码延时关系写成</p>
+<p>$$t(d)=ad+b+\varepsilon(d).$$</p>
+<p>两个已知且不同的码点可以确定仿射模型的增益 $a$ 与偏移 $b$，但不能据此唯一确定任意形状的 $\varepsilon(d)$。因此“双点”校准的效果取决于误差模型、观测精度和激励位置。若 TDC 自身误差相关，校准器也可能把观察器误差误认为被校准器误差。</p>
+<p>正文优先核对：双点如何选择、后台注入是否产生可见杂散、估计滤波的时间常数、TDC 量化如何去相关、温度或电源漂移快于校准速度时会发生什么。不要用“数字校准”四个字跳过这些边界。</p>
+<h2>小练习与自检</h2>
+<p>生成具有增益、偏移与二次非线性的 DTC 数据，给观测器加入量化误差；用两点拟合后画全码域残差，并比较有无受控抖动。<strong>练习未执行；不构成原论文算法复现。</strong></p>
+<p>自检：两点拟合后的端点都正确，是否证明全码域线性？<strong>不能；中间仍可存在非线性残差。</strong></p>
+<p>**前置：**MDLL、DTC/TDC、线性拟合、量化噪声；**跨区：**P031 · Elmallah：环振fractional-N PLL 综合多个校准环节，P032 · Feng：DTC-free注入锁定滤波PLL 提供另一种相位误差处理结构。</p>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2021.3098009">出版社/DOI入口</a></p>
+<p>关联阅读：P031；P032。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

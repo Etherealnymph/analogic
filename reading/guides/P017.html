@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P017 · A Hybrid Magnetic Current Sensor With a Dual Differential DC Servo Loop</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P017">← 阅读库 · P017</a> <a href="../pdf.html?id=P017">查看论文</a></nav>
+<main><h1>P017｜选读卡片</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>A Hybrid Magnetic Current Sensor With a Dual Differential DC Servo Loop</strong>。Amirhossein Jouyaeian、Qinwen Fan、Udo Ausserlechner、Mario Motz、Kofi A. A. Makinwa；IEEE Journal of Solid-State Circuits (JSSC)，2023，58(12)，3442-3449。DOI：<a href="https://doi.org/10.1109/JSSC.2023.3307471">10.1109/JSSC.2023.3307471</a>。</p>
+<p>难度 <strong>4/5</strong>；先备：Hall效应、法拉第定律、模拟滤波、噪声积分、直流伺服。</p>
+<p><strong>实际已读范围</strong>：已读TU Delft官方期刊摘要及会议版出版信息；未读PDF正文。</p>
+<h2>原文摘要与系统角色</h2>
+<p>Hall器件可检测直流磁场，拾取线圈适合快速变化的磁场；本文组合两条路径并使用双差分直流伺服，在宽带电流传感中处理偏置与低频噪声。官方摘要报告0.18 µm CMOS实现和5 MHz带宽下43 mA分辨率。<a href="https://research.tudelft.nl/en/publications/a-hybrid-magnetic-current-sensor-with-a-dual-differential-dc-serv/">TU Delft摘要</a></p>
+<h2>具体读法</h2>
+<p>先画Hall路径与线圈路径各自的传递函数，再看交接频段如何拼接，最后读伺服作用于哪个误差节点。两个传感器相加不会自动得到平坦频响，增益、相位和温度漂移均需核对。</p>
+<p><strong>教学检查</strong>：恒定电流对应恒定磁场，理想线圈电压趋近零，所以DC信息必须来自Hall路径；高频又受到Hall路径带宽和噪声限制。若把传感器用于过流保护，还需另外核验总延时、比较器门限、故障锁存和执行器，不能由传感带宽直接推出关断速度。</p>
+<p><strong>版本</strong>：<a href="https://doi.org/10.1109/ISSCC42615.2023.10067677">ISSCC2023 23.3会议前身</a>与本JSSC合计一项工作。未读完整期刊正文，未核对图像和完整噪声积分过程。</p>
+<h2>原始来源</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/JSSC.2023.3307471">DOI出版入口</a>：题名、作者、年份、会刊定位；非已读全文声明。</li>
+<li><a href="https://research.tudelft.nl/en/publications/a-hybrid-magnetic-current-sensor-with-a-dual-differential-dc-serv/">TU Delft官方研究门户</a>：混合传感架构、双伺服与实测摘要。</li>
+<li><a href="https://api.crossref.org/works/10.1109/JSSC.2023.3307471">Crossref出版元数据</a>：IEEE登记的书目信息；不用于替代电路正文。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2023.3307471">出版社/DOI入口</a></p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

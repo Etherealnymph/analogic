@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文原文 · AnalogIC</title>
+<link rel="stylesheet" href="guide.css"><link rel="icon" href="../portal/mark.svg">
+<body style="max-width:80rem">
+<nav><a href="index.html">← 阅读库</a><a id="guide" hidden>阅读导读</a></nav>
+<h1>未找到论文</h1>
+<section hidden>
+<p><a id="source" target="_blank" rel="noopener"></a> · <a id="publisher" target="_blank" rel="noopener">出版页 ↗</a></p>
+<p id="hint"></p>
+<label>在浏览器中阅读自己的 PDF（仅在本机打开） <input type="file" accept="application/pdf"></label>
+<iframe hidden title="论文 PDF"></iframe>
+</section>
+<script src="data.js"></script>
+<script>
+const row=LIBRARY.rows.find(r=>r.id===new URLSearchParams(location.search).get('id'));
+if(row){
+ const $=s=>document.querySelector(s);
+ $('section').hidden=false;
+ $('h1').textContent=document.title=row.id+' · '+row.title;
+ $('#guide').hidden=false;
+ $('#guide').href='guides/'+row.id+'.html';
+ $('#publisher').href='https://doi.org/'+row.doi;
+ const local=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+ const url=local?row.pdf:row.online;
+ const frame=$('iframe');
+ function view(src){frame.hidden=false;frame.src=src}
+ if(url){
+   $('#source').href=url;
+   $('#source').textContent='新窗口打开 PDF ↗';
+   $('#hint').textContent='若浏览器或来源网站阻止预览，请在新窗口打开。';
+   view(url);
+ }else{
+   $('#source').textContent='未收录公开 PDF 直链';
+   $('#hint').textContent='可通过出版页获取原文，或选择本机文件。';
+ }
+ let blob;
+ $('input').onchange=e=>{
+   const file=e.target.files[0];
+   if(!file)return;
+   if(blob)URL.revokeObjectURL(blob);
+   blob=URL.createObjectURL(file);
+   view(blob);
+ };
+}
+</script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P021 · Fully Integrated CMOS Power Amplifier Design Using the Distributed Active-Transformer Architecture</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P021">← 阅读库 · P021</a> <a href="../pdf.html?id=P021">查看论文</a></nav>
+<main><h1>P021｜低电压 CMOS 怎样组合出瓦级射频输出</h1>
+<p><strong>论文：</strong> Ichiro Aoki, Scott D. Kee, David B. Rutledge, Ali Hajimiri, <em>Fully Integrated CMOS Power Amplifier Design Using the Distributed Active-Transformer Architecture</em>, JSSC 37(3), 371–383, 2002。<br />
+<strong>DOI：</strong> <a href="https://doi.org/10.1109/4.987090">10.1109/4.987090</a><br />
+<strong>分类：</strong> 射频前端与收发机／PA／功率合成／阻抗变换；经典；难度 4/5。<br />
+<strong>状态：</strong> 已核对 Caltech 作者机构记录和摘要；机构列出公开 PDF，但本次下载被阻断，未阅读完整电路图。此文件是选读卡片。</p>
+<h2>原文已核实的信息</h2>
+<p>DAT 将多个低电压推挽放大单元通过磁耦合和输出串联进行功率合成、阻抗变换。机构摘要报告 0.35 μm CMOS、2.4 GHz、2 V 下约 2 W 输出与 41% PAE，并提及 50 Ω 匹配。数字来自该原型，不代表后续工艺能直接复现。<a href="https://authors.library.caltech.edu/records/rtpz5-41f87">来源</a></p>
+<h2>为什么收录</h2>
+<p>它把“晶体管耐压有限”和“外部负载需要较大电压摆幅”连接到一个具体的电磁结构设计问题。适合在理解单个 PA 的负载线和效率后阅读，作为后续毫米波功率合成及变压器匹配的基础。</p>
+<h2>阅读前置与要回答的问题</h2>
+<ul>
+<li>先掌握推挽放大、负载线、阻抗变换、变压器耦合与功率附加效率。</li>
+<li>逐一找出有源器件承受的电压、每个子单元看到的负载及最后输出电压如何相加。</li>
+<li>把金属损耗、耦合系数和封装寄生放进同一功率预算。</li>
+<li>查清效率是连续波还是调制信号结果，功耗是否包括驱动级，输出功率在哪个参考面测得。</li>
+</ul>
+<p>以上是后续阅读任务，不是对尚未读到的原图或测试细节作出的判断。补全文后，优先补齐匹配网络、磁通方向、损耗模型和具体测试条件。</p>
+<h2>关联版本</h2>
+<p>作者团队的 CICC 2001 前序 DAT 工作为 <em>A 2.4-GHz, 2.2-W, 2-V Fully-Integrated CMOS Circular-Geometry Active-Transformer Power Amplifier</em>，DOI <a href="https://doi.org/10.1109/CICC.2001.929723">10.1109/CICC.2001.929723</a>，由 <a href="https://feeds.library.caltech.edu/people/Kee-S-D/combined.html">Caltech 出版列表</a>核验。两篇属于同一早期 DAT 研究线，本库仅列一个主阅读条目；2.2 W 与 2 W 不互相替换。</p>
+<h2>来源与下一篇</h2>
+<ul>
+<li><a href="https://authors.library.caltech.edu/records/rtpz5-41f87">Caltech 作者机构记录、摘要及 PDF 入口</a></li>
+<li><a href="https://chic.caltech.edu/publication/fully-integrated-cmos-power-amplifier-design-using-the-distributed-active-transformer-architecture/">作者团队文章入口</a></li>
+<li>后续可对照 P025 宽带 CMOS PA，观察研究重点如何转向带宽、线性度与面积。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/4.987090">出版社/DOI入口</a></p>
+<p>关联阅读：P025。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

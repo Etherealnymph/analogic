@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P040 · A 12-bit 1-GS/s Current-Steering DAC With Paired Current Source Switching Background Mismatch Calibration</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P040">← 阅读库 · P040</a> <a href="../pdf.html?id=P040">查看论文</a></nav>
+<main><h1>P040｜后台校准为什么会产生杂散？</h1>
+<p><strong>A 12-bit 1-GS/s Current-Steering DAC With Paired Current Source Switching Background Mismatch Calibration</strong><br />
+Chang-Un Park, Jae-Hyun Chung, Chunsuk Kim, Hyun-Woo Shin, Charlie Tahar, Seung-Tak Ryu. JSSC, 2026, 61(8):4182–4192.<br />
+<a href="https://doi.org/10.1109/JSSC.2026.3668788">DOI：10.1109/JSSC.2026.3668788</a></p>
+<h2>阅读状态</h2>
+<p><strong>摘要级选读卡片。</strong> 已读KAIST机构记录的完整摘要和出版信息，并用作者实验室列表核对题名、作者和年份。没有取得正文，不声称已核读原理图、公式或校准时序。机构记录标注正式出版日期2026-08-01。</p>
+<h2>原文摘要能够支持的内容</h2>
+<p>该工作针对电流舵DAC后台校准切入、切出时造成的周期性开关扰动，使用成对电流源和中间状态来抑制相关杂散。作者以28 nm FDSOI的12位、1 GS/s原型验证该方法，摘要报告近直流81 dBc SFDR、至286 MHz仍高于70 dBc。正文中的测试配置和完整功耗边界尚待核对。[1]</p>
+<h2>为什么选它</h2>
+<p>P039帮助理解固有匹配与分段结构；本篇把注意力转向“校准机制是否又引入新的动态误差”。它适合作为近年研究入口，也与片上辅助数字中的校准逻辑交叉关联。难度4/5，推荐先读P039，并复习差分/共模和频谱中的离散杂散。</p>
+<h2>阅读时应带着的问题</h2>
+<p>以下问题是本资料库提出的阅读任务，不代表正文已经给出某个答案：</p>
+<ol>
+<li>进入校准时，被移走的电流贡献如何补偿，是否影响有效输出？</li>
+<li>成对电流源的中间状态如何安排；状态持续时间与输出信号是否相关？</li>
+<li>校准更新率和杂散频点如何联系？</li>
+<li>摘要报告的SFDR随输入频率如何变化，比较表是否保持相同采样率、带宽和输出幅度？</li>
+<li>增加校准逻辑后，模拟电流源面积、数字功耗和收敛时间分别付出什么代价？</li>
+</ol>
+<h2>一般原理提示与自检</h2>
+<p><strong>为什么改善静态失配还不一定改善全部动态指标？</strong> 因为校准可以改变电流权重误差，同时其切换过程可能形成新的时间扰动。静态精度与动态频谱需要分别验证。这是一般分析思路；该论文的具体实现待全文确认。</p>
+<p><strong>如何判断一条摘要性能是否足够用于设计选型？</strong> 先确认测量条件、工作点、集成范围及指标定义是否已知。当前只取得摘要，因此适合确定值得读的方向，尚不足以进行完整设计选型。</p>
+<h2>版本关系与待补内容</h2>
+<p>作者实验室2023年会议资料出现同题CICC工作。本库只收2026年JSSC条目，避免重复计数。两版具体增加的电路分析、测试和实验范围，需要取得全文后再比较。</p>
+<p>待补：正文PDF、关键电路图与时序图、噪声及功耗边界、校准时间、测量条件、作者比较表。</p>
+<h2>来源</h2>
+<ol>
+<li><a href="https://pure.kaist.ac.kr/en/publications/a-12-bit-1-gss-current-steering-dac-with-paired-current-source-sw/">KAIST机构出版记录与完整摘要</a>。</li>
+<li><a href="https://msicl.kaist.ac.kr/publications_1/journals">作者实验室Journals列表</a>。</li>
+<li><a href="https://msicl.kaist.ac.kr/publications_1/conferences">作者实验室Conferences列表：2023 CICC同题工作</a>。</li>
+</ol>
+<p>核验日期：2026-10-11。此卡未替代全文导读。</p>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2026.3668788">出版社/DOI入口</a></p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P022 · Noise in RF-CMOS Mixers: A Simple Physical Model</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P022">← 阅读库 · P022</a> <a href="../pdf.html?id=P022">查看论文</a></nav>
+<main><h1>P022｜混频器噪声为什么不能照搬放大器分析</h1>
+<p><strong>论文：</strong> Hooman Darabi, Asad A. Abidi, <em>Noise in RF-CMOS Mixers: A Simple Physical Model</em>, JSSC 35(1), 15–25, 2000。<br />
+<strong>DOI：</strong> <a href="https://doi.org/10.1109/4.818916">10.1109/4.818916</a><br />
+<strong>分类：</strong> 射频前端与收发机／混频器／噪声／零中频；经典；难度 4/5。<br />
+<strong>状态：</strong> 题名、作者、期刊与 DOI 已核对；读取公开索引中的原文摘要，未成功取得可本地阅读的完整 PDF。此文件是选读卡片。</p>
+<h2>原文已核实的信息</h2>
+<p>文章建立用于解释有源开关混频器闪烁噪声的物理模型，也讨论白噪声，并用测量和仿真验证模型与本振幅度等参数的关系。这里只概括摘要，不列未经核对的工艺、功耗、原图编号或噪声公式。<a href="https://picture.iczhiku.com/resource/eetop/whKGSzAUsTtAFmNb.pdf">原文摘要入口</a></p>
+<h2>为什么收录</h2>
+<p>这篇适合帮助读者从线性放大器转向受周期性本振驱动的电路。一般原理上，混频过程会把不同输入频率的噪声搬到同一输出频带；只用静态工作点的电压增益乘噪声谱，可能漏掉频率转换。</p>
+<h2>前置知识与后续阅读问题</h2>
+<ul>
+<li>需要掌握差分对换向、傅里叶级数、噪声谱密度，以及 SSB/DSB 噪声系数定义。</li>
+<li>取得全文后，区分跨导级、本振开关和负载各自贡献的噪声。</li>
+<li>查明哪类分析采用理想瞬时开关，哪类分析保留有限转换时间。</li>
+<li>对每个本振幅度结论核对其固定的偏置、频率、源阻抗和输出频带条件。</li>
+<li>不把“开关更快”自动等价为“整机噪声更低”；本振驱动代价也要纳入系统比较。</li>
+</ul>
+<h2>适合的学习练习</h2>
+<p>先以正弦信号乘周期方波，画出频谱搬移；再让输入含两个不同频段的随机过程，分析哪些分量进入基带。这是通用教学练习，不能替代原文混频器噪声模型验证，本次也没有运行仿真。</p>
+<h2>来源与下一篇</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/4.818916">DOI 出版入口</a></li>
+<li><a href="https://explore.openaire.eu/search/publication?pid=10.1109%2F4.818916">OpenAIRE 文献元信息</a></li>
+<li><a href="https://citeseerx.ist.psu.edu/document?doi=1983285d7f463d9aaf9acaec326fb318b0dc4668&amp;repid=rep1&amp;type=pdf">原文副本索引</a></li>
+<li>学会噪声搬移后再看 P023，研究被动混频前端怎样分配增益与功耗。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/4.818916">出版社/DOI入口</a></p>
+<p>关联阅读：P023。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

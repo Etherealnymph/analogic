@@ -8,19 +8,19 @@
 <title>AnalogIC · 观澜模拟集成电路</title>
 <link rel="icon" href="portal/mark.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
-<link rel="stylesheet" href="portal/site.css">
-<script defer src="portal/art.js"></script>
-<script defer src="portal/projects.js"></script>
+<link rel="stylesheet" href="portal/site.css?v=20261219">
+<script defer src="portal/art.js?v=20261219"></script>
+<script defer src="portal/projects.js?v=20261219"></script>
 <script defer src="portal/home.js"></script>
 <script defer src="portal/public-catalog.js"></script>
-<script defer src="portal/files.js"></script>
+<script defer src="portal/files.js?v=20261219"></script>
 </head>
 <body id="top">
 <a class="skip" href="#projects">跳到工程导航</a>
 <header><div class="wrap bar">
 <a class="logo" href="#top"><img src="portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
 <nav aria-label="主导航">
-<a href="#top" class="active">首页</a><a href="#projects">工程导航</a><a href="#files">文件索引</a><a href="#related">关联项目</a>
+<a href="#top" class="active">首页</a><a href="#projects">工程导航</a><a href="#downloads"><i data-i="download"></i>下载中心</a><a href="#files">文件索引</a><a href="#related">关联项目</a>
 </nav>
 <div class="tools">
 <button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
@@ -54,6 +54,36 @@
 <article class="card" data-cat="竞赛学习"><h3>第十一届集创赛 · CICIEC</h3><div class="links"><a href="ciciec/11ciciecindex.html">赛题目录</a><a href="ciciec/11ciciecrecommend.html">选题推荐</a><a href="ciciec/11cicieccompanies.html">企业调研</a></div></article>
 </div>
 <noscript>启用 JavaScript 后可以浏览完整文件目录。<a href="pre-simulation/web.html">前仿真</a> / <a href="cadence-bridge/v2/web.html">Bridge v2</a> / <a href="reading/index.html">资料目录</a> / <a href="PaperDB/index.html">PaperDB</a> / <a href="circuit-reference/index.html">电路参考</a></noscript>
+</section>
+<section class="block" id="downloads" aria-labelledby="downloads-title">
+<div class="section-head"><h2 id="downloads-title"><i data-i="download"></i>软件与资料下载</h2>
+<a class="more" href="#files">更多文件 <i data-i="down"></i></a></div>
+<div class="downloads">
+<div>
+<h3><i data-i="chip"></i>OpenCircuit EDA</h3>
+<p>Windows x64 便携版 · 102.2 MiB</p>
+<div class="actions"><a class="primary" href="opencircuit-eda/download.html">前往下载页 <i data-i="chevron"></i></a></div>
+</div>
+<div>
+<h3><i data-i="report"></i>仿真报告 · PDF</h3>
+<a download href="pre-simulation/Cadence前仿真总报告.pdf">Cadence 前仿真总报告 <i data-i="download"></i></a>
+<div class="report-links">
+<a download href="pre-simulation/01_电流基准/01_电流基准_仿真报告.pdf">电流基准</a>
+<a download href="pre-simulation/02_全差分运放/02_全差分运放_仿真报告.pdf">全差分运放</a>
+<a download href="pre-simulation/03_LDO/03_LDO_仿真报告.pdf">LDO</a>
+<a download href="pre-simulation/04_DAC/04_DAC_仿真报告.pdf">DAC</a>
+<a download href="pre-simulation/05_ADC/05_ADC_仿真报告.pdf">ADC</a>
+<a download href="pre-simulation/06_PLL/06_PLL_仿真报告.pdf">PLL</a>
+</div>
+</div>
+<div>
+<h3><i data-i="book"></i>数据与学习资料</h3>
+<a download href="cadence-bridge/v2/data/pvt.csv">运放 PVT 数据 · CSV <i data-i="download"></i></a>
+<a download href="reading/papers.csv">模拟 IC 论文题录 · CSV <i data-i="download"></i></a>
+<a download href="ciciec/11ciciecrecommend.md">集创赛选题建议 · MD <i data-i="download"></i></a>
+<a href="doc/circuits-and-systems-classroom/index.html#notes">电路与系统讲义目录 <i data-i="chevron"></i></a>
+</div>
+</div>
 </section>
 <section class="block" id="files">
 <div class="section-head"><h2><i data-i="folder"></i>文件索引</h2><div class="meta"><span id="totals"></span></div></div>

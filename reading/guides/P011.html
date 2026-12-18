@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P011 · A Fully-Integrated 3-Level DC-DC Converter for Nanosecond-Scale DVFS</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P011">← 阅读库 · P011</a> <a href="../pdf.html?id=P011">查看论文</a></nav>
+<main><h1>P011｜Kim：三级功率级如何支持纳秒级DVFS</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>A Fully-Integrated 3-Level DC-DC Converter for Nanosecond-Scale DVFS</strong>。Wonyoung Kim、David Brooks、Gu-Yeon Wei；JSSC，2012，47(1)，206–219；2011年在线。DOI：<a href="https://doi.org/10.1109/JSSC.2011.2169309">10.1109/JSSC.2011.2169309</a>。难度 <strong>4/5</strong>；先备：Buck伏秒平衡、纹波RMS、MOS驱动、数字反馈。</p>
+<p><strong>完整导读</strong>：已读14页正文与结论，视觉核对PDF第6页Fig.9和第10页Fig.15–16；下文按印刷页定位，PDF第1页即206页。<a href="https://vlsiarch.eecs.harvard.edu/sites/g/files/omnuum11281/files/vlsiarch/files/a_fully-integrated_3-level_dc-dc_converter_for_nanosecond-scale_dvfs.pdf">Harvard原文</a>。</p>
+<h2>为什么值得电源设计者读</h2>
+<p>芯片上的电感很小，电阻又不容忽略；直接提高开关频率能减小纹波，却增加驱动损耗。三级功率级通过增加中间电平，减小电感面对的电压阶跃；控制器再利用低电感的快速电流变化能力完成电压转换。电路与计算负载的时间尺度在这篇中直接相连。</p>
+<h2>原文证据与阅读地图</h2>
+<p>207页Fig.1比较Buck、SC和三级结构，211页Fig.9给出四只功率MOS、飞跨电容、片上电感与门极波形。214页Fig.14展示电压跃迁，215页Fig.15–16展示效率，217页Fig.18展示闭环负载扰动下的旁路调节效果。[原文，pp.207、211、214–217]</p>
+<p>130 nm原型采用1 nH片上电感，2.4 V输入，输出覆盖0.4–1.4 V。<strong>20 ns的1 V电压转换采用预先安排的开环切换动作</strong>，不能当作闭环负载阶跃恢复时间。功率密度口径排除了10 nF输出去耦面积；测试中门极驱动中间电源使用外部电源及板级去耦。[原文，§I、§IV-A、§V与Fig.14]</p>
+<h2>三级为什么能减轻电感负担：教学推演</h2>
+<p>普通Buck的开关节点在0和输入电压之间切换。三级结构加入约为输入一半的电平，使某些工作区在相邻电平间切换。电感电流斜率由</p>
+<p>$$
+\frac{dI_L}{dt}=\frac{V_X-V_O}{L}
+$$</p>
+<p>决定。减小相邻电平的差值，并改变每个纹波周期持续时间，就可以在相同电感下减小纹波；或者在允许纹波不变时使用更小电感。只说“频率翻倍”不够，应画出一个周期内各段电压和时间，逐段求电流斜率，再检查伏秒和为零。</p>
+<p>飞跨电容在不同状态交换电荷，维持中间电平。若电容电压偏离目标，器件应力和电流纹波也随之变化。因此启动、失配和负载突变时都要验证平衡过程，不能把飞跨电容替换成永远准确的理想半电源。</p>
+<h2>电感损耗与分相：用RMS思考</h2>
+<p>对平均电流叠加对称三角纹波，有</p>
+<p>$$
+P_R=R\left(I_{DC}^2+\frac{\Delta I_{pp}^2}{12}\right).
+$$</p>
+<p>这是原文208页损耗分析所用的基本关系。若有 $N$ 相，每相电阻与纹波相同、均流理想，则总电阻损耗近似</p>
+<p>$$
+P_{R,total}=R\left(\frac{I_{LOAD}^2}{N}+\frac{N\Delta I_{pp}^2}{12}\right).
+$$</p>
+<p>第一项随相数增加而下降，第二项却可能增加；再加上每相时钟和驱动开销，就能理解为什么轻载需要重新选择相数、频率和开关尺寸。这个近似忽略相间失配、磁耦合和非三角电流，适合定位趋势，不宜代替后仿真。</p>
+<h2>门极驱动是功率级的一部分</h2>
+<p>四只MOS串接并不自动保证每只器件始终只承受一半输入电压。驱动器需要随着浮动源端移动，体端连接也会改变寄生通路。原文采用浮动域电平转换与特定体端连接，阅读Fig.9时应逐相标出每只MOS的栅源、栅漏和漏源电压。[原文，§IV-A]</p>
+<p>教学练习中可先理想化开关以验证电荷和伏秒关系，再恢复真实门极电容、死区、驱动延时与体二极管。若始终用理想开关，会遗漏贯通电流与浮动域充电损耗，这恰恰可能决定高级节点方案是否可实现。</p>
+<h2>速度、效率与模拟负载的边界</h2>
+<p>原文数字占空比分辨率较粗，会引起输出极限环；旁路调节器用于快速供给或吸收额外电流。旁路器件能改善瞬态，却产生额外功耗，且不能由开环效率曲线直接读出全系统闭环效率。[原文，§IV-B、§V]</p>
+<p>对于ADC、PLL或RF供电，DVFS的快速转换只是一个局部优点。输出纹波、离散控制杂散、衬底耦合和瞬态期间的工作状态还需另行验证。面向处理器允许的电压摆动，未必满足高精度模拟模块的误差预算。</p>
+<h2>自检题与答案</h2>
+<ol>
+<li>**为何增加相数可能降低轻载效率？**降低平均电流导通损耗的收益变小，而额外相的纹波、驱动和控制开销仍在。</li>
+<li>**“20 ns”能直接与LDO恢复时间排名吗？**不能；这是指定电压转换的开环动作，输入刺激和评价目标不同。</li>
+<li>**全片上电感是否意味着测试不需要外部辅助电源？**不意味着；此原型的驱动中间电源和去耦条件须保留在比较中。</li>
+</ol>
+<h2>小练习：检查快跃迁的电荷预算</h2>
+<p><strong>独立教学计算</strong>：若输出电容为10 nF，要在20 ns内提升1 V，电容所需平均净充电电流为</p>
+<p>$$
+I_C=C_O\frac{\Delta V}{\Delta t}=0.5\ \mathrm A.
+$$</p>
+<p>这部分电流还不包含负载继续消耗的电流。反向降压则需要将相应电荷移走，不能仅靠“停止开关”保证同样速度。<strong>答案要点</strong>：列出充电通路、回收或耗散通路及峰值器件应力；进一步计算电容能量变化，检查快响应是否以很大的瞬态损耗换来。该计算用来审查物理可行性，不是复现原文所有测试细节。</p>
+<h2>来源与版本</h2>
+<ul>
+<li><a href="https://vlsiarch.eecs.harvard.edu/sites/g/files/omnuum11281/files/vlsiarch/files/a_fully-integrated_3-level_dc-dc_converter_for_nanosecond-scale_dvfs.pdf">Harvard原文PDF</a>与<a href="https://vlsiarch.eecs.harvard.edu/publications/fully-integrated-3-level-dc-dc-converter-nanosecond-scale-dvfs">作者书目</a>：全文阅读依据。</li>
+<li>ISSCC2011前身：<a href="https://doi.org/10.1109/ISSCC.2011.5746313">10.1109/ISSCC.2011.5746313</a>。会刊合计一项，按正式JSSC卷期记2012年。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · 本地原文PDF</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

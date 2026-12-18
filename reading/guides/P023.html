@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P023 · Low-Power High-Linearity Mixer-First Receiver Using Implicit Capacitive Stacking With 3× Voltage Gain</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P023">← 阅读库 · P023</a> <a href="../pdf.html?id=P023">查看论文</a></nav>
+<main><h1>P023｜利用电容堆叠降低 mixer-first 接收前端功耗</h1>
+<p><strong>论文：</strong> Vijaya Kumar Purushothaman, Eric A. M. Klumperink, Roel Plompen, Bram Nauta, <em>Low-Power High-Linearity Mixer-First Receiver Using Implicit Capacitive Stacking With 3× Voltage Gain</em>, JSSC 57(1), 245–259, 2022。<br />
+<strong>DOI：</strong> <a href="https://doi.org/10.1109/JSSC.2021.3091942">10.1109/JSSC.2021.3091942</a><br />
+<strong>年代说明：</strong> 2021-07-07 先在线，2022 年正式卷期；本库按正式卷期归入近年。<br />
+<strong>分类：</strong> 射频前端与收发机／被动混频／N-path／电容堆叠／低功耗；难度 4/5。<br />
+<strong>状态：</strong> 已读取机构摘要以及 15 页原文网页中的第 II-A/B、III-B、IV 节等关键内容；PDF 未成功下载，原图尚未完成视觉核对，故保留为选读卡片。</p>
+<h2>原文已核实的信息</h2>
+<p>论文用变压器、N-path 滤波/混频与基带放大器构成接收前端。22 nm FDSOI 原型在 1.8–2.8 GHz 本振范围报告低于 6 dB 的 NF 和 1.7–2.5 mW 功耗；基带带宽约 2 MHz。报告的 3 倍是电容堆叠带来的电压增益，不是无源网络净功率增益。<a href="https://research.utwente.nl/en/publications/low-power-high-linearity-mixer-first-receiver-using-implicit-capa/">机构摘要</a></p>
+<h2>为什么值得接在经典论文后面</h2>
+<p>读过 LNA 的噪声和匹配，再问：是否一定要先用有源 LNA 提供增益？此文提供一个利用被动电压变换、滤波和后级放大共同分配性能预算的例子。其思想同时涉及电容与时钟，适合电源和射频方向交叉阅读。</p>
+<h2>后续全文阅读导航</h2>
+<p>下列位置来自正文与图注识别，原图连接关系仍应打开 PDF 复核：</p>
+<table>
+<thead>
+<tr>
+<th>原文位置（先在线 PDF 页码）</th>
+<th>推荐核对问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fig.4，页 3；Fig.5，页 4</td>
+<td>两种电容与开关连接方式怎样改变节点电压？</td>
+</tr>
+<tr>
+<td>第 II-A 节，页 3</td>
+<td>半周期错开的混频时刻为什么重要？</td>
+</tr>
+<tr>
+<td>式 (1)–(6)，页 5</td>
+<td>近似模型忽略哪些开关电阻与寄生影响？</td>
+</tr>
+<tr>
+<td>Fig.18，页 10</td>
+<td>为什么基带输入需要较高阻抗？</td>
+</tr>
+<tr>
+<td>第 IV 节，页 10–13</td>
+<td>外部本振、探头、去嵌入及带外干扰偏移如何定义？</td>
+</tr>
+</tbody>
+</table>
+<h2>阅读时必须保留的条件</h2>
+<p>带外 IIP3 不能当作带内线性度；本振调谐范围不能当作瞬时信号带宽；基带放大器的后仿数字不能替代整个接收机实测。正文还区分有源面积与包含焊盘等的面积，这些定义在横向表格中应保留。</p>
+<p>一般原理上，变压器的电压提升会伴随阻抗变换，被动增益有可能降低后级输入参考噪声对系统的相对影响，但插入损耗、开关驱动和输出负载必须一起计算。以上是阅读框架，不是新性能结论。</p>
+<h2>来源、版本与下一篇</h2>
+<ul>
+<li><a href="https://research.utwente.nl/en/publications/low-power-high-linearity-mixer-first-receiver-using-implicit-capa/">作者机构记录和正式卷期</a></li>
+<li><a href="https://scispace.com/pdf/low-power-high-linearity-mixer-first-receiver-using-implicit-2fvw4i8x.pdf">可读原文网页 PDF</a></li>
+<li><a href="https://research.utwente.nl/files/264763308/Low_Power_High_Linearity_Mixer_First_Receiver_Using_Implicit_Capacitive_Stacking_With_3x_Voltage_Gain_IEEE_xplore_version.pdf">机构正式 PDF 入口，本次访问受限</a></li>
+<li>文中引用其 RFIC 2019／JSSC 2020 的前序被动前端，本条是进一步整合变压器与基带放大器的接收前端工作，不将那些前序条目另外计入本库。</li>
+<li>后续读 P024，关注对邻道干扰抑制的进一步改进。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2021.3091942">出版社/DOI入口</a></p>
+<p>关联阅读：P024。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P028 · A gm/ID Based Methodology for the Design of CMOS Analog Circuits and Its Application to the Synthesis of a Silicon-on-Insulator Micropower OTA</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P028">← 阅读库 · P028</a> <a href="../pdf.html?id=P028">查看论文</a></nav>
+<main><h1>P028｜用跨导效率把性能、电流与晶体管尺寸联系起来</h1>
+<p><strong>论文：</strong> F. Silveira, D. Flandre, P. G. A. Jespers, <em>A gm/ID Based Methodology for the Design of CMOS Analog Circuits and Its Application to the Synthesis of a Silicon-on-Insulator Micropower OTA</em>, JSSC 31(9), 1314–1319, 1996。<br />
+<strong>DOI：</strong> <a href="https://doi.org/10.1109/4.535416">10.1109/4.535416</a><br />
+<strong>等级：</strong> 完整导读；难度 2/5；建议作为本分区第一篇。<br />
+<strong>实际阅读：</strong> 取得 6 页全文；重点阅读第 II–IV 节并核对 Fig.1–3、式 (3)–(5)、Table II–III；第 V 节工艺比较仅作背景阅读。<br />
+<strong>全文：</strong> 本地论文；<a href="https://people.engr.tamu.edu/spalermo/ecen474/gm_ID_methodology_silveira_jssc_1996.pdf">大学课程站点提供的论文原文</a>。</p>
+<h2>1. 原文事实摘要</h2>
+<p>论文以跨导与漏电流之比及归一化电流建立模拟电路尺寸设计方法，并用 SOI 微功耗 OTA 验证。设计案例总电流为 2 μA、电源 3 V。Table II 的测量列报告约 103 dB 直流增益；带额外测试焊盘的 12.3 pF 负载版本测得约 271 kHz 单位增益频率、60° 相位裕度。不能将其与 10 pF 设计值无条件对照。依据：第 III–IV 节、Fig.2–3、Table II，印刷页 1315–1317。</p>
+<h2>2. 为什么适合先读</h2>
+<p>很多初学者会从“先猜宽长比，再不断调电流”开始。本文提供另一种组织设计的方式：先把电路性能换成所需跨导，再选择以多大电流产生该跨导，最后借助工艺曲线确定尺寸。</p>
+<p>它并不取消工艺仿真，而是让每次调整有可解释的方向。先复习 MOS 小信号跨导、弱反型与强反型、输出电阻、负载电容和单位增益频率即可进入主要内容。</p>
+<h2>3. 核心关系与教学推演</h2>
+<p>原文式 (3)，印刷页 1315：</p>
+<p>[
+\frac{g_m}{I_D}=\frac{1}{I_D}\frac{\partial I_D}{\partial V_G}
+=\frac{\partial\ln I_D}{\partial V_G}.
+]</p>
+<p>因此它表示每单位偏置电流能得到多少小信号跨导。令 (\eta=g_m/I_D)，给定目标跨导便有：</p>
+<p>[
+I_D=\frac{g_m}{\eta}.
+]</p>
+<p><strong>原创数值示例，不是论文测量：</strong> 若目标 (g_m=100,\mu\mathrm{S})，选择 (\eta=10,\mathrm{V}^{-1}) 得到 10 μA，选择 (20,\mathrm{V}^{-1}) 得到 5 μA。但第二个选择不自动意味着整体设计更好：实现该工作点可能需要更大尺寸，增大寄生电容。</p>
+<p>接着从对应工艺与偏置条件的曲线取得归一化电流 (I_n=I_D/(W/L))，再反求：</p>
+<p>[
+\frac{W}{L}=\frac{I_D}{I_n}.
+]</p>
+<p>用这个顺序，可以把“电路要求”“工作区选择”“工艺尺寸”分开讨论。不要把某篇旧论文曲线直接作为另一个工艺的查找表。</p>
+<h2>4. 与 OTA 电路怎样连接</h2>
+<p>Fig.2 是带电流镜与共源共栅输出的 OTA。输入差分对把输入电压转成电流，镜像比例影响传到输出的信号电流与大信号电流，输出节点的等效电阻和电容决定增益及主极点。</p>
+<p>原文式 (5) 对所示结构写出：</p>
+<p>[
+f_u\approx\frac{B g_{m1}}{2\pi C_L},\qquad
+SR\approx\frac{B I_{D1}}{C_L}.
+]</p>
+<p>这里用 (f_u) 表示电路的单位增益频率；原文相应符号为 (f_T)，不要与单个射频晶体管的电流增益截止频率混淆。公式采用该电路的镜像关系和一阶近似，新增寄生极点后需要重新确认稳定性。</p>
+<h2>5. Fig.3 的闭环设计流程</h2>
+<p>先分配总电流与镜像比例；为输入管、共源共栅管和镜像管分别选择跨导效率；用工艺数据确定宽长比；再检查输出电阻、寄生电容和相位裕度。若性能不够，回到相关参数重新选择。</p>
+<p>一般设计中，不同器件承担的目标不同。输入管关注噪声与跨导效率，输出支路还受电压余量、输出阻抗和摆幅约束。把所有器件一律设为最高跨导效率，容易把非主极点推向工作带宽。</p>
+<h2>6. 原文条件与迁移限制</h2>
+<p>本文案例使用当时的 3 μm SOI 工艺。它的价值在于设计变量和推导方式，不在于今天复用表中的晶体管尺寸。</p>
+<p>论文对“同工艺曲线”的讨论本身提示短沟道、窄沟道条件需要重新考虑。实际采用查表法时，应保留沟道长度、漏源电压、体偏置与温度等条件；当这些因素有显著影响，就需要多维数据或分别建表。仅知道 (g_m/I_D) 无法单独确定输出摆幅、失配和全部寄生参数。</p>
+<h2>7. 阅读导航</h2>
+<table>
+<thead>
+<tr>
+<th>原文位置</th>
+<th>本次应掌握的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 II 节、式 (3)，页 1314–1315</td>
+<td>跨导效率为什么是有用的设计变量</td>
+</tr>
+<tr>
+<td>Fig.1，页 1315</td>
+<td>曲线两端与中间区域怎样对应工作状态</td>
+</tr>
+<tr>
+<td>Fig.2，页 1315</td>
+<td>OTA 信号路径与镜像比例</td>
+</tr>
+<tr>
+<td>Fig.3、式 (5)，页 1316</td>
+<td>从电流、效率到尺寸再到稳定性的迭代</td>
+</tr>
+<tr>
+<td>Table II，页 1317</td>
+<td>区分计算、仿真、测量以及不同负载</td>
+</tr>
+</tbody>
+</table>
+<h2>8. 自检与练习</h2>
+<ol>
+<li><strong>跨导效率高意味着速度一定高吗？</strong> 不一定；固定电流时跨导提高，但尺寸与寄生电容可能同时增加。</li>
+<li><strong>给定跨导效率就知道尺寸吗？</strong> 还需要电流及对应工艺条件下的归一化电流关系。</li>
+<li><strong>为什么单位增益频率相同，建立过程仍可能不同？</strong> 非主极点、相位裕度及大信号转换速率可能不同。</li>
+<li><strong>如何做第一项验证？</strong> 在自己的器件模型中固定沟道长度与漏源电压，扫描栅压，导出电流、跨导和电容；画跨导效率对归一化电流，再改变沟道长度比较曲线。</li>
+</ol>
+<p>练习是可执行的学习建议，本次没有运行 PDK 仿真。随后阅读 P027，把“提高器件跨导效率”与“让已有支路更多参与信号放大”这两种改进思路区分开。</p>
+<hr />
+<p>总目录 · 本分区索引 · 本地原文PDF</p>
+<p>关联阅读：P027。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

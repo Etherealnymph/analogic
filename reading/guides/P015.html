@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P015 · A Fully Integrated, Automatically Generated DC–DC Converter Maintaining &gt;75% Efficiency From 398 K Down to 23 K Across Wide Load Ranges in 12-nm FinFET</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P015">← 阅读库 · P015</a> <a href="../pdf.html?id=P015">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P015｜选读卡片</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>A Fully Integrated, Automatically Generated DC–DC Converter Maintaining &gt;75% Efficiency From 398 K Down to 23 K Across Wide Load Ranges in 12-nm FinFET</strong>。Anhang Li、Jeongsup Lee、Prashansa Mukim、Brian D. Hoskins、Pragya Shrestha、David Wentzloff、David Blaauw、Dennis Sylvester、Mehdi Saligane；IEEE Solid-State Circuits Letters (SSC-L)，2024，7，42-45。DOI：<a href="https://doi.org/10.1109/LSSC.2023.3349129">10.1109/LSSC.2023.3349129</a>。</p>
+<p>难度 <strong>4/5</strong>；先备：P008/P009；SC单元、寄生参数、PDM反馈、器件低温效应。</p>
+<p><strong>实际已读范围</strong>：已读NIST网页提取的4页接受稿正文、公式和图注；直接下载403，未实际查看图像，故保留为卡片。</p>
+<h2>为什么把这篇放在进阶支线</h2>
+<p>这篇把递归SC单元、版图自动生成与低温FinFET测量结合。NIST接受稿正文可读，但本轮无法保存本地PDF或实际检查图像，因此只提供选读卡片。<a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=956846">官方接受稿</a></p>
+<h2>已读正文中需要保留的条件</h2>
+<p>12 nm原型在23–398 K范围测试；文中使用外部1 µF负载电容，闭环PDM反馈也有外部实现条件。工艺模型原本验证的温区比极低温测试范围窄，不能把模型外推等同模型已获厂家保证。“自动生成”也建立在预先设计的单元上，不代表完全没有人工模拟电路设计。[接受稿，4页正文与图注]</p>
+<h2>阅读任务与教学检查</h2>
+<p>先沿递归2:1单元理解所选变比，再追踪自举驱动为何可改善低温开关导通；随后把拓扑、人工单元、生成脚本和外部测试反馈分成明确边界。</p>
+<p><strong>自检</strong>：标题中跨温区高效率的描述，不能推成所有温度与所有负载的笛卡尔组合均超过75%。应逐条核对效率曲线的输入输出、负载范围及反馈条件。代码入口可见<a href="https://github.com/idea-fasoc/fasoc">FASOC</a>，本轮未运行或验证PDK可得性。先完成P009 · Ramadass：数字电容调制开关电容变换器的电荷预算，再阅读本篇。</p>
+<h2>原始来源</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/LSSC.2023.3349129">DOI出版入口</a>：题名、作者、年份、会刊定位；非已读全文声明。</li>
+<li><a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=956846">NIST官方接受稿网页PDF</a>：网页正文与图注；未获取本地PDF或可核对的图像。</li>
+<li><a href="https://api.crossref.org/works/10.1109/LSSC.2023.3349129">Crossref出版元数据</a>：IEEE登记的书目信息；不用于替代电路正文。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/LSSC.2023.3349129">出版社/DOI入口</a></p>
+<p>关联阅读：P008；P009。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

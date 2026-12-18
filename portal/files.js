@@ -9,31 +9,58 @@
      el.src='portal/catalog.js';el.onload=el.onerror=resolve;document.head.append(el);
    });
  }
- const db=window.AIC_INDEX;
+ // GitHub Pages project sites use the first path component as repository.
+ async function publishedTree(snapshot){
+   const owner=location.hostname.match(/^([\w-]+)\.github\.io$/i)?.[1];
+   if(!owner)return snapshot;
+   const repo=location.pathname.split('/')[1]||location.hostname;
+   if(!/^[\w.-]+$/.test(repo))return snapshot;
+   const response=await fetch('https://api.github.com/repos/'+owner+'/'+repo+'/git/trees/HEAD?recursive=1',{signal:AbortSignal.timeout(4000),cache:'no-cache'});
+   if(!response.ok)return snapshot;
+   const {tree,truncated}=await response.json();
+   if(truncated||!tree.some(e=>e.path==='portal/public-catalog.js'))return snapshot;
+   const paths=[],labels=new Map();
+   snapshot.dirs.forEach(([parent,name])=>paths.push(parent<0?'':paths[parent]+name+'/'));
+   for(const [dir,name,,label] of snapshot.files)if(label!=null)labels.set(paths[dir]+name,label);
+   const dirs=[[-1,'AnalogIC']],files=[],ids=new Map([['',0]]);
+   for(const {type,path,size,mode} of tree){
+     if(type!=='blob'||mode==='120000'||/(^|\/)\./.test(path))continue;
+     const parts=path.split('/'),name=parts.pop();
+     let parent=0,key='';
+     for(const part of parts){
+       key+=part+'/';
+       if(!ids.has(key))ids.set(key,dirs.push([parent,part])-1);
+       parent=ids.get(key);
+     }
+     files.push([parent,name,size,labels.get(path)]);
+   }
+   return {...snapshot,dirs,files,stamp:'GitHub · '+new Date().toLocaleString(),live:true};
+ }
+ let db=window.AIC_INDEX;
  if(!db)return;
  const local=location.protocol==='file:'&&db.dirs.some(r=>r[0]===0&&r[1]==='docs');
- window.filePrefix=local?'':prefix;
- if(local)$('#query').placeholder='搜索文件名、路径、电路名称或论文标题';
- // Public file browsing lists usable downloads and pages, not generated scripts.
  if(!local){
-   const all=db.dirs, parents=new Set([0]);
-   function inside(i,folder){while(i>0){if(all[i][1]===folder)return true;i=all[i][0]}return false}
-   db.files=db.files.filter(([id,name])=>{
-     const include=(name.endsWith('.md')&&inside(id,'circuits-and-systems-classroom'))||
-       (all[id][1]==='opencircuit-eda' && /^(?:workbench|examples|classic|download)\.html$/i.test(name))||
-       (/\.(?:s2p|docx|jpe?g|html)$/i.test(name) && inside(id,'ciciec'))||
-       /\.(?:png|pdf|csv)$/i.test(name)||/^(?:index|web|console|simulator)\.html$/.test(name)||all[id][1]==='examples';
-     if(include)for(let i=id;i>0&&!parents.has(i);i=all[i][0])parents.add(i);
-     return include
-   });
-   const map=new Map();
-   db.dirs=[];
-   all.forEach(([parent,name],i)=>{
-     if(parents.has(i)){map.set(i,db.dirs.length);db.dirs.push([parent<0?-1:map.get(parent),name])}
-   });
-   db.files.forEach(r=>r[0]=map.get(r[0]));
-   $('#kind').querySelectorAll('[value="code"],[value="circuit"],[value="zip"],[value="other"]').forEach(e=>e.remove());
+   try{db=await publishedTree(db)}catch{/* Offline, rate-limited or unavailable. */}
  }
+ // Drop private subtrees even when a cached catalog or GitHub tree predates the exclusions.
+ const privateEntry=/^(?:202612(?:15-hcxh11|16-(?:ahc[56]|serdes(?:-x)?)|18-ahc7)(?:\.zip(?:\.sha256)?)?|sha256sums\.txt)$/i;
+ const simulation=db.dirs.findIndex(([parent,name])=>parent===0&&name.toLowerCase()==='pre-simulation');
+ if(simulation>=0){
+   const excluded=new Set();
+   db.dirs.forEach(([parent,name],id)=>{
+     if(excluded.has(parent)||(parent===simulation&&privateEntry.test(name)))excluded.add(id);
+   });
+   db.files=db.files.filter(([parent,name])=>!excluded.has(parent)&&!(parent===simulation&&privateEntry.test(name)));
+   if(excluded.size){
+     const ids=new Map([[-1,-1]]),kept=[];
+     db.dirs.forEach(([parent,name],id)=>{
+       if(!excluded.has(id))ids.set(id,kept.push([ids.get(parent),name])-1);
+     });
+     db.dirs=kept;
+     db.files.forEach(row=>row[0]=ids.get(row[0]));
+   }
+ }
+ window.filePrefix=local?'':prefix;
  const {info,meta}=db;
  for(const [key,id] of Object.entries({circuits:'circuit-count',netlists:'net-count',sims:'sim-count'})){
    if(info[key]!=null&&$('#'+id))$('#'+id).textContent=pretty(info[key]);
@@ -96,7 +123,7 @@
    const d=dirs[i],p=dirs[d.parent];p.size+=d.size;p.count+=d.count;
  }
  const size=n=>{let u=0;while(n>=1024&&u<4){n/=1024;u++}return (+n.toFixed(u?1:0))+' '+['B','KB','MB','GB','TB'][u]};
- $('#totals').textContent=pretty(files.length)+' 个文件 · '+size(dirs[0].size);
+ $('#totals').textContent=pretty(files.length)+' 个文件 · '+size(dirs[0].size)+' · '+(db.live?'GitHub 最新':(local?'本地 ':'快照 ')+db.stamp);
  $('#totals').title='索引生成时间 '+db.stamp;
  const sorted=[...dirs.slice(1),...files];
  let dir=0,page=1,items=[],recursive=false,delay;
@@ -125,6 +152,13 @@
      [item.title&&item.title!==item.name?item.name:null,item.detail,copyOnly?'点击复制路径，在本机打开':null].filter(Boolean).join(' · ');
    box.append(node('small','',sub));
    if(recursive)box.append(folderButton(item.parent,dirs[item.parent].path||'AnalogIC','file-path'));
+   if(!isDir&&!copyOnly){
+     const download=node('a','file-path','下载');
+     download.href=window.filePrefix+localPath(item.path);
+     download.download=item.name;
+     download.setAttribute('aria-label','下载 '+item.name);
+     box.append(download);
+   }
    const btn=node('button','icon-btn');btn.innerHTML=glyph(isDir?'chevron':'copy');
    btn.title=isDir?'进入目录':'复制链接';btn.setAttribute('aria-label',btn.title+' '+item.name);
    btn.onclick=()=>isDir?go(item.id):copyName(item.path,btn);

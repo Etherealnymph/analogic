@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P038 · A Feedforward Controlled Digital Low-Dropout Regulator With Weight Redistribution Algorithm and Body Voltage Control for Improving Line Regulation With 99.99% Current Efficiency and 0.5-mV Output Voltage Ripple</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P038">← 阅读库 · P038</a> <a href="../pdf.html?id=P038">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P038｜数字 LDO 的权重重分配与输入前馈</h1>
+<p><strong>选读卡片｜2023｜08 片上辅助数字子系统｜电源优先｜难度 3/5</strong></p>
+<h2>文献与阅读边界</h2>
+<p>Bo-Hao Chen, Tzu-Ying Wu, Kuo-Lin Zheng, Ke-Horng Chen, Ying-Hsi Lin, Shian-Ru Lin, Tsung-Yen Tsai. <em>A Feedforward Controlled Digital Low-Dropout Regulator With Weight Redistribution Algorithm and Body Voltage Control for Improving Line Regulation With 99.99% Current Efficiency and 0.5-mV Output Voltage Ripple</em>. <strong>JSSC, 2023, 58(2):486–496</strong>. DOI：<a href="https://doi.org/10.1109/JSSC.2022.3185158">10.1109/JSSC.2022.3185158</a>。<a href="https://scholar.nycu.edu.tw/en/publications/a-feedforward-controlled-digital-low-dropout-regulator-with-weigh/">作者机构摘要</a>｜<a href="https://api.crossref.org/works/10.1109/JSSC.2022.3185158">出版者元数据</a>。</p>
+<p>2022 年在线，2023 年正式卷期；机构记录仍显示早期在线状态，本卡采用出版者正式卷期。已读作者摘要并核对书目，未取得全文 PDF；工艺、供电范围、负载边沿、输出电容和完整纹波测试条件未从所读摘要确认。</p>
+<h2>为什么值得选</h2>
+<p>摘要描述把输入电压信息前馈给数字 LDO，结合权重重分配和体电压控制调节输出电流，并保留瞬态唤醒路径。报告的稳态纹波约 <strong>0.5 mV</strong>及重载峰值<strong>电流效率 99.99%</strong>，应结合正文条件理解。归入本区是为了学习数字算法怎样控制模拟功率器件；电源结构本身可与“电源变换子系统”的 LDO 论文互读。[出处：作者摘要。]</p>
+<h2>最需要避免的指标误读</h2>
+<p>**以下是一般 LDO 功耗关系的教学解释：**电流效率与能量转换效率不同。若 $I_Q$ 为稳态静态电流，近似有</p>
+<p>$$
+\eta_I=\frac{I_L}{I_L+I_Q},\qquad
+\eta_P\approx\frac{V_{\mathrm{out}}}{V_{\mathrm{in}}}\eta_I.
+$$</p>
+<p>因此，99.99% 电流效率不表示输入到输出的能量损耗只有 0.01%；功率管仍承受压差损耗。以上近似忽略动态损耗，不能替代该芯片完整能量测试。</p>
+<h2>全文优先核对</h2>
+<p>权重重分配是在改变已导通单元的组合，还是改变单元等效驱动？体电压调节受何种结偏置和器件选项约束？输入前馈提前补偿了什么，而残余误差由何种反馈纠正？低纹波是否以更多单元、校准、采样功耗或较大电容为代价？当前摘要不足以回答，不填写未读图号或参数。</p>
+<h2>小练习与自检</h2>
+<p>给数字 LDO 建立量化电流单元模型，对比只反馈与增加输入电压前馈的线瞬态，再加入模型误差；同时画输出偏差、开关活动和静态电流。<strong>练习未运行，也未提取原文器件参数。</strong></p>
+<p>自检：前馈补偿很快，是否可以取消所有反馈？<strong>不能这样推断；前馈依赖模型，负载变化和器件偏差仍可能留下输出误差。</strong></p>
+<p>**前置：**LDO、MOS 体效应、线瞬态与负载瞬态；**下一篇：**P037 · Zhang：MDLL后台DTC校准 将同样的“观察—估计—修正”思路迁移到时间域。</p>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2022.3185158">出版社/DOI入口</a></p>
+<p>关联阅读：P037。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

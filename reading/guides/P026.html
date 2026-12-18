@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P026 · Efficient Wideband mmW Transceiver Front End for 5G Base Stations in 22-nm FD-SOI CMOS</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P026">← 阅读库 · P026</a> <a href="../pdf.html?id=P026">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P026｜从单个 PA、LNA 走向完整毫米波收发前端</h1>
+<p><strong>论文：</strong> Christian Elgaard, Mustafa Ozen, Eric Westesson, Ahmed Mahmoud, Florent Torres, Shakila Bint Reyaz, Therese Forsberg, Rehman Akbar, Hans Hagberg, Henrik Sjoland, <em>Efficient Wideband mmW Transceiver Front End for 5G Base Stations in 22-nm FD-SOI CMOS</em>, JSSC 59(2), 321–336, 2024。<br />
+<strong>DOI：</strong> <a href="https://doi.org/10.1109/JSSC.2023.3282696">10.1109/JSSC.2023.3282696</a><br />
+<strong>年代说明：</strong> 2023 年先在线，2024 年正式卷期。<br />
+<strong>分类：</strong> 射频前端与收发机／Doherty PA／LNA／收发开关／毫米波；难度 5/5。<br />
+<strong>状态：</strong> 已核对 Lund University 作者机构记录与完整摘要；正文 PDF 未取得，仅制作选读卡片。</p>
+<h2>原文已核实的信息</h2>
+<p>该 22 nm FD-SOI CMOS 前端覆盖 24.25–29.5 GHz，包含 Doherty PA 与集成匹配的收发开关。摘要在包含开关损耗条件下报告约 18.3 dBm 饱和输出功率，并给出调制信号 EVM 与完整发射机 PAE。接收模式在 27.25 GHz 报告低于 4 dB NF、约 23 dB 增益。<a href="https://portal.research.lu.se/en/publications/efficient-wideband-mmw-transceiver-front-end-for-5g-base-stations/">来源</a></p>
+<h2>为什么作为本路线后段阅读</h2>
+<p>单个模块达到某项峰值之后，还需要接入真实的开关、匹配和驱动。一般系统预算中，前级插损会影响接收噪声，发射路径损耗会影响天线端可用功率，时钟驱动又会改变功耗口径。本条帮助读者从“模块性能表”转向“信号从基带到天线、从天线回到基带”的完整路径。</p>
+<h2>全文取得后的阅读任务</h2>
+<ul>
+<li>按收发两种模式分别画信号路径，标出共用的天线端结构。</li>
+<li>核查 Doherty 辅助支路的相位来源，以及自适应偏置如何随输入变化。</li>
+<li>区分 PA 核心效率、包含开关的路径效率与包含本振驱动的完整发射机效率。</li>
+<li>对比连续波与调制信号，保留调制格式、带宽、EVM 和预失真条件。</li>
+<li>接收指标同时保留频率和是否包含收发开关，不能直接与独立 LNA 峰值相比。</li>
+</ul>
+<p>未读到正文前，不推断具体器件尺寸、合成网络公式或版图隔离方法。</p>
+<h2>前置路线与来源</h2>
+<p>建议顺序为 P019 LNA → P021 PA → P025 宽带 PA → 本文。混频部分也可先补 P022。</p>
+<ul>
+<li><a href="https://portal.research.lu.se/en/publications/efficient-wideband-mmw-transceiver-front-end-for-5g-base-stations/">Lund University 元信息、作者和摘要</a></li>
+<li><a href="https://lup.lub.lu.se/search/publication/1c4ebc06-6f3c-4afd-9244-c76db3e09e83">Lund University 第二文献入口</a></li>
+<li><a href="https://doi.org/10.1109/JSSC.2023.3282696">DOI 出版入口</a></li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2023.3282696">出版社/DOI入口</a></p>
+<p>关联阅读：P019；P021；P022；P025。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

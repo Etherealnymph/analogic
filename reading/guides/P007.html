@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P007 · A Capacitor-Free CMOS Low-Dropout Regulator With Damping-Factor-Control Frequency Compensation</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P007">← 阅读库 · P007</a> <a href="../pdf.html?id=P007">查看论文</a></nav>
+<main><h1>P007｜选读卡片</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>A Capacitor-Free CMOS Low-Dropout Regulator With Damping-Factor-Control Frequency Compensation</strong>。Ka Nang Leung、Philip K. T. Mok；IEEE Journal of Solid-State Circuits (JSSC)，2003，38(10)，1691-1702。DOI：<a href="https://doi.org/10.1109/JSSC.2003.817256">10.1109/JSSC.2003.817256</a>。</p>
+<p>难度 <strong>3/5</strong>；先备：P006；环路增益、极点零点、二阶系统阻尼、负载瞬态。</p>
+<p><strong>实际已读范围</strong>：已读HKUST官方仓储摘要并核对出版信息；未读PDF正文。</p>
+<h2>入选理由与原文摘要</h2>
+<p>用阻尼因子控制频率补偿（DFCF）处理无外接大电容LDO的环路问题，是学习补偿的一条清楚路线。HKUST摘要给出0.6 µm CMOS、1.5 V/100 mA原型背景；本轮只据摘要选读，不把瞬态与PSRR数字扩展成任意负载保证。<a href="https://researchportal.hkust.edu.hk/en/publications/a-capacitor-free-cmos-low-dropout-regulator-with-damping-factor-c/">官方摘要</a></p>
+<h2>阅读任务</h2>
+<p>“Capacitor-free”需按输出外接电容的语境理解，芯片仍有补偿、寄生和负载电容。拿到正文后先找主极点、非主极点、阻尼调节路径和最差负载角落，再查小信号稳定分析与大信号恢复是否使用相同条件。</p>
+<p><strong>教学检查</strong>：负载电流突增而环路尚未补足电流时，输出电压变化由缺失电荷除以有效输出电容决定。小电容带来集成优势，也提高对感测、驱动与反馈延时的要求。比较论文时应同时列出阶跃幅度、边沿速度、实际电容和恢复窗口。</p>
+<p><strong>下一步</strong>：回看P006 · Rincón-Mora：低静态电流LDO的动态偏置；若目标是替换LDO，再读P009 · Ramadass：数字电容调制开关电容变换器，把纹波、杂散及效率纳入同一系统预算。</p>
+<h2>原始来源</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/JSSC.2003.817256">DOI出版入口</a>：题名、作者、年份、会刊定位；非已读全文声明。</li>
+<li><a href="https://researchportal.hkust.edu.hk/en/publications/a-capacitor-free-cmos-low-dropout-regulator-with-damping-factor-c/">HKUST官方研究门户</a>：架构摘要与发表元数据。</li>
+<li><a href="https://api.crossref.org/works/10.1109/JSSC.2003.817256">Crossref出版元数据</a>：IEEE登记的书目信息；不用于替代电路正文。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2003.817256">出版社/DOI入口</a></p>
+<p>关联阅读：P006；P009。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

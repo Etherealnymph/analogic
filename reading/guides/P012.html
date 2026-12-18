@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P012 · A Fully Integrated Multi-Phase Buck Converter With On-Chip Capacitor Dynamic Re-Allocation and Fine-Grained Phase-Shedding Techniques</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P012">← 阅读库 · P012</a> <a href="../pdf.html?id=P012">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P012｜选读卡片</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>A Fully Integrated Multi-Phase Buck Converter With On-Chip Capacitor Dynamic Re-Allocation and Fine-Grained Phase-Shedding Techniques</strong>。Jeong-Hyun Cho、Dong-Kyu Kim、Hong-Hyun Bae、Yong-Jin Lee、Seok-Tae Koh、Younghwan Choo、Ji-Seon Paek、Hyun-Sik Kim；IEEE Journal of Solid-State Circuits (JSSC)，2022，57(12)，3840-3852。DOI：<a href="https://doi.org/10.1109/JSSC.2022.3193712">10.1109/JSSC.2022.3193712</a>。</p>
+<p>难度 <strong>4/5</strong>；先备：P011；多相交错、轻载效率、DLL、多相电流均衡。</p>
+<p><strong>实际已读范围</strong>：已读KAIST官方仓储摘要与出版信息；未读全文。</p>
+<h2>原文摘要与选择理由</h2>
+<p>这篇把多相Buck的电流均衡、电容资源和相数切换联系起来。KAIST摘要描述片上电容动态重分配及精细相数切换；28 nm CMOS原型使用六个约1 nH<strong>键合线电感</strong>。因此标题的全集成不能解释成所有磁性元件都画在硅片上。<a href="https://pure.kaist.ac.kr/en/publications/a-fully-integrated-multi-phase-buck-converter-with-on-chip-capaci/">官方摘要</a></p>
+<h2>全文阅读任务</h2>
+<p>先确认电容在不同工作模式承担什么角色，再看电感、电阻和时序失配时如何保持均流。相数减少后，关断相的驱动损耗降低，但剩余相电流和电容配置改变，必须检查重新分配瞬间的电荷平衡。</p>
+<p><strong>教学检查</strong>：对同样总负载，分别估算一相、三相、六相的平均电流平方损耗与每相固定开销，画出预期最佳相数随负载变化的趋势。答案不应是“相数越多越好”；应找到固定开销与导通损耗的交点。读前建议完成P011 · Kim：三电平DC-DC与DVFS的RMS练习。</p>
+<p>本轮只读摘要，未核对完整时序图或模式切换实测细节，故不提供未经核实的控制状态机。</p>
+<h2>原始来源</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/JSSC.2022.3193712">DOI出版入口</a>：题名、作者、年份、会刊定位；非已读全文声明。</li>
+<li><a href="https://pure.kaist.ac.kr/en/publications/a-fully-integrated-multi-phase-buck-converter-with-on-chip-capaci/">KAIST官方研究门户</a>：架构、键合线电感与实测摘要。</li>
+<li><a href="https://api.crossref.org/works/10.1109/JSSC.2022.3193712">Crossref出版元数据</a>：IEEE登记的书目信息；不用于替代电路正文。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2022.3193712">出版社/DOI入口</a></p>
+<p>关联阅读：P011。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

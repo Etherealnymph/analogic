@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P006 · A Low-Voltage, Low Quiescent Current, Low Drop-Out Regulator</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P006">← 阅读库 · P006</a> <a href="../pdf.html?id=P006">查看论文</a></nav>
+<main><h1>P006｜选读卡片</h1>
+<h2>书目与阅读证据</h2>
+<p><strong>A Low-Voltage, Low Quiescent Current, Low Drop-Out Regulator</strong>。Gabriel Alfonso Rincon-Mora、Phillip E. Allen；IEEE Journal of Solid-State Circuits (JSSC)，1998，33(1)，36-44。DOI：<a href="https://doi.org/10.1109/4.654935">10.1109/4.654935</a>。</p>
+<p>难度 <strong>2/5</strong>；先备：MOS区间、运放极点与相位裕度、输出电容、发射极跟随器。</p>
+<p><strong>实际已读范围</strong>：已读作者官方26页稿的摘要及第2–10页电流效率、缓冲和体偏置讨论；未通读全文、未视觉核对图像，故为卡片。</p>
+<h2>为什么作为LDO第一篇</h2>
+<p>论文把偏置电流与负载需求联系起来：轻载时维持小静态电流，重载时增强缓冲驱动，以应对功率MOS栅电容带来的极点与转换速率约束。它也讨论利用体偏置改善功率管驱动能力。<a href="https://rincon-mora.gatech.edu/publicat/jrnls/jssc98_lv_ldo.pdf">作者官方稿，摘要及§II–III</a></p>
+<p><strong>工艺边界</strong>：这是包含BJT缓冲的旧BiCMOS实现，核心讨论仍直接服务MOS功率管LDO设计；不能标成“完全标准CMOS照搬”。研究CMOS时应提取动态偏置思想，再重新设计可用的缓冲器与体端方案。</p>
+<h2>具体读法</h2>
+<p>先画误差放大器、缓冲器、功率管和输出电容四个节点的极点随负载变化；再问感测支路是否足够快，避免以大静态电流覆盖所有瞬态需求。不要把静态电流效率与功率效率混用。</p>
+<p><strong>教学检查</strong>：在线性稳态且只有输入供电时，效率近似为输出电压乘负载电流，除以输入电压乘负载与静态电流之和。轻载时降低静态电流收益大，重载时压差损耗更突出。接着读P007 · Leung：无外接电容LDO，观察移除外部大电容后哪些稳定条件改变。</p>
+<h2>原始来源</h2>
+<ul>
+<li><a href="https://doi.org/10.1109/4.654935">DOI出版入口</a>：题名、作者、年份、会刊定位；非已读全文声明。</li>
+<li><a href="https://rincon-mora.gatech.edu/publicat/jrnls/jssc98_lv_ldo.pdf">Georgia Tech作者官方稿</a>：摘要、LDO电流效率与动态偏置原理；旧BiCMOS器件依赖。</li>
+<li><a href="https://api.crossref.org/works/10.1109/4.654935">Crossref出版元数据</a>：IEEE登记的书目信息；不用于替代电路正文。</li>
+</ul>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/4.654935">出版社/DOI入口</a></p>
+<p>关联阅读：P007。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

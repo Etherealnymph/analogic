@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P027 · The Recycling Folded Cascode: A General Enhancement of the Folded Cascode Amplifier</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P027">← 阅读库 · P027</a> <a href="../pdf.html?id=P027">查看论文</a></nav>
+<main><h1>P027｜让折叠共源共栅中的偏置支路也参与放大</h1>
+<p><strong>论文：</strong> Rida S. Assaad, Jose Silva-Martinez, <em>The Recycling Folded Cascode: A General Enhancement of the Folded Cascode Amplifier</em>, JSSC 44(9), 2535–2542, 2009。<br />
+<strong>DOI：</strong> <a href="https://doi.org/10.1109/JSSC.2009.2024819">10.1109/JSSC.2009.2024819</a><br />
+<strong>等级：</strong> 完整导读；难度 3/5；普通 OTA。<br />
+<strong>实际阅读：</strong> 取得 8 页全文；阅读第 II–V 节及关键公式，视觉检查 Fig.1–2、Fig.5–10 和 Table II。噪声、失调公式未独立逐项复算。<br />
+<strong>全文：</strong> 本地论文；<a href="https://iranarze.ir/storage/uploads/2018/05/9065-English-IranArze.pdf">本次取得的论文 PDF 副本</a>。副本来自第三方公开站点；题名、作者、页码及 DOI 已对照论文首页核验，并保留<a href="https://ieeexplore.ieee.org/document/5226701">出版社入口</a>。</p>
+<h2>1. 原文事实摘要</h2>
+<p>作者把传统折叠共源共栅中的部分器件改为参与信号放大的电流镜支路。在 0.18 μm CMOS、1.8 V、约 5.6 pF 负载下，800 μA 偏置的 RFC1 相比基准 FC，报告带宽 134.2 对 70.7 MHz、平均转换速率 94.1 对 42.1 V/μs。带宽由小信号阶跃建立时间估计；噪声与随机失调结果来自仿真。依据：第 V 节、Fig.5–11、Table II，印刷页 2539–2542。</p>
+<h2>2. 先画直流电流，再画小信号电流</h2>
+<p>阅读前需要理解差分对、折叠节点、共源共栅增大输出阻抗，以及电流镜的方向。本文不适合只背“跨导翻倍”：应在 Fig.1 上标出哪条支路消耗直流电流、哪条支路真正把输入变化传到输出。</p>
+<p><strong>教学解释：</strong> 同一份偏置预算可以分给仅提供工作点的器件，也可以让这些器件额外承担信号复制。改善电流使用效率的设计，需要证明额外信号在输出端同相叠加，而非仅证明多了一条路径。</p>
+<h2>3. 电路究竟改了哪里</h2>
+<p>对照 Fig.1、Fig.2：输入器件被拆分成两组，原有下方器件形成交叉连接的比例电流镜，使镜像电流与直接通路在折叠节点相加。新增的器件还用于改善相应节点电位的一致性。</p>
+<p>读图时可以只施加很小的正差分输入，逐条标出电流增加或减少，再由 KCL 检查输出。若只看交叉线的几何形状，很容易把正负号看反。完成单端推演之后，再讨论全差分实现的共模反馈。</p>
+<h2>4. 关键公式与条件</h2>
+<p>原文式 (2)–(3)，印刷页 2536：</p>
+<p>[
+G_{m,\mathrm{RFC}}=g_{m1a}(1+K),\qquad
+G_{m,\mathrm{FC}}=g_{m1}.
+]</p>
+<p>在作者用于比较的尺寸、电流与工作区假设下，(g_{m1}=2g_{m1a})，取 (K=3) 可得：</p>
+<p>[
+\frac{G_{m,\mathrm{RFC}}}{G_{m,\mathrm{FC}}}=2.
+]</p>
+<p><strong>一般原理：</strong> 对由输出极点主导、负载近似为电容的 OTA，初步估计有：</p>
+<p>[
+f_u\approx\frac{G_m}{2\pi C_L},\qquad
+SR\approx\frac{I_{\max}}{C_L}.
+]</p>
+<p>前者描述小信号带宽，后者描述大信号充放电，不能用同一个“翻倍”结论替代二者分析。电流镜有有限带宽、输出电压范围与误差，(K) 也不能无约束增大。</p>
+<h2>5. 实验表格里最容易读错的地方</h2>
+<p>Table II 把测量与仿真放在同一表中，用星号标记仿真。第 V 节说明带宽由约 0.5 的反馈因子和 1% 建立时间估计。Fig.6 的开环 AC 及相位裕度是仿真，不能当作网络分析仪直接测得的曲线。</p>
+<p>同样，Fig.10 的噪声、Fig.11 的失调均由仿真获得。作者对样片数量有限作了说明。阅读报告应明确写“仿真支持该设计的噪声/失调表现”，而不要写成“已通过芯片统计验证”。</p>
+<h2>6. 代价与迁移边界</h2>
+<p>比例电流镜引入额外动态节点，因此提高跨导后，下一步必须检查非主极点、相位裕度和建立尾迹。全差分版本还要检查共模环路，不能仅确认差分环路稳定。</p>
+<p>此外，论文的“同等面积与功耗预算”不是器件版图面积完全相同；Table II 的实际面积略有不同。迁移到自己的工艺，应固定需要比较的条件：偏置电流、供电、负载、输出摆幅、输入共模、版图面积定义与噪声积分带宽。</p>
+<h2>7. 阅读导航</h2>
+<table>
+<thead>
+<tr>
+<th>原文位置</th>
+<th>学习任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fig.1–2，页 2535–2536</td>
+<td>逐支路追踪直流电流与小信号电流</td>
+</tr>
+<tr>
+<td>式 (2)–(3)，页 2536</td>
+<td>说明跨导增益的前提</td>
+</tr>
+<tr>
+<td>第 III-C/D 节，页 2537</td>
+<td>区分转换速率改善与极点代价</td>
+</tr>
+<tr>
+<td>Fig.5、Table II，页 2540</td>
+<td>核对反馈因子、负载与星号说明</td>
+</tr>
+<tr>
+<td>第 V 节，页 2539–2542</td>
+<td>给每项结论标注测量或仿真</td>
+</tr>
+</tbody>
+</table>
+<h2>8. 自检与练习</h2>
+<ol>
+<li><strong>为什么交叉连接很重要？</strong> 它决定镜像信号与直接信号的相对极性；应通过小信号 KCL 验证。</li>
+<li><strong>提高镜像比是否一定提高闭环速度？</strong> 不一定，新增极点可能使可用稳定带宽下降。</li>
+<li><strong>带宽与转换速率差别在哪里？</strong> 一个属于小信号线性响应，一个属于大信号电流受限充放电。</li>
+<li><strong>怎样公平比较两个 OTA？</strong> 统一负载、偏置预算、供电和输出摆幅；分别检查小阶跃、大阶跃、噪声和失配。</li>
+</ol>
+<p>练习建议：先搭一个 FC 基准，再依 Fig.2 改成 RFC；用相同负载扫电流镜比例，记录开环增益、单位增益频率、相位裕度和建立时间。先测工作点，避免把器件离开饱和区误判成架构缺陷。本导读没有运行这些仿真。</p>
+<h2>9. 下一步</h2>
+<p>若尚不能根据目标跨导决定偏置与尺寸，先读 P028 的 gm/ID 方法。把方法与架构连起来，才能将论文中的思想迁移到不同工艺。</p>
+<hr />
+<p>总目录 · 本分区索引 · 本地原文PDF</p>
+<p>关联阅读：P028。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

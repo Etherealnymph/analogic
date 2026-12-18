@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P036 · A 2.29-pJ/b 112-Gb/s Wireline Transceiver With RX Four-Tap FFE for Medium-Reach Applications in 28-nm CMOS</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P036">← 阅读库 · P036</a> <a href="../pdf.html?id=P036">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P036｜112 Gb/s PAM4：为 FFE 求和争取时间</h1>
+<p><strong>选读卡片｜2023｜07 IO接口子系统｜难度 4/5</strong></p>
+<h2>文献与版本关系</h2>
+<p>Bingyi Ye, Kai Sheng, Weixin Gai, Haowei Niu, Boyang Zhang, Yandong He, Song Jia, Congcong Chen, Jiaqi Yu. <em>A 2.29-pJ/b 112-Gb/s Wireline Transceiver With RX Four-Tap FFE for Medium-Reach Applications in 28-nm CMOS</em>. <strong>JSSC, 2023, 58(1):19–29</strong>. DOI：<a href="https://doi.org/10.1109/JSSC.2022.3223052">10.1109/JSSC.2022.3223052</a>。<a href="https://ieeexplore.ieee.org/document/9966330/">IEEE期刊入口</a>｜<a href="https://faculty.ecnu.edu.cn/_s15/yby_en/main.psp">作者机构目录</a>。</p>
+<p>2022 年在线，2023 年正式卷期。关联 <a href="https://ieeexplore.ieee.org/document/9731591/">ISSCC 2022 会议版</a>，本库将两个版本计作同一研究。部分摘要聚合页面把年份写成 2022，不能据此覆盖正式卷期。</p>
+<p>**阅读范围：**已核对作者目录、出版入口，并阅读<a href="https://www.researchgate.net/publication/365844591_A_229-pJb_112-Gbs_Wireline_Transceiver_With_RX_Four-Tap_FFE_for_Medium-Reach_Applications_in_28-nm_CMOS">原论文摘要</a>；未取得全文 PDF，未读电路时序图、完整通道曲线和测试方法。</p>
+<h2>选读理由与摘要事实</h2>
+<p>接收端使用采样式四抽头 FFE，通过两级、十六路交织给求和操作更多时间；发送端也采用分段均衡结构。摘要报告 <strong>28 nm CMOS、112 Gb/s</strong>，在所述 <strong>20.8 dB 通道损耗</strong>条件下达到 <strong>BER &lt; 10⁻¹¹、2.29 pJ/b</strong>。[出处：上述原论文摘要。]</p>
+<p>损耗对应的精确频率、是否使用 FEC、总功耗包含哪些时钟及辅助模块，必须回到全文确认，不能由摘要的几个数值自行补齐。</p>
+<h2>给模拟设计者的阅读问题</h2>
+<p>**教学补充：**FFE 一般将若干时移样本加权求和。提高并行度可增加每个通路的计算时间，但输入采样负载、时钟相位误差和通路失配随之变得重要。模拟前端设计因此不能只优化一个求和放大器的带宽。</p>
+<p>先追踪一个输入符号从采样到加权再到判决的时间预算；然后核对四个抽头补偿哪些前游／后游 ISI、系数调节范围和噪声增益。与 P035 · Farjad-Rad：PAM4串行收发机 比较时，保持通道、调制方式和误码口径一致，再讨论能量差异。</p>
+<h2>小练习与自检</h2>
+<p>以离散通道脉冲响应为输入，设计四抽头 FFE，再加入采样时刻误差和通路增益失配；分别观察眼高与残余 ISI，避免只看理想权重解。<strong>练习未运行。</strong></p>
+<p>自检：更多交织路数是否必然提高能效？<strong>不是；新增采样器和时钟驱动可能抵消求和速度放宽带来的收益。</strong></p>
+<p>**前置：**P035 · Farjad-Rad：PAM4串行收发机、采样保持、FFE、交织失配；**跨区：**P030 · Maneatis：自偏置DLL与PLL 的时钟跟踪与 P037 · Zhang：MDLL后台DTC校准 的误差校准思路。</p>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2022.3223052">出版社/DOI入口</a></p>
+<p>关联阅读：P030；P035；P037。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

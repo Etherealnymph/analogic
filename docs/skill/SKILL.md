@@ -1,6 +1,6 @@
 ---
 name: analogic-skill-index
-description: 为 AnalogIC 的 docs/skill 目录导航。按任务定位模拟 IC 与 Cadence 仿真、嘉立创 PCB、文档与电子科大本科论文排版、土豆姐需求澄清或 Matt Pocock 工程流程的技能及配套文件。
+description: 为 AnalogIC 的 docs/skill 目录导航。按任务定位通用工程交付与验收、图标配色、模拟 IC 与 Cadence 仿真、嘉立创 PCB、文档与电子科大本科论文排版、大白话解释、土豆姐需求澄清或 Matt Pocock 工程流程的技能及配套文件。
 ---
 
 # AnalogIC 技能导航
@@ -11,9 +11,15 @@ description: 为 AnalogIC 的 docs/skill 目录导航。按任务定位模拟 IC
 
 | 目录 | 什么时候去这里 | 技能入口 |
 | --- | --- | --- |
+| `find-skill/` | 不记得技能名或希望自动选取技能时，根据任务检索个人技能库。 | [find-skill](find-skill/SKILL.md) |
 | `cadence-analog-ic/` | 模拟 IC 拓扑与工艺适配、Cadence 测试台、Spectre 前仿真、Calibre 结果或工程交付。 | [cadence-analog-ic](cadence-analog-ic/SKILL.md) |
 | `jlcpcb-free-pcb/` | 嘉立创 EDA 原理图、刚性 PCB 板框与层数、布局布线、ERC/DRC 或免费打样前预检。 | [jlcpcb-free-pcb](jlcpcb-free-pcb/SKILL.md) |
 | `write-docs/` | 撰写、润色和排版中文文档或技术报告。写电子科大本科论文时，查封面、字体、图表、公式、引用与参考文献规范。 | [write-docs](write-docs/SKILL.md) · [本科论文排版规范](write-docs/references/uestc-undergraduate-thesis.md) |
+| `explain-clearly/` | 为零基础读者回答和解释问题。用大白话、生活比喻和具体例子讲清原理或操作步骤。 | [清晰化（explain-clearly）](explain-clearly/SKILL.md) |
+| `path/` | 统一使用相对路径，确定引用基准，检查文件、图片和工程链接。 | [path](path/SKILL.md) |
+| `output-briefly/` | 精简交付，只保留源码和必要目录结构，额外文件按用户要求添加。 | [output-briefly](output-briefly/SKILL.md) |
+| `output/` | 归档各类工程，记录关键技术、改动和性能变化，编写复现与验收文档。专业技能已规定交付文件时，沿用其文件名和路径。 | [output](output/SKILL.md) |
+| `icon_palette/` | 制作渐变图标。仅对软件开发提示词规范应用命名、字体与窗口大小、三种主题和按需启用的中英双语。 | [icon-palette](icon_palette/SKILL.md) · [图标与软件界面规范](icon_palette/icon_palette.md) |
 | `poteto/` | 复述需求、把模糊描述说准确，或把一项任务的论证和验收做深。 | 见「土豆姐技能」 |
 | `matt-pocock/skills/` | 需求访谈、规格、任务拆分、实现、测试、调试、审查、交接。 | 见「Matt Pocock 技能」 |
 

@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P032 · A DTC-Free Fractional-N BBPLL With FIR-Embedded Injection-Locked-Oscillator-Based Phase-Domain Lowpass Filter</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P032">← 阅读库 · P032</a> <a href="../pdf.html?id=P032">查看论文</a></nav>
+<main><aside>导读中的全文获取情况记录的是写作时的状态。当前本地阅读库已收录这篇论文的 PDF。</aside><h1>P032｜利用注入锁定与 FIR 相位滤波减少对 DTC 的依赖</h1>
+<p><strong>选读卡片｜2024｜04 时钟与频率子系统｜RF优先｜难度 5/5</strong></p>
+<h2>文献</h2>
+<p>Liqun Feng, Woogeun Rhee, Zhihua Wang. <em>A DTC-Free Fractional-N BBPLL With FIR-Embedded Injection-Locked-Oscillator-Based Phase-Domain Lowpass Filter</em>. <strong>JSSC, 2024, 59(3):728–739</strong>. DOI：<a href="https://doi.org/10.1109/JSSC.2023.3343952">10.1109/JSSC.2023.3343952</a>。<a href="https://pure.skku.edu/en/publications/a-dtc-free-fractional-n-bbpll-with-fir-embedded-injection-locked-/">作者机构记录与摘要</a>。</p>
+<p>**年份说明：**2023 年在线发布，2024 年正式卷期；本目录采用正式卷期年。**阅读范围：**已读机构作者摘要，未取得本地全文，未读 FIR 实现图、锁定范围分析或测量图。</p>
+<h2>为什么值得选</h2>
+<p>fractional-N 合成器需要控制分数分频引入的相位误差。摘要提出将 FIR 功能嵌入注入锁定振荡器构成的相位域低通滤波器，抑制量化噪声。这是与 P031 · Elmallah：环振fractional-N PLL 的 DTC 路径值得并排研究的 RF 本振合成架构选择。[出处：作者摘要；“并排比较”为选读建议。]</p>
+<h2>摘要层面已确认</h2>
+<p><strong>65 nm CMOS、2.6 GHz、0.9 V、4.3 mW</strong>；摘要报告带内相位噪声 <strong>−96.6 dBc/Hz</strong>、参考杂散 <strong>−78.7 dBc</strong>。这些不同单位分别描述噪声谱密度与离散谱线，不能相互相减得到“改善”。本次没有读取完整偏移频率、测量设置和 PVT 覆盖条件。</p>
+<h2>原理预习与全文要核对的内容</h2>
+<p>**教学补充：**注入锁定可把外部相位信息传给振荡器，但作用速度、自由振荡误差与可锁定范围互相制约。若把它当成一个相位滤波器，就要问“要抑制的高频误差”与“要保留的相位变化”是否分得开。FIR 的系数误差和路径延时也会改变理想零点。</p>
+<p>读全文时应画两条传递路径：参考／分数误差到输出，振荡器自身噪声到输出。然后核对滤波带宽、锁定范围与分数杂散是否在同一组条件下成立。“DTC-Free”只说明省去特定模块，不说明相位处理零功耗或完全数字化。</p>
+<h2>小练习与自检</h2>
+<p>先用一阶相位低通与简单 FIR 的串接模型观察噪声传递，再加入滤波系数失配；这只是架构直觉练习，尚未运行，也未声称等价于论文电路。</p>
+<p>自检：滤波越强是否越好？<strong>不一定；目标相位变化、启动和频率切换可能也变慢，且相位滤波器自身仍有噪声。</strong></p>
+<p>**前置：**P029 · Hajimiri：振荡器相位噪声与ISF、PLL、ΔΣ、注入锁定；**后续：**P033 · Feng：0.5 V混合PLL 观察低电压约束下的混合环路选择。</p>
+<hr />
+<p>总目录 · 本分区索引 · <a href="https://doi.org/10.1109/JSSC.2023.3343952">出版社/DOI入口</a></p>
+<p>关联阅读：P029；P031；P033。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>

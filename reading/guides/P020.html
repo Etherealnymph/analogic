@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P020 · Wide-Band CMOS Low-Noise Amplifier Exploiting Thermal Noise Canceling</title><link rel="icon" href="../../portal/mark.svg">
+<link rel="stylesheet" href="../guide.css">
+<nav><a href="../index.html?q=P020">← 阅读库 · P020</a> <a href="../pdf.html?id=P020">查看论文</a></nav>
+<main><h1>P020｜怎样抵消晶体管噪声，同时保留输入信号</h1>
+<p><strong>论文：</strong> Federico Bruccoleri, Eric A. M. Klumperink, Bram Nauta, <em>Wide-Band CMOS Low-Noise Amplifier Exploiting Thermal Noise Canceling</em>, JSSC 39(2), 275–282, 2004。<br />
+<strong>DOI：</strong> <a href="https://doi.org/10.1109/JSSC.2003.821786">10.1109/JSSC.2003.821786</a><br />
+<strong>等级：</strong> 完整导读；难度 3/5；宽带 LNA 的经典方法。<br />
+<strong>实际阅读：</strong> 已下载 8 页全文；阅读第 II–VI 节主要论证，视觉核对 Fig.2、Fig.3、Fig.6–9 及式 (1)–(7)、(12)–(13)。未逐项复算器件噪声系数。<br />
+<strong>全文：</strong> 本地论文；<a href="https://icejive.el.utwente.nl/home/erick/Bruccoleri%20-%20Wideband%20CMOS%20LNA%20exploiting%20Thermal%20Noise%20Cancellation%20-%20JSSC%202004.pdf">作者团队公开 PDF</a>；<a href="https://research.utwente.nl/en/publications/wide-band-cmos-low-noise-amplifier-exploiting-thermal-noise-cance/">机构文献记录</a>。</p>
+<h2>1. 原文事实摘要</h2>
+<p>论文用前馈辅助通路抵消匹配器件在输出端的噪声贡献。0.25 μm CMOS 实测在 150–2000 MHz 内 NF 低于 2.4 dB；总电压增益 13.7 dB，增益的 −3 dB 带宽为 2 MHz–1.6 GHz；电源为 2.5 V、14 mA。噪声指标覆盖范围与增益带宽不是同一指标。依据：摘要、Fig.7–9、Table I，印刷页 275、280–281。</p>
+<h2>2. 从什么问题开始读</h2>
+<p>普通宽带输入级常用跨导或电阻建立匹配，这会约束可用的噪声优化空间。本文值得学习的是如何增加一个“观察同一噪声”的路径，把原来绑在一起的设计任务适度分开。</p>
+<p>前置知识包括线性叠加、共源与源跟随器、相关噪声，以及源阻抗和输入阻抗的区别。可以先读 P019，再比较窄带匹配和宽带前馈两条路线。</p>
+<h2>3. 核心电路：先判断符号，再判断幅值</h2>
+<p>Fig.2 把同一个匹配晶体管噪声源在 X、Y 两处产生的电压画出来；Fig.3 再用辅助增益和相加器组合两处电压。</p>
+<p><strong>教学解释：</strong> 同一个噪声源经过两个不同传递函数后，仍具有可利用的相关性。若它在两节点的响应同号，而有用信号在两节点的响应异号，就能选择一个加权组合，使噪声相消、信号相加。这里没有预测随机噪声未来的取值；只是在同一时刻组合它已经沿两条路径产生的响应。</p>
+<p>Fig.3(b) 的 M2–M3 给出了晶体管级实现：共源作用提供辅助反相响应，源跟随作用把另一节点的变化引入输出。实际 Fig.6 又加入偏置、交流耦合和共源共栅等电路，不能把理想的无噪声辅助放大器当成最终芯片。</p>
+<h2>4. 关键公式与一个原创演算</h2>
+<p>按照原文式 (1)–(3) 的记号，匹配器件噪声有：</p>
+<p>[
+v_{X,n}=\alpha i_n R_s,\qquad
+v_{Y,n}=\alpha i_n(R_s+R).
+]</p>
+<p>组合输出为 (v_{o,n}=v_{Y,n}-A_vv_{X,n})，因此抵消条件是：</p>
+<p>[
+A_{v,c}=1+\frac{R}{R_s}.
+]</p>
+<p>成立前提是本文使用的低频简化电路、同一噪声源和约定的节点极性；高频寄生存在时必须改成复数传递函数。</p>
+<p><strong>独立演算，不是额外实测：</strong> 取 (R_s=50,\Omega)、(R=300,\Omega)，抵消增益为 7。若实际辅助增益为 (7(1+\epsilon))，则该噪声的残余电压正比于 (\epsilon)，对应功率正比于 (\epsilon^2)。这只描述被抵消的一个源，不能据此宣布总噪声下降同样倍数。</p>
+<h2>5. 为什么总噪声仍然存在</h2>
+<p>原文式 (5)–(7) 把总噪声分成匹配器件、电阻和辅助放大器等贡献。去掉其中一项，不等于去掉所有噪声。辅助支路要增加跨导通常需要额外电流，并会增加输入寄生电容。</p>
+<p>原文第 IV-C 节进一步讨论高频限制。教学上可把两条路径分别写成 (H_1(j\omega))、(H_2(j\omega))：在一个频点满足抵消，并不能保证整个频带的幅度与相位都满足条件。因此宽带设计既要匹配幅度，也要控制路径极点与延迟。</p>
+<h2>6. 实测与代价怎样看</h2>
+<p>Fig.7 是增益和 S 参数，Fig.8 把测量、仿真与手算 NF 放在一起，Fig.9 是双音线性度。不要从“匹配器件的失真也可抵消”推断所有器件失真都消失：辅助放大器仍可能成为限制。</p>
+<p>此外，最小总 NF 的参数点未必等于匹配器件噪声严格为零的点；若稍微偏离严格抵消能降低更多辅助通路噪声，总体可能更优。读这部分时要分清“使一项为零”和“使总和最小”两个优化目标。</p>
+<h2>7. 阅读导航</h2>
+<table>
+<thead>
+<tr>
+<th>原文位置</th>
+<th>要完成的动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fig.2、式 (1)–(3)，页 276</td>
+<td>单独注入匹配器件噪声，判断 X、Y 的极性</td>
+</tr>
+<tr>
+<td>Fig.3、式 (5)–(7)，页 277</td>
+<td>解释辅助通路自身的噪声去了哪里</td>
+</tr>
+<tr>
+<td>第 IV 节，页 278–279</td>
+<td>找出源阻抗、寄生电容及失真适用条件</td>
+</tr>
+<tr>
+<td>Fig.6，页 279</td>
+<td>把理想模块对应到真实晶体管</td>
+</tr>
+<tr>
+<td>Fig.7–9，页 280</td>
+<td>分开报告增益带宽、NF 频带和双音条件</td>
+</tr>
+</tbody>
+</table>
+<h2>8. 自检与练习</h2>
+<ol>
+<li><strong>两个互不相关的噪声能靠固定增益完全相消吗？</strong> 一般不能；本文利用同一源在不同节点的相关响应。</li>
+<li><strong>匹配误差与抵消误差是不是一回事？</strong> 不是；两者依赖的参数组合不同，应分别测量。</li>
+<li><strong>辅助放大器噪声是否被同样抵消？</strong> 没有一般保证，必须重新追踪其源与传递函数。</li>
+<li><strong>怎样验证机制？</strong> 用理想受控源建立 Fig.3 的简化网络，逐个注入噪声源，先扫辅助增益，再加入输入电容，观察抵消频带如何变化。</li>
+</ol>
+<p>练习仅为分析计划，未实际运行。完成后可读 P023 mixer-first 接收机，继续追问是否能通过架构变化降低前端有源噪声和功耗。</p>
+<h2>9. 版本关系</h2>
+<p>原文参考文献 [6] 指向 ISSCC 2002 的 <em>Noise Cancelling in Wideband CMOS LNAs</em>；<a href="https://research.utwente.nl/en/publications/noise-cancelling-in-wideband-cmos-lnas/">机构记录</a>给出 DOI <a href="https://doi.org/10.1109/ISSCC.2002.993104">10.1109/ISSCC.2002.993104</a>。本库合并为一项研究，优先读解释更完整的 JSSC 版本，且不混用两版摘要的不同频率下限。</p>
+<hr />
+<p>总目录 · 本分区索引 · 本地原文PDF</p>
+<p>关联阅读：P019；P023。</p>
+</main><footer><a href="#">回到顶部 ↑</a></footer></html>
