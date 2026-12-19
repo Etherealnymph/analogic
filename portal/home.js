@@ -61,6 +61,20 @@ document.addEventListener('keydown',e=>{
 
 const dialog=$("#messageModal"), form=$("#feedback"), feedbackStatus=$("#formStatus");
 const sendMessage=$("#sendMessage");
+function feedbackSource(){
+ const title=document.title.replace(/\s*·\s*(AnalogIC|Skill 库)$/,'').trim();
+ const parts=['AnalogIC'];
+ if(view==='reader'){
+  parts.push('Skill 库');
+  const parent=$('main a.slug');
+  if(parent && parent.pathname!==location.pathname)parts.push(parent.textContent.trim());
+ }
+ parts.push(view==='index'?'首页':title);
+ const category=$('#category')?.value;
+ if(category && category!=='全部')parts.push(category);
+ if(view==='files')parts.push(...$$('#crumbs button').slice(1).map(b=>b.textContent.trim()));
+ return parts.filter(Boolean).join(' / ');
+}
 function showFeedback(text){
  feedbackStatus.textContent=text;
  feedbackStatus.scrollIntoView({block:"nearest"});
@@ -92,10 +106,12 @@ form.onsubmit=async e=>{
   field.reportValidity();
   return;
  }
- const payload={};
+ const source=feedbackSource();
+ const payload={"留言来源":source};
  for(const [key,value] of new FormData(form)){
   if(value.trim() || key==='_honey')payload[key]=value.trim();
  }
+ payload._subject='[留言] '+source;
  const controls=[...form.querySelectorAll('input,select,textarea,button')];
  for(const el of controls)el.disabled=true;
  sendMessage.textContent='发送中…';
@@ -104,7 +120,7 @@ form.onsubmit=async e=>{
  const timer=setTimeout(()=>controller.abort(),20000);
  try{
   const response=await fetch(form.action,{
-   method:'POST',
+   method:'POST',referrerPolicy:'strict-origin',
    headers:{'Content-Type':'application/json',Accept:'application/json'},
    body:JSON.stringify(payload),
    signal:controller.signal,
@@ -131,6 +147,7 @@ $('#copyMessage').onclick=async()=>{
  const {topic,nickname,contact,message}=form.elements;
  if(!message.value.trim()){message.focus();feedbackStatus.textContent='请先写下留言内容。';return}
  const text=[
+  '留言来源：'+feedbackSource(),
   topic.value,
   nickname.value.trim() && '称呼：'+nickname.value.trim(),
   contact?.value.trim() && '联系方式：'+contact.value.trim(),

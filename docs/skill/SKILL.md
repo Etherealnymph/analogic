@@ -13,7 +13,8 @@ description: 为 AnalogIC 的 docs/skill 目录导航。按任务定位通用工
 | --- | --- | --- |
 | `find-skill/` | 不记得技能名或希望自动选取技能时，根据任务检索个人技能库。 | [find-skill](find-skill/SKILL.md) |
 | `cadence-analog-ic/` | 模拟 IC 拓扑与工艺适配、Cadence 测试台、Spectre 前仿真、Calibre 结果或工程交付。 | [cadence-analog-ic](cadence-analog-ic/SKILL.md) |
-| `jlcpcb-free-pcb/` | 嘉立创 EDA 原理图、刚性 PCB 板框与层数、布局布线、ERC/DRC 或免费打样前预检。 | [jlcpcb-free-pcb](jlcpcb-free-pcb/SKILL.md) |
+| `pcb-user-requirements/` | PCB 用户需求，涵盖本地启动、R3 圆角、M3 固定孔、鳄鱼夹供电、手焊封装、线宽、高速与等长布线、地孔及屏蔽，适用于各种打样方式。 | [pcb-user-requirements](pcb-user-requirements/SKILL.md) |
+| `jlcpcb-free-pcb/` | 嘉立创免费打样的刚性 PCB 设计与预检。 | [jlcpcb-free-pcb](jlcpcb-free-pcb/SKILL.md) |
 | `write-docs/` | 撰写、润色和排版中文文档或技术报告。写电子科大本科论文时，查封面、字体、图表、公式、引用与参考文献规范。 | [write-docs](write-docs/SKILL.md) · [本科论文排版规范](write-docs/references/uestc-undergraduate-thesis.md) |
 | `explain-clearly/` | 为零基础读者回答和解释问题。用大白话、生活比喻和具体例子讲清原理或操作步骤。 | [清晰化（explain-clearly）](explain-clearly/SKILL.md) |
 | `path/` | 统一使用相对路径，确定引用基准，检查文件、图片和工程链接。 | [path](path/SKILL.md) |
@@ -26,7 +27,7 @@ description: 为 AnalogIC 的 docs/skill 目录导航。按任务定位通用工
 ### 两项专业技能的分工
 
 - 模拟 IC 的 Library、CellView、网表、PVT 和 Calibre 物理验证，使用 [cadence-analog-ic](cadence-analog-ic/SKILL.md)。它还规定新旧工程隔离、仿真输出位置和交付文档。
-- 电路板原理图与板级布局、打样工艺和 Gerber，使用 [jlcpcb-free-pcb](jlcpcb-free-pcb/SKILL.md)。同样叫 DRC 时，根据对象是芯片版图还是 PCB 选择入口。
+- 设计或审查电路板时先看 [PCB 用户需求](pcb-user-requirements/SKILL.md)。涉及嘉立创免费打样时，再用 [jlcpcb-free-pcb](jlcpcb-free-pcb/SKILL.md)。同样叫 DRC 时，根据对象是芯片版图还是 PCB 选择入口。
 
 ## 土豆姐技能
 
