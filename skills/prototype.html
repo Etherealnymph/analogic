@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="做一个小原型，验证界面、状态模型或逻辑上的具体假设。">
+<title>方案验证 · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 软件工程</div>
+<div class="section-head"><div><h1>方案验证</h1><a class="slug" href="prototype.html">prototype</a></div>
+<div class="actions"><a class="primary" download href="prototype.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3 id="support">配套文件</h3><a href="prototype--agents-openai.yaml.html">openai.yaml</a><a href="prototype--LOGIC.md.html">LOGIC.md</a><a href="prototype--UI.md.html">UI.md</a><h3>本页目录</h3><a href="#part-0">Prototype</a><a href="#part-1">Pick a branch</a><a href="#part-2">Rules that apply to both</a></aside><article class="prose"><h2 id="part-0">Prototype</h2>
+<p>A prototype is <strong>throwaway code that answers a question</strong>. The question decides the shape.</p>
+<h2 id="part-1">Pick a branch</h2>
+<p>Identify which question is being answered, using the user's prompt, the surrounding code, or by asking if the user is around:</p>
+<ul>
+<li><strong>"Does this logic / state model feel right?"</strong> → read <a href="prototype--LOGIC.md.html">LOGIC.md</a>.</li>
+<li><strong>"What should this look like?"</strong> → read <a href="prototype--UI.md.html">UI.md</a>.</li>
+</ul>
+<p>The two branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.</p>
+<h2 id="part-2">Rules that apply to both</h2>
+<ol>
+<li><strong>Throwaway from day one, and clearly marked as such.</strong> Locate the prototype code close to where it will actually be used (next to the module or page it's prototyping for) so context is obvious, but name it so a casual reader can see it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.</li>
+<li><strong>Trivial to run.</strong> A UI prototype starts from one command in the project's task runner: <code>pnpm &lt;name&gt;</code>, <code>python &lt;path&gt;</code>, <code>bun &lt;path&gt;</code>, etc. A logic demo is a single HTML file the user double-clicks. Either way, no thinking required to start it.</li>
+<li><strong>No persistence by default.</strong> State lives in memory. Persistence is the thing the prototype is <em>checking</em>, not something it should depend on. If the question explicitly involves a database, hit a scratch DB or a local file with a clear "PROTOTYPE, wipe me" name.</li>
+<li><strong>Skip the polish.</strong> No tests, no error handling beyond what makes the prototype <em>runnable</em>, no abstractions. The point is to learn something fast.</li>
+<li><strong>Surface the state.</strong> After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed.</li>
+<li><strong>Capture it when done.</strong> Fold any validated decision into the real code, then capture the prototype itself as a <strong>primary source</strong>: commit it to a throwaway branch, out of main, and leave a context pointer to that branch on the implementation issue. Capture the answer too (the verdict and the question it settled) in the issue or a commit. The main branch keeps only the validated decision.</li>
+</ol>
+<details><summary>Matt Pocock · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

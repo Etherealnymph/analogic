@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="根据当前进度推荐 Matt 的技能或工作流。">
+<title>PHASE-BOUNDARIES.md · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 软件工程</div>
+<div class="section-head"><div><h1>PHASE-BOUNDARIES.md</h1><a class="slug" href="ask-matt.html">ask-matt</a></div>
+<div class="actions"><a class="primary" download href="ask-matt.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3 id="support">配套文件</h3><a href="ask-matt.html">SKILL.md</a><a href="ask-matt--agents-openai.yaml.html">openai.yaml</a><h3>本页目录</h3><a href="#part-0">Phase boundaries</a><a href="#part-1">The five options</a><a href="#part-2">The tree</a><a href="#part-3">Primary and secondary sources</a><a href="#part-4">These are judgement calls</a></aside><article class="prose"><h2 id="part-0">Phase boundaries</h2>
+<p>A <strong>phase</strong> is a chunk of work inside a session: the grilling, the implementation, the QA. The definition is fuzzy on purpose: a phase ends when you think <em>"ok, we're done with that"</em>.</p>
+<p>The <strong>phase boundary</strong> is the gap between two phases, and it is the only place this decision belongs. Mid-phase there is no decision to make: continue, or split the work that's left into subagents. Compacting mid-phase makes the agent lose the thread.</p>
+<h2 id="part-1">The five options</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Continue</strong></td>
+<td>Stay in the session. No context switch at all.</td>
+</tr>
+<tr>
+<td><strong><code>/clear</code></strong></td>
+<td>Empty the context window and start from nothing.</td>
+</tr>
+<tr>
+<td><strong><code>/handoff</code></strong></td>
+<td>Write a portable markdown file and seed a session anywhere with it.</td>
+</tr>
+<tr>
+<td><strong>Subagent</strong></td>
+<td>Send the task to its own context window and get a report back.</td>
+</tr>
+<tr>
+<td><strong><code>/compact</code></strong></td>
+<td>Compress this context and seed a fresh session with the summary.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-2">The tree</h2>
+<p>Work top to bottom at the boundary. The first <strong>yes</strong> wins.</p>
+<p><strong>1. Can you continue in this session?</strong> Two things make the answer yes: the next phase needs this phase as a <strong>primary source</strong>, or you have enough <a href="https://www.aihero.dev/ai-coding-dictionary/smart-zone" rel="noreferrer">smart zone</a> left (~150k tokens) for the next phase to fit. Grilling → implementation is the standard yes: the implementation wants the reasoning verbatim, not a summary of it. Continue costs nothing and loses nothing, so rule it out before anything else.</p>
+<p><strong>2. Is the context irrelevant to what comes next?</strong> Is everything in this session (the exploration, the decisions, the dead ends) disposable? If so, <strong><code>/clear</code></strong>. It is the cheapest move on the board: it takes no time and hands back the whole window. <code>/clear</code> also isn't terminal: the old session stays resumable.</p>
+<p>The cost of getting this wrong is one-way. Clear a <em>relevant</em> context and you lose the <strong>why</strong> behind what you built, and no amount of reading the diff back gets it returned.</p>
+<p><strong>3. Do you need to hand off?</strong> <code>/handoff</code> is narrow. You need it only when you are:</p>
+<ul>
+<li>swapping to a <strong>new harness</strong> (Claude → Codex),</li>
+<li>moving to a <strong>new directory</strong> or repo,</li>
+<li>sending the work to a <strong>colleague</strong>,</li>
+<li>or forking a side task you found <strong>mid-phase</strong> without derailing what you're doing.</li>
+</ul>
+<p>That list is the whole clause. What <code>/handoff</code> buys is <strong>portability</strong>: a file that travels. If nothing is travelling, you don't need it.</p>
+<p><strong>4. Can the task be done AFK?</strong> Is it scoped tightly enough to run with you away from the keyboard, no steering? Then send it to a <strong>subagent</strong> and leave this session untouched. Automated review is the standard case: the agent reads the diff and reports, and you aren't needed while it does.</p>
+<p><strong>5. Otherwise, <code>/compact</code>.</strong> Relevant context, same harness, same directory, and you need to stay in the loop: this is where the tree lands, and it lands here often. Pass it an instruction (<code>/compact we're going to QA this area</code>) so the summary keeps what the next phase needs.</p>
+<p><code>/compact</code> is the <strong>default, not the first reach</strong>. It sits at the bottom because the four questions above it are all cheaper or more precise. The failure mode when people start here is a fresh session that is confidently wrong about a decision the summary flattened.</p>
+<h2 id="part-3">Primary and secondary sources</h2>
+<p>Every move except <strong>Continue</strong> turns a <strong>primary source</strong> into a <strong>secondary source</strong>: the session as it happened, replaced by a summary of it. The trade is always the same shape:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Information</th>
+<th>Noise</th>
+<th>Room to move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary (Continue)</td>
+<td>Full</td>
+<td>Lots</td>
+<td>Little</td>
+</tr>
+<tr>
+<td>Secondary (<code>/compact</code>, <code>/handoff</code>)</td>
+<td>Lossy</td>
+<td>Less</td>
+<td>Lots</td>
+</tr>
+</tbody>
+</table>
+<p>This is why question 1 comes first. You only pay the lossiness when staying costs more than it saves.</p>
+<h2 id="part-4">These are judgement calls</h2>
+<p>The questions are not objective: each has taste in it, and the same boundary can go two ways on two days. The value is in asking them <strong>in order</strong>, at the boundary rather than in the middle of the work.</p>
+<details><summary>Matt Pocock · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

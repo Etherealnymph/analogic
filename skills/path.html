@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="新建工程时在对话工作目录下建立独立文件夹，集中存放全部产物，尽量只读取工程内文件。">
+<title>路径与链接 · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 文档与交付</div>
+<div class="section-head"><div><h1>路径与链接</h1><a class="slug" href="path.html">path</a></div>
+<div class="actions"><a class="primary" download href="path.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3>本页目录</h3><a href="#part-0">文件路径与链接</a><a href="#part-1">工程目录与读写范围</a><a href="#part-2">选择基准目录</a><a href="#part-3">核对</a></aside><article class="prose"><h2 id="part-0">文件路径与链接</h2>
+<p>本地文件和目录一律使用相对路径。不要写入盘符、用户主目录、系统根目录、网络共享绝对地址或 <code>file://</code> 链接。外部网页保留原始网址。</p>
+<h2 id="part-1">工程目录与读写范围</h2>
+<ol>
+<li>新建工程时，先在本次对话的初始工作目录下创建独立文件夹，例如 <code>./传感器数据分析/</code>，并将其作为工程根目录。名称冲突时加序号，避免覆盖已有内容。续做同一工程时沿用原目录。用户明确指定位置时按其要求执行。</li>
+<li>从工程根目录运行命令。所有为本次工程生成的文件都放在该目录或其子目录内，包括源文件、脚本、配置、中间文件、临时文件、缓存、日志、测试结果和最终交付物。运行工具前先设置输出、临时和缓存目录。其他技能约定的输出子目录也建在本工程内。</li>
+<li>默认只在工程目录内列举、搜索和读取文件。仅在用户指定外部资料或任务确实依赖外部文件时，按需读取最少的相关内容。避免扫描上级目录、相邻工程或通过目录联接扩大搜索范围。需要修改外部参考资料时，先在工程内建立工作副本，除非用户明确要求修改原件。</li>
+</ol>
+<h2 id="part-2">选择基准目录</h2>
+<ul>
+<li>Markdown 链接、图片和技能配套文件以引用它们的文件所在目录为基准，使用正斜杠。例如从 <code>docs/report.md</code> 引用工程根目录下的 <code>results/run.csv</code>，写成 <code>[运行结果](../results/run.csv)</code>。</li>
+<li>工程清单、回复和命令示例以工程根目录为基准。需要在其他目录执行时，先写明工作目录。</li>
+<li>脚本以脚本所在目录或显式传入的工程根目录解析路径。配置文件遵循读取工具的实际解析规则，并注明基准。</li>
+<li>跨工程、跨盘或远程依赖由运行环境提供根目录参数，只记录参数名和相对位置。工具需要绝对路径时在运行时解析，避免把解析结果写回可移植文件。</li>
+</ul>
+<h2 id="part-3">核对</h2>
+<p>转换前先确定原目标，再从新基准计算相对路径。逐个验证链接、图片和脚本入口仍指向原目标。无法访问的依赖标明待验证，保留原始日志作为证据。</p>
+</article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="推敲模块职责、接口和测试边界，将复杂逻辑封装在易用接口后。">
+<title>DESIGN-IT-TWICE.md · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 软件工程</div>
+<div class="section-head"><div><h1>DESIGN-IT-TWICE.md</h1><a class="slug" href="codebase-design.html">codebase-design</a></div>
+<div class="actions"><a class="primary" download href="codebase-design.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3 id="support">配套文件</h3><a href="codebase-design.html">SKILL.md</a><a href="codebase-design--agents-openai.yaml.html">openai.yaml</a><a href="codebase-design--DEEPENING.md.html">DEEPENING.md</a><h3>本页目录</h3><a href="#part-0">Design It Twice</a><a href="#part-1">Process</a></aside><article class="prose"><h2 id="part-0">Design It Twice</h2>
+<p>When the user wants to explore alternative interfaces for a chosen deepening candidate, use this parallel sub-agent pattern. Based on "Design It Twice" (Ousterhout): your first idea is unlikely to be the best.</p>
+<p>Uses the vocabulary in <a href="codebase-design.html">SKILL.md</a>: <strong>module</strong>, <strong>interface</strong>, <strong>seam</strong>, <strong>adapter</strong>, <strong>leverage</strong>.</p>
+<h2 id="part-1">Process</h2>
+<h3>1. Frame the problem space</h3>
+<p>Before spawning sub-agents, write a user-facing explanation of the problem space for the chosen candidate:</p>
+<ul>
+<li>The constraints any new interface would need to satisfy</li>
+<li>The dependencies it would rely on, and which category they fall into (see <a href="codebase-design--DEEPENING.md.html">DEEPENING.md</a>)</li>
+<li>A rough illustrative code sketch to ground the constraints, not a proposal, just a way to make the constraints concrete</li>
+</ul>
+<p>Show this to the user, then immediately proceed to Step 2. The user reads and thinks while the sub-agents work in parallel.</p>
+<h3>2. Spawn sub-agents</h3>
+<p>Spawn 3+ sub-agents in parallel, each with a fresh context window. Each must produce a <strong>radically different</strong> interface for the deepened module.</p>
+<p>Prompt each sub-agent with a separate technical brief (file paths, coupling details, dependency category from <a href="codebase-design--DEEPENING.md.html">DEEPENING.md</a>, what sits behind the seam). The brief is independent of the user-facing problem-space explanation in Step 1. Give each agent a different design constraint:</p>
+<ul>
+<li>Agent 1: "Minimize the interface: aim for 1–3 entry points max. Maximise leverage per entry point."</li>
+<li>Agent 2: "Maximise flexibility: support many use cases and extension."</li>
+<li>Agent 3: "Optimise for the most common caller: make the default case trivial."</li>
+<li>Agent 4 (if applicable): "Design around ports &amp; adapters for cross-seam dependencies."</li>
+</ul>
+<p>Include both <a href="codebase-design.html">SKILL.md</a> vocabulary and GLOSSARY.md vocabulary in the brief so each sub-agent names things consistently with the architecture language and the project's domain language.</p>
+<p>Each sub-agent outputs:</p>
+<ol>
+<li>Interface (types, methods, params, plus invariants, ordering, error modes)</li>
+<li>Usage example showing how callers use it</li>
+<li>What the implementation hides behind the seam</li>
+<li>Dependency strategy and adapters (see <a href="codebase-design--DEEPENING.md.html">DEEPENING.md</a>)</li>
+<li>Trade-offs: where leverage is high, where it's thin</li>
+</ol>
+<h3>3. Present and compare</h3>
+<p>Present designs sequentially so the user can absorb each one, then compare them in prose. Contrast by <strong>depth</strong> (leverage at the interface), <strong>locality</strong> (where change concentrates), and <strong>seam placement</strong>.</p>
+<p>After comparing, give your own recommendation: which design you think is strongest and why. If elements from different designs would combine well, propose a hybrid. Be opinionated: the user wants a strong read, not a menu.</p>
+<details><summary>Matt Pocock · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

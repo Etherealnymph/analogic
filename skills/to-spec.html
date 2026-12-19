@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="把已经确认的讨论整理成规格，按项目设置处理工单位置。">
+<title>整理规格 · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 软件工程</div>
+<div class="section-head"><div><h1>整理规格</h1><a class="slug" href="to-spec.html">to-spec</a></div>
+<div class="actions"><a class="primary" download href="to-spec.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3 id="support">配套文件</h3><a href="to-spec--agents-openai.yaml.html">openai.yaml</a><h3>本页目录</h3><a href="#part-0">Process</a><a href="#part-1">Problem Statement</a><a href="#part-2">Solution</a><a href="#part-3">User Stories</a><a href="#part-4">Implementation Decisions</a><a href="#part-5">Testing Decisions</a><a href="#part-6">Out of Scope</a><a href="#part-7">Further Notes</a></aside><article class="prose"><p>This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.</p>
+<p>The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run <code>/setup-matt-pocock-skills</code>.</p>
+<h2 id="part-0">Process</h2>
+<ol>
+<li>
+<p>Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.</p>
+</li>
+<li>
+<p>Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.</p>
+</li>
+</ol>
+<p>Check with the user that these seams match their expectations.</p>
+<ol start="3">
+<li>Write the spec using the template below, then publish it to the project issue tracker. Apply the <code>ready-for-agent</code> triage label - no need for additional triage.</li>
+</ol>
+<p>&lt;spec-template&gt;</p>
+<h2 id="part-1">Problem Statement</h2>
+<p>The problem that the user is facing, from the user's perspective.</p>
+<h2 id="part-2">Solution</h2>
+<p>The solution to the problem, from the user's perspective.</p>
+<h2 id="part-3">User Stories</h2>
+<p>A LONG, numbered list of user stories. Each user story should be in the format of:</p>
+<ol>
+<li>As an &lt;actor&gt;, I want a &lt;feature&gt;, so that &lt;benefit&gt;</li>
+</ol>
+<p>&lt;user-story-example&gt;</p>
+<ol>
+<li>As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
+&lt;/user-story-example&gt;</li>
+</ol>
+<p>This list of user stories should be extremely extensive and cover all aspects of the feature.</p>
+<h2 id="part-4">Implementation Decisions</h2>
+<p>A list of implementation decisions that were made. This can include:</p>
+<ul>
+<li>The modules that will be built/modified</li>
+<li>The interfaces of those modules that will be modified</li>
+<li>Technical clarifications from the developer</li>
+<li>Architectural decisions</li>
+<li>Schema changes</li>
+<li>API contracts</li>
+<li>Specific interactions</li>
+</ul>
+<p>Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.</p>
+<p>Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.</p>
+<h2 id="part-5">Testing Decisions</h2>
+<p>A list of testing decisions that were made. Include:</p>
+<ul>
+<li>A description of what makes a good test (only test external behavior, not implementation details)</li>
+<li>Which modules will be tested</li>
+<li>Prior art for the tests (i.e. similar types of tests in the codebase)</li>
+</ul>
+<h2 id="part-6">Out of Scope</h2>
+<p>A description of the things that are out of scope for this spec.</p>
+<h2 id="part-7">Further Notes</h2>
+<p>Any further notes about the feature.</p>
+<p>&lt;/spec-template&gt;</p>
+<details><summary>Matt Pocock · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

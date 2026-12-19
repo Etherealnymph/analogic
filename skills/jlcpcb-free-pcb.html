@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="设计或审查面向嘉立创免费打样的刚性 PCB。">
+<title>嘉立创 PCB 设计与预检 · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 电路与 PCB</div>
+<div class="section-head"><div><h1>嘉立创 PCB 设计与预检</h1><a class="slug" href="jlcpcb-free-pcb.html">jlcpcb-free-pcb</a></div>
+<div class="actions"><a class="primary" download href="jlcpcb-free-pcb.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3>本页目录</h3><a href="#part-0">嘉立创免费打样 PCB</a><a href="#part-1">板框与层数</a><a href="#part-2">原理图画法</a><a href="#part-3">布局、走线与交付</a><a href="#part-4">免费打样预检</a></aside><article class="prose"><h2 id="part-0">嘉立创免费打样 PCB</h2>
+<h2 id="part-1">板框与层数</h2>
+<ul>
+<li>按成品 PCB 外轮廓计算最大外接长和宽，两边都必须严格小于 100 mm。100 mm 整不满足要求。板框应闭合，尺寸接近上限时留出余量。</li>
+<li>使用 1、2 或 4 个铜层。默认用 2 层，只有当走线密度、参考平面或信号回流确实需要时才用 4 层，并说明原因。4 层板必须选绿色阻焊（绿油）。</li>
+<li>默认采用常规 FR-4 工艺。先核对电源、电流、接口、板框、安装孔、连接器位置和器件高度。线宽、间距、孔径与铜厚按实际需求和所选工艺设定。</li>
+</ul>
+<h2 id="part-2">原理图画法</h2>
+<ul>
+<li>同页、同功能区的普通信号优先用可见导线直接连到正确引脚。按功能分区，信号大致从左到右走，用水平或垂直导线和明确的连接点。</li>
+<li>电源和地保留标准电源符号。跨页、跨功能区的长连接可以用命名清晰的端口或网络标签，条件是标注比长距离绕线更好读。批量使用同名标签前，检查作用域和是否会把本应分开的网络连在一起。</li>
+<li>检查连接点、浮空引脚、明确的未连接标记、元件方向和引脚编号。更新 PCB 前核对 ERC 和关键网络的实际连通关系。</li>
+</ul>
+<h2 id="part-3">布局、走线与交付</h2>
+<ul>
+<li>优先固定板框、安装孔和接口。去耦电容靠近相应电源引脚，为关键信号保留连续回流路径，并检查封装与器件引脚的对应关系。</li>
+<li>核对板框尺寸、铜层数、阻焊颜色、未布线网络及 ERC/DRC。对已有问题或有意例外说明影响。需要打样文件时，交付可编辑工程及 Gerber/钻孔文件，并用查看器核对成品板框、铜层和钻孔。BOM 和贴片坐标按任务需要提供。</li>
+<li>交付时简要报告外形尺寸、层数、阻焊颜色、关键网络的检查结果，以及哪些检查已经实际运行。只有图片或资料草案时，说明可核验范围。</li>
+</ul>
+<h2 id="part-4">免费打样预检</h2>
+<p>使用 <a href="https://www.jlc.com/portal/server_guide_65083.html" rel="noreferrer">嘉立创免费打样规则</a> 和 <a href="https://www.jlc.com/coupons" rel="noreferrer">领券中心</a> 核对当期券种和所选工艺。常规预设为单款单片出货、5 片、OSP 表面处理。检查最小外形、板厚、阻焊颜色、拼板和阻抗选项。四层板的常规免费配置优先按绿色阻焊和 1.6 mm 板厚检查。计划用 EDA 专用券时，从嘉立创 EDA 原生工程开始，并核对券的原生设计要求。报告设计是否符合已核对的工艺条件，实付金额以账户券面和计价页为准。</p>
+</article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

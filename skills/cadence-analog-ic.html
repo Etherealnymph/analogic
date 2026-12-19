@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="按需求选择本机 Cadence 工具，设计、移植或验证模拟 IC，建立 Virtuoso 或 Spectre 测试台，运行前仿真并分析结果。">
+<title>模拟 IC 设计与仿真 · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 电路与 PCB</div>
+<div class="section-head"><div><h1>模拟 IC 设计与仿真</h1><a class="slug" href="cadence-analog-ic.html">cadence-analog-ic</a></div>
+<div class="actions"><a class="primary" download href="cadence-analog-ic.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3>本页目录</h3><a href="#part-0">模拟 IC 设计与 Cadence 仿真</a><a href="#part-1">工具与资料</a><a href="#part-2">Virtuoso 工程隔离</a><a href="#part-3">仿真与验收</a><a href="#part-4">输出</a></aside><article class="prose"><h2 id="part-0">模拟 IC 设计与 Cadence 仿真</h2>
+<p>按用户的目标、现有工程、PDK 和所需交付物选择或组合下列本机工具。用户指定的工艺、仿真器和输出位置优先。先查工程与本地文档。缺失条件会改变拓扑、测试台或验收结论时，再向用户确认。</p>
+<h2 id="part-1">工具与资料</h2>
+<p>遵循 path 技能，只写相对路径。下表资源和默认输出目录以 AnalogIC 工程根目录为基准。跨工程调用时通过参数指定该根目录。</p>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>在什么情况下使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>./cadence-bridge/v2</td>
+<td>Cadence 执行入口。用于操作 Virtuoso、管理电路或测试台、提交 Spectre 批量仿真、扫参数及回收 PSF 波形。先读 README.md。运行工具及操作手册 toolkit/README.md 位于 cadence-bridge-v2.zip。优先复用已配置的 MCP、CLI 或 Python API。需要解压时使用任务工作目录或独立运行副本。使用已有连接前核对目标环境和 Spectre 可用性。仅在任务需要且环境支持时使用 Calibre DRC、LVS 或 xRC。</td>
+</tr>
+<tr>
+<td>./circuit-reference</td>
+<td>本地 Analog Canvas 参考库。用于找拓扑、原理图、公开工程和 Spectre 网表。先读 .agents/skills/cadence-circuit-reference/SKILL.md，再从库根目录用 scripts/search.py 的 find 和 show 查候选、出处、许可、端口、器件和导出状态。移植前与原图核对连通性及目标 PDK 的器件映射。Verified 和 ready 仅作检索线索。需要额外找公开参考时可查 https://analog-canvas.tokenzhang.com/ 。</td>
+</tr>
+<tr>
+<td>./doc/tool</td>
+<td>设计辅助及后处理。从相应子目录读取说明后按需调用。</td>
+</tr>
+<tr>
+<td>./docs/model</td>
+<td>本地 Spectre 工艺模型，包括 rf018.scs 及配套文件。先确认目标 PDK 与器件类型，再核对真实 section、include、偏置与电压范围。模型路径以 Spectre 实际运行的主机或来宾环境为准。</td>
+</tr>
+</tbody>
+</table>
+<h3>doc/tool 内的工具</h3>
+<ul>
+<li>gmoverid-skill\gmoverid 用于 MOS 表征和初始尺寸估算，按 gm/ID、电流密度、gm·ro、fT 等求选型和偏置，再用目标 PDK 核实。</li>
+<li>gmoverid-skill\ngspice 用于基础 DC、AC、瞬态、噪声和测试台初步验证。</li>
+<li>gmoverid-skill\transistor-models 提供 PTM 模型，适合教学、方法验证或趋势比较。</li>
+<li>gmoverid-skill\sky130-pdk 提供 Sky130A 与 ngspice 示例，包括 PVT 和 Monte Carlo 的初步验证流程。</li>
+<li>Toolbox 是 ADCToolbox。从仿真输出码或采样波形提取 FFT、SNDR、ENOB、SFDR、INL/DNL 等数据。报告中记录采样率、输入频率、采样数和适用的窗函数或分析设置。</li>
+</ul>
+<h2 id="part-2">Virtuoso 工程隔离</h2>
+<ul>
+<li>每个新任务或可独立复现的设计版本，默认新建一个项目专用 Library。用任务名加版本号或日期命名，并让其映射指向本次任务独立的 OA 目录。新原理图、symbol、测试台以及使用的 config 或 Maestro 视图，按需放在新 Library 中。</li>
+<li>如果用户明确要求沿用某个 Library，可以在该库中创建名称唯一的新 Cell；确需在同一个 Cell 保留变体时，使用可区分的新 View，并在 config 或测试台中明确选中它。创建前检查同名对象是否已存在。旧版的 schematic、symbol、测试台和仿真历史作为参考或对照保留，禁止覆盖或改名。</li>
+<li>复用旧电路时，先复制需要迭代的 Cell/View，再把新测试台和相关层级实例的设计引用指向这次的副本。PDK 和有意复用的共享只读单元继续引用原库。写入前核对当前会话的 cds.lib 映射与目标 Library/Cell/View。出网表或开始仿真前，核对 config 或视图绑定，以及网表实际展开的 DUT，确认它们指向本次准备验证的版本。</li>
+<li>交付时列出新建的设计与测试台 Library/Cell/View、OA 工程路径，并注明对应的旧版来源和有意保留的共享引用。若做新旧对照，两版使用独立的测试台绑定和仿真结果目录。</li>
+</ul>
+<h2 id="part-3">仿真与验收</h2>
+<ol>
+<li>
+<p>先核对目标 PDK、供电、负载、输入条件、设计阶段和关键指标。按指标选测试台及分析类型。例如偏置用工作点或 DC，稳定性用适合电路的 STB 或环路测试，启动或建立时间用瞬态，ADC 动态性能用瞬态输出码加频谱分析。</p>
+</li>
+<li>
+<p>用户要求运行时，先跑能验证模型、测试台和测量方法的代表工况，按需扩大到 PVT、参数扫描或 Monte Carlo。用户只要求分析现有结果时优先直接分析。Cadence 或指定工艺的验收结论以相应仿真器及匹配模型实际跑出的结果为依据。</p>
+</li>
+<li>
+<p>记录仿真器、模型和 section、工况、测试台入口、指标定义、数值及达标情况，引用可核对的原始结果。注明实跑结果、历史数据、代理模型估算和待验证项。运行受阻时，保留已完成的工程、真实日志与可复跑入口，并指出具体阻塞位置。区分前仿真和基于寄生提取的后仿真。</p>
+</li>
+<li>
+<p>逐项注明验收阈值和判定方向。缺少阈值时只报告观测值，标为未验证。对比性能时给出基线与当前版本、工况、测量方法、统计口径、前后值、单位和证据链接。只有工况和口径可比时才计算变化幅度，不能将前后仿真的差异直接归因于设计改动。</p>
+</li>
+</ol>
+<h2 id="part-4">输出</h2>
+<p>优先使用用户明确指定的路径。否则在 ./pre-simulation 下为本次任务新建独立目录，建议用 YYYYMMDD-任务名，并避免重用冲突的目录名。将本次工程源文件、原理图或网表、测试台、运行脚本、日志、波形、数据和报告归档在该目录。复用历史工程时，在任务目录中新建工作副本。如果在来宾机运行，回收能够导出的工程和仿真产物，并记录现场工程路径或 Library/Cell/View，以便复跑。</p>
+<h3>重点标记</h3>
+<p>在五份交付文档的 Markdown 正文和表格中，用成对的 <code>==重点内容==</code> 标出影响验收或使用决策的关键技术、重大改动、性能提升、退化与限制。只标关键短句或数字，实际标记不加反引号。保留源文件中的双等号，黑白排版时可渲染为黑色粗体。</p>
+<p>示例（假设数据）：补偿网络改用 ==串联调零电阻==。相同工况下，相位裕度由 48° 增至 62°，==提高 14°==，但 ==后仿真尚未验证==。</p>
+<h3>输出字体</h3>
+<ul>
+<li>可设置字体的交付物统一只使用<strong>微软雅黑（Microsoft YaHei）</strong>、<strong>宋体（SimSun）<strong>或</strong>新罗马字体（Times New Roman）</strong>。默认中文使用微软雅黑或宋体，英文和数字可使用 Times New Roman。标题、正文、表格、图注、图表坐标轴与图例均应显式设置字体，备选字体也限定在这三种内。</li>
+<li>Markdown 源文件保留标准 Markdown 语法。在生成 PDF、Word、HTML 或图表等渲染版本时，设置对应模板或绘图参数，导出后检查实际字体和中文字形。缺少首选字体时，改用清单中能够覆盖所需字符的字体。当前环境缺少可用字体时，保留可编辑源文件，并注明该渲染件的字体要求尚未满足。</li>
+</ul>
+<h3>交付文档</h3>
+<p>为每个仿真工程在输出目录根部维护以下五份 Markdown。以当前文档所在目录为基准，用相对链接指向工程、输出和证据。来宾机或外部依赖注明根目录参数和相对位置。未执行或不适用的项目照实标记并说明原因。交付前核对链接、版本和原始记录，确保概览中的数字可追溯。归档时排除密钥和个人凭据。</p>
+<h4>00-项目概览.md</h4>
+<p>作为报告的一页摘要。开头用一两句话说明做了什么、当前结论和建议复跑的版本。用表格列出各指标的目标、实测值与单位、关键工况、状态和证据链接。状态区分达标、未达标、未验证。单列关键技术和设计改动，说明实现位置、原理、性能收益与代价，按上述规则高亮结论并链接证据。缺少可比基线时注明提升幅度未验证。</p>
+<h4>01-过程日志.md</h4>
+<p>按实际工作阶段依次添加二级标题，格式为 <code>## Session 1 — 任务名称</code>、<code>## Session 2 — 任务名称</code>。每节记录时间、目标、使用的输入和工程版本、实际操作及关键命令、重要决定和取舍、运行结果、失败与处理、产生的文件和下一步。续做时接上原编号，保留既有日志，并链接真实工具日志和波形。<code>Session N</code> 表示过程日志的工作阶段，Cadence 仿真会话名另列。</p>
+<h4>02-Cadence工程指南.md</h4>
+<p>给出 OA 工程位置、<code>cds.lib</code> 映射、所需 PDK，以及从哪个 Library/Cell/View 打开本工程。用清单标明 DUT、symbol、测试台、config、Maestro/ADE 或 HDL 视图的准确 Library/Cell/View 和用途，并区分本工程新建项、旧版参考和共享依赖。列出实际存在的 HDL 仿真会话与版本对应表，至少包括会话名或运行编号、绑定的 HDL 版本、准确的 Library/Cell/View 或源文件路径、该版本实现的功能、相应测试台及验证状态。标明推荐复跑版和仅供对照的版本。工程没有 HDL 或独立仿真会话时，写明不适用并给出实际入口。</p>
+<p>手动启动 DRC/LVS 的步骤与结果查看入口见 04-Calibre操作指南.md。</p>
+<h4>03-复刻说明.md</h4>
+<p>先写验收指标、阈值、单位与适用工况，再用一行给出最小复刻入口：导入或打开哪个 Library/Cell/View、选择哪个 HDL 版本、使用哪个测试台及 config 或仿真会话。确认一份 HDL 版本足以满足复刻时，给出这一条路径。需要配套 PDK、symbol、其他 cell、模型或脚本时，明确列出最小必要依赖。按顺序写清导入、版本绑定、运行、查看结果及判定达标的方法。链接本次已验证结果，并标明尚未复跑的步骤或指标。</p>
+<h4>04-Calibre操作指南.md</h4>
+<p>给第一次用 Calibre 的用户写一份本工程专用的操作指南，目标是照着文档就能打开对应设计、自己发起 DRC/LVS，并定位检查结果。按下面的顺序写清要点。菜单名、路径、文件名和应填写的值以本工程实际环境为准。</p>
+<ol>
+<li><strong>打开设计。</strong> 写明在哪台机器或虚拟机启动 Virtuoso、用哪个工程入口或 <code>cds.lib</code>，以及在 Library Manager 依次选择哪个 Library、Cell、layout View。列出同版本 schematic 或源网表、顶层 Cell。仅交付版图文件时，给出版图文件路径、打开工具和应选择的顶层。</li>
+<li><strong>启动 DRC。</strong> 逐步写出从版图窗口进入 Calibre DRC 的菜单和点击顺序。列出本工程该加载的 DRC runset、规则文件、版图输入、顶层和运行目录。说明点哪个按钮启动、完成后打开哪份报告或 RVE 结果，以及如何定位一条违规。</li>
+<li><strong>启动 LVS。</strong> 同样写清进 LVS 的菜单和点击顺序，以及本工程的 LVS runset、规则文件、版图输入、同版本原理图或源网表、顶层和运行目录。说明从哪看匹配结论，遇到不匹配时怎样在 RVE 定位差异。</li>
+<li><strong>复查状态。</strong> 给出已有日志、摘要报告和结果数据库的链接，注明检查对象与版本。区分哪些入口或步骤已在当前环境核对、哪些尚未运行。仅有原理图或前仿真时，仍保留该文件，说明哪些资料还缺（如版图、规则文件或 Calibre 环境），以及有了这些资料后从哪一步开始。</li>
+</ol>
+</article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

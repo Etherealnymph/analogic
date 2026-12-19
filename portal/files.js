@@ -201,5 +201,7 @@
  query.oninput=()=>{clearTimeout(delay);delay=setTimeout(filter,110)};
  kind.onchange=filter;scope.onchange=()=>go(+scope.value,true,false);
  window.explore=path=>{const target=path; if(byPath.has(target))go(byPath.get(target));else note('未找到此目录')};
- go(0,false,false);
+ const params=new URLSearchParams(location.search);
+ go(byPath.get(params.get('dir'))??0,false,false);
+ if(params.has('search'))query.focus();
 })();

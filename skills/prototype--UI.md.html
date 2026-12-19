@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="做一个小原型，验证界面、状态模型或逻辑上的具体假设。">
+<title>UI.md · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 软件工程</div>
+<div class="section-head"><div><h1>UI.md</h1><a class="slug" href="prototype.html">prototype</a></div>
+<div class="actions"><a class="primary" download href="prototype.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3 id="support">配套文件</h3><a href="prototype.html">SKILL.md</a><a href="prototype--agents-openai.yaml.html">openai.yaml</a><a href="prototype--LOGIC.md.html">LOGIC.md</a><h3>本页目录</h3><a href="#part-0">UI Prototype</a><a href="#part-1">When this is the right shape</a><a href="#part-2">Two sub-shapes: strongly prefer sub-shape A</a><a href="#part-3">Process</a><a href="#part-4">Anti-patterns</a></aside><article class="prose"><h2 id="part-0">UI Prototype</h2>
+<p>Generate <strong>several radically different UI variations</strong> on a single route, switchable from a floating bottom bar. The user flips between variants in the browser, picks one (or steals bits from each), then throws the rest away.</p>
+<p>If the question is about logic/state rather than what something looks like, this is the wrong branch. Use <a href="prototype--LOGIC.md.html">LOGIC.md</a>.</p>
+<h2 id="part-1">When this is the right shape</h2>
+<ul>
+<li>"What should this page look like?"</li>
+<li>"I want to see a few options for this dashboard before committing."</li>
+<li>"Try a different layout for the settings screen."</li>
+<li>Any time the user would otherwise spend a day picking between three vague mockups in their head.</li>
+</ul>
+<h2 id="part-2">Two sub-shapes: strongly prefer sub-shape A</h2>
+<p>A UI prototype is much easier to judge when it's <strong>butting up against the rest of the app</strong>: real header, real sidebar, real data, real density. A throwaway route on its own is a vacuum: every variant looks fine in isolation. Default to sub-shape A whenever there's a plausible existing page to host the variants. Only reach for sub-shape B if the prototype genuinely has no nearby home.</p>
+<h3>Sub-shape A: adjustment to an existing page (preferred)</h3>
+<p>The route already exists. Variants are rendered <strong>on the same route</strong>, gated by a <code>?variant=</code> URL search param. The existing data fetching, params, and auth all stay. Only the rendering swaps. This is the default; pick it unless there's a specific reason not to.</p>
+<p>If the prototype is for something that doesn't yet have a page but <em>would naturally live inside one</em> (a new section of the dashboard, a new card on the settings screen, a new step in an existing flow), it's still sub-shape A. Mount the variants inside the host page.</p>
+<h3>Sub-shape B: a new page (last resort)</h3>
+<p>Only use this when the thing being prototyped genuinely has no existing page to live inside (e.g. an entirely new top-level surface, or a flow that can't be embedded anywhere sensible).</p>
+<p>Create a <strong>throwaway route</strong> following whatever routing convention the project already uses. Don't invent a new top-level structure. Name it so it's obviously a prototype (e.g. include the word <code>prototype</code> in the path or filename). Same <code>?variant=</code> pattern.</p>
+<p>Before committing to sub-shape B, sanity-check: is there really no existing page this could be embedded in? An empty route hides design problems that a populated one would expose.</p>
+<p>In both sub-shapes the floating bottom bar is identical.</p>
+<h2 id="part-3">Process</h2>
+<h3>1. State the question and pick N</h3>
+<p>Default to <strong>3 variants</strong>. More than 5 stops being radically different and starts being noise, so cap there.</p>
+<p>Write down the plan in one line, in the prototype's location or a top-of-file comment:</p>
+<blockquote>
+<p>"Three variants of the settings page, switchable via <code>?variant=</code>, on the existing <code>/settings</code> route."</p>
+</blockquote>
+<p>This works whether the user is here to push back or not.</p>
+<h3>2. Generate radically different variants</h3>
+<p>Draft each variant. Hold each one to:</p>
+<ul>
+<li>The page's purpose and the data it has access to.</li>
+<li>The project's component library / styling system (TailwindCSS, shadcn, MUI, plain CSS, whatever).</li>
+<li>A clear exported component name, e.g. <code>VariantA</code>, <code>VariantB</code>, <code>VariantC</code>.</li>
+</ul>
+<p>Variants must be <strong>structurally different</strong>: different layout, different information hierarchy, different primary affordance, not just different colours. Three slightly-tweaked card grids isn't a UI prototype, it's wallpaper. If two drafts come out too similar, redo one with explicit "do not use a card grid" guidance.</p>
+<h3>3. Wire them together</h3>
+<p>Create a single switcher component on the route:</p>
+<pre><code class="language-tsx">// pseudo-code, adapt to the project's framework
+const variant = searchParams.get('variant') ?? 'A';
+return (
+  &lt;&gt;
+    {variant === 'A' &amp;&amp; &lt;VariantA {...data} /&gt;}
+    {variant === 'B' &amp;&amp; &lt;VariantB {...data} /&gt;}
+    {variant === 'C' &amp;&amp; &lt;VariantC {...data} /&gt;}
+    &lt;PrototypeSwitcher variants={['A','B','C']} current={variant} /&gt;
+  &lt;/&gt;
+);
+</code></pre>
+<p>For sub-shape A (existing page): keep all the existing data fetching above the switcher; only the rendered subtree changes per variant.</p>
+<p>For sub-shape B (new page): the throwaway route under <code>/prototype/&lt;name&gt;</code> mounts the same switcher.</p>
+<h3>4. Build the floating switcher</h3>
+<p>A small fixed-position bar at the bottom-centre of the screen with three pieces:</p>
+<ul>
+<li><strong>Left arrow</strong>: cycles to the previous variant (wraps around).</li>
+<li><strong>Variant label</strong>: shows the current variant key and, if the variant exports a name, that name too. e.g. <code>B (Sidebar layout)</code>.</li>
+<li><strong>Right arrow</strong>: cycles forward (wraps around).</li>
+</ul>
+<p>Behaviour:</p>
+<ul>
+<li>Clicking an arrow updates the URL search param (use the framework's router, e.g. <code>router.replace</code> on Next, <code>navigate</code> on React Router, etc) so the variant is shareable and reload-stable.</li>
+<li>Keyboard: <code>←</code> and <code>→</code> arrow keys also cycle. Don't intercept arrow keys when an <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, or <code>[contenteditable]</code> is focused.</li>
+<li>Visually distinct from the page (e.g. high-contrast pill, subtle shadow) so it's obviously not part of the design being evaluated.</li>
+<li>Hidden in production builds: gate on <code>process.env.NODE_ENV !== 'production'</code> or an equivalent check, so a stray prototype merge can't ship the bar to users.</li>
+</ul>
+<p>Put the switcher in a single shared component so both sub-shapes can reuse it. Locate it wherever shared UI lives in the project.</p>
+<h3>5. Hand it over</h3>
+<p>Surface the URL (and the <code>?variant=</code> keys). The user will flip through whenever they get to it. The interesting feedback is usually <strong>"I want the header from B with the sidebar from C"</strong>, which is the actual design they want.</p>
+<h3>6. Capture the answer and clean up</h3>
+<p>Once a variant has won, capture the answer (which variant and why), then capture the prototype the way the <a href="prototype.html">SKILL</a> describes. Fold the winner into the real code and move the rest onto the throwaway branch, not into main:</p>
+<ul>
+<li><strong>Sub-shape A</strong>: fold the winner into the existing page; drop the losing variants and the switcher from main.</li>
+<li><strong>Sub-shape B</strong>: promote the winning variant to a real route; drop the throwaway route and the switcher from main.</li>
+</ul>
+<p>The full set of variants is the primary source, so it lands on the throwaway branch, not the bin, since variant components and the switcher left in the main branch rot fast and confuse the next reader.</p>
+<h2 id="part-4">Anti-patterns</h2>
+<ul>
+<li><strong>Variants that differ only in colour or copy.</strong> That's a tweak, not a prototype. Real variants disagree about structure.</li>
+<li><strong>Sharing too much code between variants.</strong> A shared <code>&lt;Header&gt;</code> is fine; a shared <code>&lt;Layout&gt;</code> defeats the point. Each variant should be free to throw out the layout.</li>
+<li><strong>Wiring variants to real mutations.</strong> Read-only prototypes are fine. If a variant needs to mutate, point it at a stub: the question is "what should this look like", not "does the backend work".</li>
+<li><strong>Promoting the prototype directly to production.</strong> The variant code was written under prototype constraints (no tests, minimal error handling). Rewrite it properly when you fold it in.</li>
+</ul>
+<details><summary>Matt Pocock · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

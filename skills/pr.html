@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="梳理改动、前后证据和合并影响，生成 PR 正文。">
+<title>PR 说明 · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 软件工程</div>
+<div class="section-head"><div><h1>PR 说明</h1><a class="slug" href="pr.html">pr</a></div>
+<div class="actions"><a class="primary" download href="pr.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3 id="support">配套文件</h3><a href="pr--agents-openai.yaml.html">openai.yaml</a><a href="pr--CREDITS.md.html">CREDITS.md</a><h3>本页目录</h3><a href="#part-0">Sections</a></aside><article class="prose"><p>Use this template for writing the PR body:</p>
+<pre><code class="language-markdown">## Summary
+
+&lt;diagram, diff-sketch, or tree&gt;
+
+## Evidence
+
+- **Before:** &lt;screenshot/output/failing test run&gt;
+  **After:** &lt;screenshot/output/passing test run&gt;
+
+## Merge Danger
+
+**Door:** &lt;one-way or two-way&gt;
+
+&lt;optional: description&gt;
+
+**Blast Radius:** &lt;one-word description&gt;
+
+&lt;optional: potential ramifications of merge&gt;
+</code></pre>
+<h2 id="part-0">Sections</h2>
+<p>Skip all preambles and keep prose brief. Use the user's domain language from <code>GLOSSARY.md</code>.</p>
+<h3>Summary</h3>
+<p>Pick the smallest view that makes the key point clear.</p>
+<ul>
+<li>Show logic or an algorithm as pseudocode:</li>
+</ul>
+<pre><code class="language-text">on(save)
+  if content is unchanged
+    return cached result
+  write new content
+  return fresh result
+</code></pre>
+<ul>
+<li>Show runtime control flow as a call tree:</li>
+</ul>
+<pre><code class="language-text">submitForm
+  createSession
+    persistPrompt
+    launchAgent
+  navigateToSession
+</code></pre>
+<ul>
+<li>Show UI structure as a component tree, including state and module boundaries that matter:</li>
+</ul>
+<pre><code class="language-text">&lt;SessionPage&gt; (apps/example/src/routes/session.tsx)
+  useSessionEvents()
+  &lt;SessionToolbar&gt;
+    &lt;RunSkillButton&gt; (packages/ui)
+</code></pre>
+<ul>
+<li>Show file responsibility or a broad refactor as a shallow file tree:</li>
+</ul>
+<pre><code class="language-text">src/
+├── commands/       # parses user actions
+├── sessions/       # owns session state
+└── transport/      # sends API requests
+</code></pre>
+<ul>
+<li>Show component interaction, control flow, or data flow with Mermaid:</li>
+</ul>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant User
+    participant UI
+    participant Daemon
+    User-&gt;&gt;UI: choose command
+    UI-&gt;&gt;Daemon: send expanded prompt
+    Daemon--&gt;&gt;UI: stream result
+</code></pre>
+<ul>
+<li>Use <code>diff</code> when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.</li>
+</ul>
+<p>For a component change:</p>
+<pre><code class="language-diff"> &lt;SessionPage&gt;
+   useSessionEvents()
+   &lt;SessionToolbar&gt;
++    &lt;RunSkillButton /&gt;
+   &lt;SessionTimeline&gt;
++    &lt;SkillResultCard /&gt;
+</code></pre>
+<p>For a file-layout change:</p>
+<pre><code class="language-diff"> src/
+ ├── commands/
++│   └── show-me.ts       # expands the slash command
+ ├── sessions/
+-└── transport.ts
++└── transport/
++    ├── client.ts
++    └── stream.ts
+</code></pre>
+<p>For a call-tree or call-stack change:</p>
+<pre><code class="language-diff"> submitForm
+   createSession
+     persistPrompt
++    expandSkillMention
+     launchAgent
+-  navigateToSession
++  navigateToSession
++    subscribeToEvents
+</code></pre>
+<p>For a state or control-flow change:</p>
+<pre><code class="language-diff"> on(save)
+-  write content
++  if content is unchanged
++    return cached result
++  write new content
++  invalidate cache
+</code></pre>
+<ul>
+<li>Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:</li>
+</ul>
+<pre><code class="language-ts">function expandSkill(command: string): string {
+  const skillName = command.slice(1);
+  return `use the ${skillName} skill`;
+}
+</code></pre>
+<h4>Guidance</h4>
+<p>Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.</p>
+<p>You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.</p>
+<h3>Evidence</h3>
+<p>Concrete evidence that the change works. Show a before and after.</p>
+<p>Screenshots are S-tier - when the environment is set up for it and the change is visual.</p>
+<p>Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.</p>
+<h3>Merge Danger</h3>
+<p>Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.</p>
+<p>The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.</p>
+<details><summary>Matt Pocock · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

@@ -142,6 +142,7 @@ desktop.ini
 /portal/更新文件索引.bat
 /portal/重新生成展示版.bat
 /portal/build.py
+/portal/hub.py
 /portal/check_links.py
 /portal/classroom.py
 /portal/diagrams.py

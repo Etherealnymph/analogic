@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="将需要人工完成的环境配置或迁移整理成交互式向导。">
+<title>人工步骤引导 · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 软件工程</div>
+<div class="section-head"><div><h1>人工步骤引导</h1><a class="slug" href="wizard.html">wizard</a></div>
+<div class="actions"><a class="primary" download href="wizard.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3 id="support">配套文件</h3><a href="wizard--agents-openai.yaml.html">openai.yaml</a><a href="wizard--template.sh.html">template.sh</a><h3>本页目录</h3><a href="#part-0">Wizard</a><a href="#part-1">Process</a></aside><article class="prose"><h2 id="part-0">Wizard</h2>
+<p>A <strong>wizard</strong> is a bash script that walks a human, step by step, through a manual procedure that's tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (<code>.env</code>, GitHub secrets), confirms at every stage, and shows how many stages are left. It might configure third-party services, run a one-off migration, or move the project from one state to another.</p>
+<p>The delightful UX is already solved by <a href="wizard--template.sh.html">template.sh</a>: stage-by-stage progress, confirmation gates, cross-platform URL opening (including WSL), hidden secret entry, idempotent <code>.env</code> upserts, <code>gh secret</code>/<code>gh variable</code> writes, and a closing summary. <strong>Your job is only to scope the procedure and author its stages.</strong> The library above the <code>STAGES</code> marker is identical in every wizard; that consistency is the point: never hand-edit it.</p>
+<p>A wizard is ephemeral by default: built for one run, saved to a scratch or <code>scripts/</code> path, deleted when the job's done. Commit it only when the user wants a repeatable setup path that should live in the repo.</p>
+<h2 id="part-1">Process</h2>
+<h3>1. Scope the procedure</h3>
+<p>Work out every manual step the human must take and every value that gets captured along the way. Read the repo first, don't ask cold:</p>
+<ul>
+<li>For setup: <code>.env</code>, <code>.env.example</code>, <code>.env.*</code>, <code>README</code>, <code>docker-compose*</code>, framework config, and <code>.github/workflows/*</code> (every <code>secrets.*</code> / <code>vars.*</code> reference is a value the wizard must produce).</li>
+<li>For a migration or transition: the current state, the target state, and the irreversible actions between them.</li>
+</ul>
+<p>Then show the user the ordered list of stages and the values each produces, and confirm: they may add, drop, or reorder.</p>
+<p><strong>Done when:</strong> every stage is named in order, and for each captured value you know (a) where the human gets it, (b) where it's written (<code>.env</code>, a GitHub secret, both, or nowhere; some stages are pure actions), and (c) whether it's secret (hidden entry) or public.</p>
+<h3>2. Map each stage's journey</h3>
+<p>For each stage, write the precise path a human follows: which URL to open, what to do there, where a value is shown, which variable it fills: e.g. "Dashboard → Developers → API keys → Reveal test key → copy". Where you don't actually know the current UI or the exact command, say so and ask the user or check the docs: never invent steps that may not exist.</p>
+<p><strong>Done when:</strong> every stage traces to concrete instructions a stranger could follow.</p>
+<h3>3. Author the wizard</h3>
+<p>Copy <code>template.sh</code> to the target path. Replace the example stage with one <code>stage</code> per step, in dependency order. Use the library helpers: <code>stage</code>, <code>say</code>/<code>step</code>, <code>open_url</code>, <code>ask</code>/<code>ask_secret</code>, <code>write_env</code>, <code>set_secret</code>/<code>set_var</code>, <code>pause</code>/<code>confirm</code>. Set <code>TOTAL_STAGES</code> to the number of stages you wrote.</p>
+<p>Hold the bar the template sets: open the URL before asking for its value, use <code>ask_secret</code> for anything secret, <code>write_env</code> every persisted value, <code>set_secret</code> only the values CI actually needs, and <code>confirm</code> before any irreversible action. Each <code>stage</code> clears the screen so only the current step is visible: keep a stage to one focused task so nothing the human needs scrolls away. Don't touch the library above the marker.</p>
+<h3>4. Verify and hand off</h3>
+<ul>
+<li><code>bash -n &lt;script&gt;</code>; run <code>shellcheck</code> if available.</li>
+<li><code>chmod +x &lt;script&gt;</code>.</li>
+<li>Don't run it end-to-end yourself: it opens browsers and blocks on human input. Trace it statically instead: every value from step 1 is captured and lands where step 1 said, and every <code>set_secret</code> name exactly matches a <code>secrets.*</code> reference in CI.</li>
+<li>Tell the user how to run it. If it's a repeatable setup path, commit it and link it from the README so the next person runs the script instead of asking an AI.</li>
+</ul>
+<details><summary>Matt Pocock · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

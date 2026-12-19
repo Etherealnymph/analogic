@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="分别检查改动是否遵循项目规范、是否实现了原始规格。">
+<title>代码审查 · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 软件工程</div>
+<div class="section-head"><div><h1>代码审查</h1><a class="slug" href="code-review.html">code-review</a></div>
+<div class="actions"><a class="primary" download href="code-review.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3 id="support">配套文件</h3><a href="code-review--agents-openai.yaml.html">openai.yaml</a><h3>本页目录</h3><a href="#part-0">Process</a><a href="#part-1">Why two axes</a></aside><article class="prose"><p>Two-axis review of the changes since a fixed point the user supplies:</p>
+<ul>
+<li><strong>Standards</strong>: does the code conform to this repo's documented coding standards?</li>
+<li><strong>Spec</strong>: does the code faithfully implement the originating issue / spec?</li>
+</ul>
+<p>Both axes run as <strong>parallel sub-agents</strong> so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.</p>
+<p>The issue tracker should have been provided to you. If not, tell the user to run <code>/setup-matt-pocock-skills</code>.</p>
+<h2 id="part-0">Process</h2>
+<h3>1. Pin the fixed point</h3>
+<p>Whatever the user said is the fixed point (a commit SHA, branch name, tag, <code>main</code>, <code>HEAD~5</code>, etc.). If they didn't specify one, ask for it.</p>
+<p>The diff is <code>git diff --merge-base &lt;fixed-point&gt;</code> plus the untracked files (<code>git ls-files --others --exclude-standard</code>). List the commits with <code>git log &lt;fixed-point&gt;..HEAD --oneline</code>.</p>
+<p>Before going further, confirm the fixed point resolves (<code>git rev-parse &lt;fixed-point&gt;</code>) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.</p>
+<h3>2. Identify the spec source</h3>
+<p>Look for the originating spec, in this order:</p>
+<ol>
+<li>Issue references in the commit messages (<code>#123</code>, <code>Closes #45</code>, GitLab <code>!67</code>, etc.), fetched via the workflow in the tracker doc.</li>
+<li>A path the user passed as an argument.</li>
+<li>A spec file under <code>docs/</code>, <code>specs/</code>, or <code>.scratch/</code> matching the branch name or feature.</li>
+<li>If nothing is found, ask the user where the spec is. If they say there isn't one, the <strong>Spec</strong> sub-agent will skip and report "no spec available".</li>
+</ol>
+<h3>3. Identify the standards sources</h3>
+<p>Search the repo for every file that documents how code should be written. When <code>CODING_STANDARDS.md</code> or <code>CONTRIBUTING.md</code> exists, it must be on the list.</p>
+<p>On top of whatever the repo documents, the Standards axis always carries the <strong>smell baseline</strong> below: a fixed set of Fowler code smells (<em>Refactoring</em>, ch.3) that applies even when a repo documents nothing. Two rules bind it:</p>
+<ul>
+<li><strong>The repo overrides.</strong> A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.</li>
+<li><strong>Always a judgement call.</strong> Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.</li>
+</ul>
+<p>Each smell reads <em>what it is</em> → <em>how to fix</em>; match it against the diff:</p>
+<ul>
+<li><strong>Mysterious Name</strong>: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.</li>
+<li><strong>Duplicated Code</strong>: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.</li>
+<li><strong>Feature Envy</strong>: a method that reaches into another object's data more than its own. → move the method onto the data it envies.</li>
+<li><strong>Data Clumps</strong>: the same few fields or params keep travelling together (a type wanting to be born). → bundle them into one type, pass that.</li>
+<li><strong>Primitive Obsession</strong>: a primitive or string standing in for a domain concept that deserves its own type. → give the concept its own small type.</li>
+<li><strong>Repeated Switches</strong>: the same <code>switch</code>/<code>if</code>-cascade on the same type recurs across the change. → replace with polymorphism, or one map both sites share.</li>
+<li><strong>Shotgun Surgery</strong>: one logical change forces scattered edits across many files in the diff. → gather what changes together into one module.</li>
+<li><strong>Divergent Change</strong>: one file or module is edited for several unrelated reasons. → split so each module changes for one reason.</li>
+<li><strong>Speculative Generality</strong>: abstraction, parameters, or hooks added for needs the spec doesn't have. → delete it; inline back until a real need shows.</li>
+<li><strong>Message Chains</strong>: long <code>a.b().c().d()</code> navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.</li>
+<li><strong>Middle Man</strong>: a class or function that mostly just delegates onward. → cut it, call the real target direct.</li>
+<li><strong>Refused Bequest</strong>: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.</li>
+</ul>
+<h3>4. Spawn both sub-agents in parallel</h3>
+<p>Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.</p>
+<p><strong>Standards sub-agent prompt</strong> should include:</p>
+<ul>
+<li>Both diff commands and the commit list.</li>
+<li>The list of standards-source files you found in step 3, <strong>plus the smell baseline from step 3</strong> pasted in full (the sub-agent has no other access to it).</li>
+<li>The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces."</li>
+</ul>
+<p><strong>Spec sub-agent prompt</strong> should include:</p>
+<ul>
+<li>Both diff commands and the commit list.</li>
+<li>The path or fetched contents of the spec.</li>
+<li>The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding."</li>
+</ul>
+<p>If the spec is missing, skip the Spec sub-agent and note this in the final report.</p>
+<h3>5. Aggregate</h3>
+<p>Present the two reports under <code>## Standards</code> and <code>## Spec</code> headings, verbatim or lightly cleaned. Do <strong>not</strong> merge or rerank findings, because the two axes are deliberately separate (see <em>Why two axes</em>).</p>
+<p>End with a one-line summary: total findings per axis, and the worst issue <em>within each axis</em> (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.</p>
+<h2 id="part-1">Why two axes</h2>
+<p>A change can pass one axis and fail the other:</p>
+<ul>
+<li>Code that follows every standard but implements the wrong thing → <strong>Standards pass, Spec fail.</strong></li>
+<li>Code that does exactly what the issue asked but breaks the project's conventions → <strong>Spec pass, Standards fail.</strong></li>
+</ul>
+<p>Reporting them separately stops one axis from masking the other.</p>
+<details><summary>Matt Pocock · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

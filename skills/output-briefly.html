@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="用户要求精简工程交付、只要源码和目录结构、不要测试代码或中间文件时使用。">
+<title>精简工程交付 · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 文档与交付</div>
+<div class="section-head"><div><h1>精简工程交付</h1><a class="slug" href="output-briefly.html">output-briefly</a></div>
+<div class="actions"><a class="primary" download href="output-briefly.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3>本页目录</h3><a href="#part-0">精简工程交付</a><a href="#part-1">交付范围</a><a href="#part-2">交付前清理</a><a href="#part-3">执行与检查</a></aside><article class="prose"><h2 id="part-0">精简工程交付</h2>
+<h2 id="part-1">交付范围</h2>
+<p>只交付实现目标功能的源码及其所需的目录结构。保留入口、模块、头文件和相对引用关系。目录结构直接体现在文件夹中，无需另建目录清单。</p>
+<p>默认排除测试代码、测试数据、调试脚本、照片、截图、示例素材、编译产物、依赖安装目录、缓存、日志、临时文件和中间文件。也不附带配置、依赖清单、说明文档或 <code>output</code> 的五份报告。用户明确要求哪些额外内容，就只增加那些内容。例如“源码加 README”只额外提供 README。</p>
+<h2 id="part-2">交付前清理</h2>
+<p>完成验证后、打包前执行清理。备份文件可以保留。</p>
+<ul>
+<li>工程外只删除能从本次操作记录确认由本任务生成且已无用的散落文件。按已知路径逐项检查，不扫描或清空上级目录、其他工程或共享临时目录。</li>
+<li>工程内删除确认不再需要的文件，如临时副本、过期缓存、失败构建残留和废弃中间产物。保留用户原始资料、未提交的修改，以及运行、维护、复现和验收所需的文件与证据。</li>
+<li>删除前核对实际路径、来源和引用关系，不沿符号链接或目录联接清理目标，不凭扩展名批量删除。用途不明时保留。清理后复核工程入口、依赖和交付内容。</li>
+</ul>
+<p>备份留在交付目录外，除非用户要求附带。未纳入精简交付的测试、素材和配置仍可能是原工程所需文件，不能仅据此删除。</p>
+<h2 id="part-3">执行与检查</h2>
+<ol>
+<li>沿用 <code>path</code> 的工程目录和相对路径规则，以及 <code>output</code> 的版本管理、验证和验收方法。交付范围以本技能和用户要求为准。</li>
+<li>从工程中逐项选取需要交付的源码，保留原有相对目录层级。需要测试或构建时，在工程内、交付目录外进行。不要为精简交付而删除原工程中的测试、素材或其他文件。</li>
+<li>交付前递归检查最终目录或压缩包，包括隐藏文件。确认入口和内部源码依赖齐全，没有无关文件、密钥或个人凭据。若缺少未要求交付的配置、资源或依赖会影响运行，在回复中简要说明，不擅自附加文件。</li>
+<li>回复简述交付位置和实际验证情况，区分原工程测试与交付副本验证。用户另要报告时，按 <code>output</code> 的证据和 <code>==重点内容==</code> 规则编写所需部分。</li>
+</ol>
+</article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

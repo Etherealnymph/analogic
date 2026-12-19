@@ -2,6 +2,7 @@
 (()=>{
 const ns='http://www.w3.org/2000/svg';
 const small={
+ message:'<path d="M21 11.5a9 9 0 0 1-13.1 8L3 21l1.4-4.7A9 9 0 1 1 21 11.5Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.6"/>',
  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
  search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
  moon:'<path d="M20.8 14.2A9 9 0 0 1 9.8 3a9.1 9.1 0 1 0 11 11.2Z"/>',

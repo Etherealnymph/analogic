@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="用户找不到合适的技能、记不清技能名、询问该用哪个 skill，或要求自动选技能完成任务时，检索个人技能库，按目标选择并应用合适的技能。">
+<title>查找技能 · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 技能导航</div>
+<div class="section-head"><div><h1>查找技能</h1><a class="slug" href="find-skill.html">find-skill</a></div>
+<div class="actions"><a class="primary" download href="find-skill.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3>本页目录</h3><a href="#part-0">自动选择个人技能</a></aside><article class="prose"><h2 id="part-0">自动选择个人技能</h2>
+<ol>
+<li>从当前请求和已有上下文提取任务目标、操作对象、交付物和限制。用户已指定的技能优先。若上下文中没有任务，只问用户想完成什么，无需用户提供技能名。</li>
+<li>读取个人技能库索引。优先使用当前会话中 <code>analogic-skill-index</code> 的入口，以其所在目录为库根。若未注册，从本技能的真实源目录读取 <a href="analogic-skill-index.html">上一级索引</a>。通过目录联接访问时，先解析联接目标。不要从当前工程的父目录盲目搜索。</li>
+<li>按索引和技能描述筛选。索引缺项、匹配不明确或用户提到新增技能时，仅在库根内递归查找 <code>SKILL.md</code>，先读名称和描述，再查候选正文。跳过本技能和索引本身，避免循环。库不可访问时，使用当前会话可见的技能并说明检索范围。</li>
+<li>选择能覆盖任务的最少技能。优先匹配操作对象、实际动作和交付范围。仅在不同技能承担互补工作时组合。例如“只交源码”选 <code>output-briefly</code>，“整理完整验收材料”选 <code>output</code>。不要同时套用两套交付要求。</li>
+<li>读取选中技能的完整规则，按需读取其配套资料。仅允许手动调用的技能只作推荐。用户只问技能选择时，给出调用名和简短理由。用户已要求完成任务时，简述选择后直接执行，无需再次确认技能名称。</li>
+</ol>
+<p>没有匹配项时如实说明。若已有可执行的任务，按通用方法继续。仅在缺失信息会改变交付结果时追问。</p>
+</article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

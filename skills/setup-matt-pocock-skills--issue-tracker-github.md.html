@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="配置工单位置、分诊标签、术语表和架构决策记录的布局。">
+<title>issue-tracker-github.md · Skill 库</title>
+<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 软件工程</div>
+<div class="section-head"><div><h1>issue-tracker-github.md</h1><a class="slug" href="setup-matt-pocock-skills.html">setup-matt-pocock-skills</a></div>
+<div class="actions"><a class="primary" download href="setup-matt-pocock-skills.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3 id="support">配套文件</h3><a href="setup-matt-pocock-skills.html">SKILL.md</a><a href="setup-matt-pocock-skills--agents-openai.yaml.html">openai.yaml</a><a href="setup-matt-pocock-skills--domain.md.html">domain.md</a><a href="setup-matt-pocock-skills--issue-tracker-gitlab.md.html">issue-tracker-gitlab.md</a><a href="setup-matt-pocock-skills--issue-tracker-local.md.html">issue-tracker-local.md</a><a href="setup-matt-pocock-skills--triage-labels.md.html">triage-labels.md</a><h3>本页目录</h3><a href="#part-0">Issue tracker: GitHub</a><a href="#part-1">Conventions</a><a href="#part-2">Pull requests as a triage surface</a><a href="#part-3">When a skill says &quot;publish to the issue tracker&quot;</a><a href="#part-4">When a skill says &quot;fetch the relevant ticket&quot;</a><a href="#part-5">Wayfinding operations</a></aside><article class="prose"><h2 id="part-0">Issue tracker: GitHub</h2>
+<p>Issues and specs for this repo live as GitHub issues. Use the <code>gh</code> CLI for all operations.</p>
+<h2 id="part-1">Conventions</h2>
+<ul>
+<li><strong>Create an issue</strong>: <code>gh issue create --title "..." --body "..."</code>. Use a heredoc for multi-line bodies.</li>
+<li><strong>Read an issue</strong>: <code>gh issue view &lt;number&gt; --json number,title,body,labels,comments</code>.</li>
+<li><strong>List issues</strong>: <code>gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'</code> with appropriate <code>--label</code> and <code>--state</code> filters.</li>
+<li><strong>Make an issue a sub-issue of a parent</strong>: <code>gh issue create --parent &lt;parent&gt; ...</code>, or <code>gh issue edit &lt;parent&gt; --add-sub-issue &lt;child&gt;</code> afterwards (<code>gh</code> 2.94+). Older <code>gh</code>: <code>gh api --method POST repos/&lt;owner&gt;/&lt;repo&gt;/issues/&lt;parent&gt;/sub_issues -F sub_issue_id=&lt;child-db-id&gt;</code> (database id, as in <strong>Blocking</strong> below). Without sub-issues, put <code>Part of #&lt;parent&gt;</code> at the top of the child body.</li>
+<li><strong>Blocking</strong>: GitHub's <strong>native issue dependencies</strong>, the canonical, UI-visible representation. Add an edge with <code>gh issue create --blocked-by &lt;n&gt;,&lt;n&gt; ...</code> or <code>gh issue edit &lt;child&gt; --add-blocked-by &lt;blocker&gt;</code> (<code>gh</code> 2.94+). Older <code>gh</code>: <code>gh api --method POST repos/&lt;owner&gt;/&lt;repo&gt;/issues/&lt;child&gt;/dependencies/blocked_by -F issue_id=&lt;blocker-db-id&gt;</code>, where <code>&lt;blocker-db-id&gt;</code> is the blocker's numeric <strong>database id</strong> (<code>gh api repos/&lt;owner&gt;/&lt;repo&gt;/issues/&lt;n&gt; --jq .id</code>, <em>not</em> the <code>#number</code> or <code>node_id</code>). Where dependencies aren't available, fall back to a <code>Blocked by: #&lt;n&gt;, #&lt;n&gt;</code> line at the top of the child body. A ticket is unblocked when every blocker is closed.</li>
+<li><strong>Count open blockers</strong>: <code>gh api repos/&lt;owner&gt;/&lt;repo&gt;/issues/&lt;n&gt; --jq .issue_dependencies_summary.blocked_by</code> (open blockers only; 0 means startable). <code>gh issue view &lt;n&gt; --json blockedBy</code> also lists closed blockers, so filter it: <code>--jq '[.blockedBy.nodes[] | select(.state == "OPEN")] | length'</code>.</li>
+<li><strong>Comment on an issue</strong>: <code>gh issue comment &lt;number&gt; --body "..."</code></li>
+<li><strong>Apply / remove labels</strong>: <code>gh issue edit &lt;number&gt; --add-label "..."</code> / <code>--remove-label "..."</code></li>
+<li><strong>Close</strong>: post the explanation with <code>gh issue comment &lt;number&gt; --body "..."</code>, then <code>gh issue close &lt;number&gt;</code>. On an already-closed issue, <code>gh issue close --comment</code> drops the comment and still exits 0.</li>
+</ul>
+<p>Infer the repo from <code>git remote -v</code>; <code>gh</code> does this automatically when run inside a clone.</p>
+<p>File issues only into the user's own repo. Never file into <code>mattpocock/skills</code> (the repo these skills come from) unless the user owns it. In a fork, <code>gh</code> can default to the upstream parent, so before the first <code>gh issue create</code> of a session, check the target with <code>gh repo view --json nameWithOwner</code> and confirm it with the user if it is not their repo.</p>
+<h2 id="part-2">Pull requests as a triage surface</h2>
+<p><strong>PRs as a request surface: no.</strong> <em>(Set to <code>yes</code> if this repo treats external PRs as feature requests; <code>/triage</code> reads this flag.)</em></p>
+<p>When set to <code>yes</code>, PRs run through the same labels and states as issues, using the <code>gh pr</code> equivalents:</p>
+<ul>
+<li><strong>Read a PR</strong>: <code>gh pr view &lt;number&gt;</code>, then <code>gh pr view &lt;number&gt; --comments</code> (off a TTY, <code>--comments</code> prints only the comments, not the body), and <code>gh pr diff &lt;number&gt;</code> for the diff.</li>
+<li><strong>List external PRs for triage</strong>: <code>gh api --paginate 'repos/{owner}/{repo}/pulls?state=open' --jq '.[] | select(.author_association | IN("OWNER","MEMBER","COLLABORATOR") | not) | {number, title, author: .user.login, author_association, labels: [.labels[].name]}'</code>.</li>
+<li><strong>Comment / label / close</strong>: <code>gh pr comment</code>, <code>gh pr edit --add-label</code>/<code>--remove-label</code>, <code>gh pr close</code>.</li>
+</ul>
+<p>GitHub shares one number space across issues and PRs, so a bare <code>#42</code> may be either: resolve with <code>gh pr view 42</code> and fall back to <code>gh issue view 42</code>.</p>
+<h2 id="part-3">When a skill says "publish to the issue tracker"</h2>
+<p>Create a GitHub issue.</p>
+<h2 id="part-4">When a skill says "fetch the relevant ticket"</h2>
+<p>Read it as in <strong>Read an issue</strong> above.</p>
+<h2 id="part-5">Wayfinding operations</h2>
+<p>Used by <code>/wayfinder</code>. The <strong>map</strong> is a single issue with <strong>child</strong> issues as tickets.</p>
+<ul>
+<li><strong>Map</strong>: a single issue labelled <code>wayfinder:map</code>, holding the Notes / Decisions-so-far / Fog body. <code>gh issue create --label wayfinder:map</code>.</li>
+<li><strong>Child ticket</strong>: an issue linked to the map as a GitHub sub-issue (see <strong>Make an issue a sub-issue of a parent</strong>). Where sub-issues aren't enabled, add the child to a task list in the map body and put <code>Part of #&lt;map&gt;</code> at the top of the child body. Labels: <code>wayfinder:&lt;type&gt;</code> (<code>research</code>/<code>prototype</code>/<code>grilling</code>/<code>task</code>). Once claimed, the ticket is assigned to the driving dev.</li>
+<li><strong>Blocking</strong>: see <strong>Blocking</strong> under Conventions.</li>
+<li><strong>Frontier query</strong>: list the map's open sub-issues with no assignee and no open blocker, in map order; the first wins. <code>gh api --paginate repos/{owner}/{repo}/issues/&lt;map&gt;/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'</code>. Without sub-issues, read the children from the map's task list instead, and drop any with an assignee or an open issue in its <code>Blocked by</code> line.</li>
+<li><strong>Claim</strong>: <code>gh issue edit &lt;n&gt; --add-assignee @me</code>, the session's first write.</li>
+<li><strong>Resolve</strong>: <code>gh issue comment &lt;n&gt; --body "&lt;answer&gt;"</code>, then <code>gh issue close &lt;n&gt;</code>, then add a context pointer (gist + link) under the map's <code>## Decisions so far</code> heading.</li>
+</ul>
+<details><summary>Matt Pocock · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

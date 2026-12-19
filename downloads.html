@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-root="" data-view="downloads">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="模拟集成电路工程、仿真、论文与技能资料">
+<title>下载中心 · AnalogIC</title>
+<link rel="icon" href="portal/mark.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="portal/site.css?v=3">
+<link rel="stylesheet" href="portal/hub.css">
+<script defer src="portal/art.js?v=3"></script>
+<script defer src="portal/home.js?v=3"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="index.html"><img src="portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="index.html">首页</a><a href="projects.html">工程导航</a><a href="downloads.html" class="active" aria-current="page">下载中心</a><a href="files.html">文件索引</a><a href="related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap">
+<section class="block">
+<div class="section-head"><h1>下载中心</h1><a class="more" href="files.html">文件索引 <i data-i="chevron"></i></a></div>
+<div class="skill-banner">
+<div><div class="eyebrow">ANALOG IC / SKILLS</div><h2>Skill 库</h2><p>按用途查找技能，在线阅读使用说明和配套文档，也可以下载单个技能包。</p></div>
+<div class="actions"><a class="primary" href="skills.html">查看 41 个 Skill <i data-i="chevron"></i></a><a href="skills/analogic-skills.zip" download><i data-i="download"></i> 下载合集</a></div>
+</div>
+<div class="section-head"><h2><i data-i="download"></i>软件与资料</h2></div>
+<div class="downloads">
+<div>
+<h3><i data-i="chip"></i>OpenCircuit EDA</h3>
+<p>Windows x64 便携版 · 102.2 MiB</p>
+<div class="actions"><a class="primary" href="opencircuit-eda/download.html">前往下载页 <i data-i="chevron"></i></a></div>
+</div>
+<div>
+<h3><i data-i="report"></i>仿真报告 · PDF</h3>
+<a download href="pre-simulation/Cadence前仿真总报告.pdf">Cadence 前仿真总报告 <i data-i="download"></i></a>
+<div class="report-links">
+<a download href="pre-simulation/01_电流基准/01_电流基准_仿真报告.pdf">电流基准</a>
+<a download href="pre-simulation/02_全差分运放/02_全差分运放_仿真报告.pdf">全差分运放</a>
+<a download href="pre-simulation/03_LDO/03_LDO_仿真报告.pdf">LDO</a>
+<a download href="pre-simulation/04_DAC/04_DAC_仿真报告.pdf">DAC</a>
+<a download href="pre-simulation/05_ADC/05_ADC_仿真报告.pdf">ADC</a>
+<a download href="pre-simulation/06_PLL/06_PLL_仿真报告.pdf">PLL</a>
+</div>
+</div>
+<div>
+<h3><i data-i="book"></i>数据与学习资料</h3>
+<a download href="cadence-bridge/v2/data/pvt.csv">运放 PVT 数据 · CSV <i data-i="download"></i></a>
+<a download href="reading/papers.csv">模拟 IC 论文题录 · CSV <i data-i="download"></i></a>
+<a download href="ciciec/11ciciecrecommend.md">集创赛选题建议 · MD <i data-i="download"></i></a>
+<a href="doc/circuits-and-systems-classroom/index.html#notes">电路与系统讲义目录 <i data-i="chevron"></i></a>
+</div>
+</div>
+</section>
+</div></main>
+<footer><div class="wrap"><a class="logo" href="index.html"><img src="portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

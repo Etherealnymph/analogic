@@ -1,8 +1,10 @@
 # AnalogIC · 观澜模拟集成电路
 
-[站点首页](index.html) · [Razavi-Bench 跑分榜](./razavi-bench/index.html) · [电路与系统课堂](./doc/circuits-and-systems-classroom/index.html) · [IC 设计就业行情](./ic-careers/index.html) · [文件索引](./index.html#files) · [前仿真总报告（PDF）](./pre-simulation/Cadence前仿真总报告.pdf)
+[站点首页](index.html) · [Razavi-Bench 跑分榜](./razavi-bench/index.html) · [电路与系统课堂](./doc/circuits-and-systems-classroom/index.html) · [IC 设计就业行情](./ic-careers/index.html) · [文件索引](./files.html) · [前仿真总报告（PDF）](./pre-simulation/Cadence前仿真总报告.pdf)
 
 AnalogIC 是一个面向模拟集成电路学习与设计的静态站点。你可以按拓扑查找电路原图，对照 Cadence 仿真报告分析性能，检索相关论文，也可以在浏览器里调整元件参数、观察波形。
+
+从[工程导航](projects.html)按分类查找工程，在[下载中心](downloads.html)获取软件与资料。[Skill 库](skills.html)提供独立阅读页、配套说明、单项下载和[完整合集](skills/analogic-skills.zip)。在网站模式下打开[留言与反馈](index.html#feedback)，可通过 FormSubmit 的验证页提交留言。直接打开本地 HTML 时可以先复制留言。
 
 ## Razavi-Bench 模拟电路推理跑分榜
 
@@ -101,7 +103,7 @@ Cadence Bridge 展示已完成的仿真数据。需要实时修改电路并重�
 
 ## 站点目录与部署
 
-根目录的 `index.html` 和本 README 是站点入口。公开文件与工程共用同一份路径，原始 Cadence 工程中的本机入口保留为 `index.html`，公开报告和回放使用 `web.html`。站点文件索引只读取公开清单。
+根目录的 `index.html` 和本 README 是站点入口。公开文件与工程共用同一份路径，原始 Cadence 工程中的本机入口保留为 `index.html`，公开报告和回放使用 `web.html`。在线文件索引读取公开仓库目录，无法连接时使用公开快照。直接打开本地文件索引时可读取本机清单。
 
 ### 在 GitHub Pages 上使用
 
