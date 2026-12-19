@@ -1,0 +1,23 @@
+{
+  "name": "AnalogIC · 观澜模拟集成电路",
+  "short_name": "AnalogIC",
+  "lang": "zh-CN",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./index.html",
+  "display": "browser",
+  "icons": [
+    {
+      "src": "portal/analogic-49007af7-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "portal/analogic-49007af7-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
