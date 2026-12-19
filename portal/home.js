@@ -60,16 +60,10 @@ document.addEventListener('keydown',e=>{
 });
 
 const dialog=$("#messageModal"), form=$("#feedback"), feedbackStatus=$("#formStatus");
-const offline=location.protocol==='file:';
-if(offline){
- const link=document.createElement('a');
- link.href='https://etherealnymph.github.io/analogic/index.html#feedback';
- link.target='_blank';
- link.rel='noreferrer';
- link.className='primary';
- link.textContent='打开在线留言 ↗';
- $('#sendMessage').replaceWith(link);
- $('#privacy').textContent='本地文件无法直接发送。复制留言会包含你填写的称呼和联系方式，请粘贴到在线留言页面后提交。';
+const sendMessage=$("#sendMessage");
+function showFeedback(text){
+ feedbackStatus.textContent=text;
+ feedbackStatus.scrollIntoView({block:"nearest"});
 }
 function openFeedback(){
  if(!dialog.open)dialog.showModal();
@@ -89,17 +83,50 @@ form.oninput=()=>{
  form.elements.message.setCustomValidity('');
  feedbackStatus.textContent='';
 };
-form.onsubmit=e=>{
- if(offline){e.preventDefault();return}
+form.onsubmit=async e=>{
+ e.preventDefault();
+ if(sendMessage.disabled)return;
  const field=form.elements.message;
  if(field.value.replace(/\s/g,'').length<5){
-   e.preventDefault();
-   field.setCustomValidity('请写至少 5 个非空白字符。');
-   field.reportValidity();
-   return;
+  field.setCustomValidity('请写至少 5 个非空白字符。');
+  field.reportValidity();
+  return;
  }
- feedbackStatus.textContent='请在新标签页完成验证并查看提交结果。未提交成功时可回来复制留言。';
+ const payload={};
+ for(const [key,value] of new FormData(form)){
+  if(value.trim() || key==='_honey')payload[key]=value.trim();
+ }
+ const controls=[...form.querySelectorAll('input,select,textarea,button')];
+ for(const el of controls)el.disabled=true;
+ sendMessage.textContent='发送中…';
+ showFeedback('正在发送留言…');
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),20000);
+ try{
+  const response=await fetch(form.action,{
+   method:'POST',
+   headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify(payload),
+   signal:controller.signal,
+   redirect:'error'
+  });
+  if(!response.ok || String((await response.json()).success)!=='true'){
+   showFeedback('发送失败，留言已保留，请稍后重试。');
+   return;
+  }
+  form.reset();
+  showFeedback('留言已发送，感谢你的反馈！');
+ }catch{
+  showFeedback(location.protocol==='file:'
+   ? '未能确认发送结果。可复制留言，在网站或本地预览服务中重试。'
+   : '未能确认发送结果，留言已保留。请检查网络后重试。');
+ }finally{
+  clearTimeout(timer);
+  for(const el of controls)el.disabled=false;
+  sendMessage.textContent='发送留言';
+ }
 };
+sendMessage.disabled=false;
 $('#copyMessage').onclick=async()=>{
  const {topic,nickname,contact,message}=form.elements;
  if(!message.value.trim()){message.focus();feedbackStatus.textContent='请先写下留言内容。';return}

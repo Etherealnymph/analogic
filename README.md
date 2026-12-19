@@ -4,7 +4,7 @@
 
 AnalogIC 是一个面向模拟集成电路学习与设计的静态站点。你可以按拓扑查找电路原图，对照 Cadence 仿真报告分析性能，检索相关论文，也可以在浏览器里调整元件参数、观察波形。
 
-从[工程导航](projects.html)按分类查找工程，在[下载中心](downloads.html)获取软件与资料。[Skill 库](skills.html)提供独立阅读页、配套说明、单项下载和[完整合集](skills/analogic-skills.zip)。在网站模式下打开[留言与反馈](index.html#feedback)，可通过 FormSubmit 的验证页提交留言。直接打开本地 HTML 时可以先复制留言。
+从[工程导航](projects.html)按分类查找工程，在[下载中心](downloads.html)获取软件与资料。[Skill 库](skills.html)提供独立阅读页、配套说明、单项下载和[完整合集](skills/analogic-skills.zip)。在网站模式下打开[留言与反馈](index.html#feedback)，发送结果会显示在弹窗内。若本地 HTML 受到浏览器限制，可复制留言后在网站中重试。
 
 ## Razavi-Bench 模拟电路推理跑分榜
 

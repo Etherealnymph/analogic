@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../portal/site.css?v=3">
 <link rel="stylesheet" href="../portal/hub.css">
 <script defer src="../portal/art.js?v=3"></script>
-<script defer src="../portal/home.js?v=3"></script>
+<script defer src="../portal/home.js?v=4"></script>
 
 </head>
 <body id="top">
@@ -117,14 +117,14 @@ SOFTWARE.
 <div role="status" id="notice"></div>
 <dialog id="messageModal" aria-labelledby="msgTitle">
 <div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
-<form id="feedback" method="post" action="https://formsubmit.co/2115487769@qq.com" target="_blank" rel="noopener">
-<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<form id="feedback" method="post" action="https://formsubmit.co/ajax/7fd10ed1b226ce28de8b72ec224c1932">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
 <label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
 <label>联系方式 <small>选填</small><input type="text" maxlength="160" name="contact" autocomplete="off" placeholder="邮箱、微信或 QQ 等"></label>
 <label class="wide">反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
 <label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
 <p class="wide" id="privacy">如需回复，请留下联系方式。填写的信息将通过 FormSubmit 转交站点维护者，不会在页面公开。请勿提交密码或项目机密。</p>
-<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage" disabled>发送留言</button><button type="button" id="copyMessage">复制留言</button></div>
 <p class="wide" id="formStatus" role="status"></p>
 </form>
 </dialog>
