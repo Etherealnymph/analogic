@@ -7,7 +7,7 @@ description: PCB 用户需求。设计或审查 PCB 时使用，涵盖嘉立创 
 
 ## 本地启动
 
-在本机启动嘉立创 EDA（专业版）时，使用桌面快捷方式 `C:\Users\21154\Desktop\嘉立创EDA(专业版).lnk`。
+在本机启动嘉立创 EDA（专业版）时，使用当前用户桌面上的 `嘉立创EDA(专业版).lnk` 快捷方式。用 PowerShell 时可通过 `[Environment]::GetFolderPath('DesktopDirectory')` 获取桌面目录。
 
 ## 板框圆角与四角固定孔
 

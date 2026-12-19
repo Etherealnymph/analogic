@@ -45,10 +45,10 @@
  // Drop private subtrees even when a cached catalog or GitHub tree predates the exclusions.
  const privateEntry=/^(?:202612(?:15-hcxh11|16-(?:ahc[56]|serdes(?:-x)?)|18-ahc7)(?:\.zip(?:\.sha256)?)?|sha256sums\.txt)$/i;
  const simulation=db.dirs.findIndex(([parent,name])=>parent===0&&name.toLowerCase()==='pre-simulation');
- if(simulation>=0){
+ {
    const excluded=new Set();
    db.dirs.forEach(([parent,name],id)=>{
-     if(excluded.has(parent)||(parent===simulation&&privateEntry.test(name)))excluded.add(id);
+     if(excluded.has(parent)||/^(?:\.?private|\.cache)$/i.test(name)||(parent===simulation&&privateEntry.test(name)))excluded.add(id);
    });
    db.files=db.files.filter(([parent,name])=>!excluded.has(parent)&&!(parent===simulation&&privateEntry.test(name)));
    if(excluded.size){

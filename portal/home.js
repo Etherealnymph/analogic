@@ -231,6 +231,9 @@ function directory(isSkill){
  }
  show();
 }
-if(view==='index')$('#cards').innerHTML=['eda','scope','books'].map(id=>projectCard(cards.find(c=>c[0]===id))).join('');
+if(view==='index'){
+ $('#project-count').textContent='('+cards.length+')';
+ $('#cards').innerHTML=['eda','scope','books'].map(id=>projectCard(cards.find(c=>c[0]===id))).join('');
+}
 if(view==='projects'||view==='skills')directory(view==='skills');
 if(view==='related')$("#related-items").innerHTML=others.map(([ic,title,desc,url])=>'<a href="'+webBase+url+'" target="_blank" rel="noreferrer">'+glyph(ic)+'<div>'+title+'<small>'+desc+'</small></div>'+glyph("external")+'</a>').join("");

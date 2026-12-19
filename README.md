@@ -1,10 +1,34 @@
 # AnalogIC · 观澜模拟集成电路
 
-[站点首页](index.html) · [Razavi-Bench 跑分榜](./razavi-bench/index.html) · [电路与系统课堂](./doc/circuits-and-systems-classroom/index.html) · [IC 设计就业行情](./ic-careers/index.html) · [文件索引](./files.html) · [前仿真总报告（PDF）](./pre-simulation/Cadence前仿真总报告.pdf)
+[站点首页](index.html) · [工程导航](projects.html) · [下载中心](downloads.html) · [Skill 库](skills.html) · [文件索引](files.html) · [关联项目](related.html)
 
-AnalogIC 是一个面向模拟集成电路学习与设计的静态站点。你可以按拓扑查找电路原图，对照 Cadence 仿真报告分析性能，检索相关论文，也可以在浏览器里调整元件参数、观察波形。
+AnalogIC 收录 11 个公开工程。可以从[课堂讲义](doc/circuits-and-systems-classroom/index.html#notes)选题，在 [OpenCircuit EDA](opencircuit-eda/index.html) 搭建电路，再对照 [Cadence 前仿真总报告](pre-simulation/Cadence前仿真总报告.pdf)检查性能。
 
-从[工程导航](projects.html)按分类查找工程，在[下载中心](downloads.html)获取软件与资料。[Skill 库](skills.html)提供独立阅读页、配套说明、单项下载和[完整合集](skills/analogic-skills.zip)。在网站模式下打开[留言与反馈](index.html#feedback)，发送结果会显示在弹窗内。若本地 HTML 受到浏览器限制，可复制留言后在网站中重试。
+## 工程导航
+
+| 工程 | 使用方法 |
+| --- | --- |
+| [OpenCircuit EDA](opencircuit-eda/index.html) | 在[原理图编辑器](opencircuit-eda/classic.html)画电路，点“送到工作台”传递文件和网表，再到[电路工作台](opencircuit-eda/workbench.html)运行仿真。 |
+| [CircuitJS 工作台](circuitjs/index.html) | 从 131 个示例中选择电路，操作开关、调整元件参数，观察电压和电流的变化。 |
+| [电路参考库](./circuit-reference/index.html) | 按拓扑、来源、器件数量或网表状态筛选 9,382 条电路，查看中文说明、原文和原理图，也可[只看原站 Verified 电路](./circuit-reference/index.html?verified=1)。 |
+| [Cadence 前仿真](pre-simulation/web.html) | [按名称或用途查找 37 个单元](pre-simulation/web.html#catalog)，查看 689 项分析的[总报告](pre-simulation/Cadence前仿真总报告.pdf)或下载电流基准、全差分运放、LDO、DAC、ADC、PLL 的[分类报告](downloads.html#reports)。 |
+| [Cadence Bridge](cadence-bridge/v2/web.html) | 对比五个工艺角的运放波形，查看 45 组工艺、电压与温度（PVT）条件下的指标，下载 [PVT 数据表](cadence-bridge/v2/data/pvt.csv)。 |
+| [电路与系统课堂](./doc/circuits-and-systems-classroom/index.html) | 阅读电路讲义、公式和仿真图，按主题查找互动实验。 |
+| [模拟 IC 阅读库](reading/index.html) | 按 8 个专题和难度筛选 40 篇论文，从[低压带隙基准导读](reading/guides/P001.html)开始，或下载[全部题录](reading/papers.csv)。16 篇提供外部 PDF 直链，其余可访问出版页或打开本机 PDF。 |
+| [PaperDB 论文库](./PaperDB/index.html) | 按标题、作者、年份或 DOI 检索 7,784 条 JSSC 与 ISSCC 论文题录，跳转至出版页面。 |
+| [第十一届集创赛](ciciec/11ciciecindex.html) | 按 14 个方向筛选赛题和附件，查阅[本科题目合集](ciciec/本科题目合集/目录.html)、[难度与获奖评估](ciciec/11ciciecassessment.html)和选题建议。 |
+| [Razavi-Bench 跑分榜](./razavi-bench/index.html) | 按模型、厂商和分数段查找成绩，对比模拟电路推理得分、满分率与成本。 |
+| [IC 设计就业行情](ic-careers/index.html) | 按日期查看招聘、薪酬、行业展望和读研选组资料。 |
+
+在[工程导航](projects.html)按用途筛选。要查具体文件，在首页按 `/` 或 `Ctrl+K`（macOS 使用 `⌘K`），输入 `全差分运放`，再按文件类型筛选报告或原图。
+
+### 如何比较运放在不同工艺角下的表现
+
+1. 打开 [Cadence Bridge](./cadence-bridge/v2/web.html)，选择「开环增益」，对比不同工艺角下曲线穿过 0 dB 的频率。
+2. 在 [PVT 数据](./cadence-bridge/v2/web.html#results) 中固定电压和温度，比较各工艺角的单位增益带宽与相位裕度。
+3. 对照[运放仿真报告](./cadence-bridge/v2/report/web.html)中的测试方法和指标要求，检查结果是否达标。
+
+Cadence Bridge 展示已完成的仿真数据。需要实时修改电路并重新仿真时，可以使用 CircuitJS 工作台中的示例。
 
 ## Razavi-Bench 模拟电路推理跑分榜
 
@@ -52,36 +76,15 @@ AnalogIC 是一个面向模拟集成电路学习与设计的静态站点。你�
 | [CircuitJS 经典电路](./opencircuit-eda/examples.html) | 交互运行 131 个电路，另有 4 个 ngspice 测试台，可从共射放大器或全加器开始。 |
 | [第十一届集创赛 · CICIEC](./ciciec/11ciciecindex.html) | 按 14 个技术方向浏览赛题与附件，查看[选题推荐](./ciciec/11ciciecrecommend.html)和[命题企业调研](./ciciec/11cicieccompanies.html)。 |
 
+在工作台点“带工程去绘图”可继续修改原理图。直接点击顶部导航只会切换页面。绘图草稿暂存在当前窗口，关闭前请导出需要保留的文件。
+
 网页版和便携版都能使用通用 MOS 模型。需要 RF018 时，在器件表征页点击“载入模型”，选择包含 `rf018.scs` 和 `cor_*.scs` 的授权目录。文件由本机读取，站点和下载包均未附带该工艺库。转换使用确定性工艺角，不运行统计失配、Verilog-A 或 PCF，签核前请用原始工艺环境复核。桌面版和网页版分别保存工程，完整工程导出可能包含导入的模型。
 
 请通过 HTTPS 或本机 HTTP 服务打开网页版和下载页。首页加载时不会预取桌面程序。下载过程中请保持页面打开，校验失败时可以重新下载。没有安装 Node.js 也能使用桌面版。
 
-## 工程导航
-
-| 模块 | 可以做什么 |
-| --- | --- |
-| [电路与系统课堂](./doc/circuits-and-systems-classroom/index.html) | 阅读电路讲义、公式和仿真图，按主题查找互动实验。 |
-| [Razavi-Bench 跑分榜](./razavi-bench/index.html) | 按模型、厂商和分数段查找成绩，对比模拟电路推理得分、满分率与成本。 |
-| [Cadence 前仿真](./pre-simulation/web.html) | 查看电流基准、全差分运放、LDO、DAC、ADC 和 PLL 的原图、测试条件与结果，共 689 项分析。 |
-| [电路参考库](./circuit-reference/) | 按拓扑、来源、器件数量或网表状态筛选，查看中文说明、原文和原理图，也可[只看原站 Verified 电路](./circuit-reference/index.html?verified=1)。 |
-| [PaperDB 论文库](./PaperDB/) | 按标题、作者、年份或 DOI 检索 JSSC 与 ISSCC 论文题录，跳转至出版页面。 |
-| [Cadence Bridge](./cadence-bridge/v2/web.html) | 对比五个工艺角的运放波形，查看 45 组工艺、电压与温度（PVT）条件下的指标。 |
-| [模拟 IC 阅读库](./reading/) | 按专题与难度选择文献，查看先修知识、推荐理由和阅读重点。 |
-| [CircuitJS 工作台](./circuitjs/) | 打开示例电路，操作开关、调整元件参数，观察电压和电流的变化。 |
-
-在首页按 `/` 或 `Ctrl+K`（macOS 使用 `⌘K`）进入文件搜索。试着输入 `全差分运放`，再按文件类型筛选报告或原图。
-
-## 示例：比较运放在不同工艺角下的表现
-
-1. 打开 [Cadence Bridge](./cadence-bridge/v2/web.html)，选择「开环增益」，对比不同工艺角下曲线穿过 0 dB 的频率。
-2. 在 [PVT 数据](./cadence-bridge/v2/web.html#results) 中固定电压和温度，比较各工艺角的单位增益带宽与相位裕度。
-3. 对照[运放仿真报告](./cadence-bridge/v2/report/web.html)中的测试方法和指标要求，检查结果是否达标。
-
-Cadence Bridge 展示已完成的仿真数据。需要实时修改电路并重新仿真时，可以使用 CircuitJS 工作台中的示例。
-
 ## 项目文件放在哪里
 
-从首页或桌面快捷方式进入各项目。课程和工具资料统一放在 `doc/` 下。日常更新只生成公开文件和索引。整站和单个项目的 ZIP 按需打包。
+下表列出完整工程的目录。公开站点只包含其中可分发的网页、数据与下载文件。
 
 | 项目目录 | 主要内容 |
 | --- | --- |
@@ -89,13 +92,15 @@ Cadence Bridge 展示已完成的仿真数据。需要实时修改电路并重�
 | `circuitjs/` | 经典电路网页、`经典电路库/` 原始演示与网表、`desktop/` 独立工作台 |
 | `cadence-bridge/` | `v1/`、`v2/` 工具和报告，`v3-notes/` 脚本与记录 |
 | `PaperDB/` | 论文检索、数据库、`audit/` 核查结果和 `archives/` 原始分卷 |
-| `reading/` | 模拟 CMOS 阅读页与 `library/` 阅读资料 |
-| `ciciec/` | 赛题、附件、选题推荐及企业调研 |
+| `reading/` | `guides/` 中文导读、`papers.csv` 题录、`pdf.html` 阅读页与 `library/` 本机资料 |
+| `ciciec/` | 赛题与附件、本科题目合集、难度评估、选题推荐及企业调研 |
 | `ic-careers/` | IC 设计就业报告、薪酬样本、公司招聘、研究生选组和按期保存的来源 |
 | `razavi-bench/` | 模拟电路推理跑分榜、原站数据读取脚本与指标说明 |
 | `circuit-reference/` | 电路参考库、预览、网表与维护工具 |
 | `pre-simulation/` | 前仿真报告、原图和复现记录 |
-| `portal/` | 首页资源、预览服务、导出和打包工具 |
+| `docs/skill/` | 总导航和通用技能源文件。OpenCircuit 的工作台技能随项目维护在 `opencircuit-eda/skills/`。 |
+| `skills/` | 网站生成的 Skill 阅读页、配套文件和下载包。 |
+| `portal/` | 首页资源、预览服务、导出和打包工具。首页与分区模板位于 `portal/templates/hub/`。 |
 | `deploy-to-github/` | 发布工具与使用说明 |
 | `doc/circuits-and-systems-classroom/` | 上游仓库快照、图表与交互实验源码，新增的中文导航页为 `index.html`，阅读器资源放在 `classroom/` |
 | `doc/tool/` | 本机保留的 `Toolbox/`（ADCToolbox）和 `gmoverid-skill/` 源码及中文 Word 指南，不随课堂网页发布 |
@@ -104,6 +109,14 @@ Cadence Bridge 展示已完成的仿真数据。需要实时修改电路并重�
 ## 站点目录与部署
 
 根目录的 `index.html` 和本 README 是站点入口。公开文件与工程共用同一份路径，原始 Cadence 工程中的本机入口保留为 `index.html`，公开报告和回放使用 `web.html`。在线文件索引读取公开仓库目录，无法连接时使用公开快照。直接打开本地文件索引时可读取本机清单。
+
+### 更新工程导航
+
+工程新增、迁移或功能变化时，先核对工程目录、公开入口和项目说明，再同步 `portal/projects.js`、`portal/templates/hub/index.html` 和根目录 `README.md`。技能的适用范围、调用方式和配套文件统一维护在 `docs/skill/SKILL.md`。
+
+在完整工程根目录运行 `python -B portal/hub.py` 重新生成页面和下载包，再用 `python -B portal/build.py` 刷新本机文件索引。这两步只更新本地文件。
+
+**私有目录不发布。** 公开站点仅使用发布清单中的资源。私有文件夹、受保护的前仿真工程及其压缩包和校验文件、本机工艺库与本机文件索引均不随站点分发。
 
 ### 在 GitHub Pages 上使用
 
@@ -123,4 +136,4 @@ Cadence Bridge 展示已完成的仿真数据。需要实时修改电路并重�
 
 CircuitJS 电路模拟器由 Paul Falstad 开发，Iain Sharp 完成 JavaScript 移植。详见 [CircuitJS 作者与许可说明](./circuitjs/about.html)。引用论文时，请通过题录中的 DOI 核对原始出版信息。
 
-遇到失效链接、题录错误或仿真数据疑问，欢迎在当前仓库的 Issues 中反馈，附上页面地址、复现步骤和相关测试条件。
+遇到失效链接、题录错误或仿真数据疑问，可通过[首页留言](index.html#feedback)或当前仓库的 Issues 反馈，附上页面地址、复现步骤和相关测试条件。

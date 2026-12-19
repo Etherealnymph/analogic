@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-view="reader">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="检查板框与安装孔、供电和手焊封装，以及高速走线、接地和屏蔽。适用于不同打样方式。">
+<title>PCB 通用设计要求 · Skill 库</title>
+<link rel="icon" href="../portal/mark.ico?v=sail" type="image/x-icon">
+<link rel="icon" type="image/png" sizes="192x192" href="../portal/analogic-49007af7-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../portal/analogic-49007af7-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../portal/analogic-49007af7-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../portal/site.css?v=3">
+<link rel="stylesheet" href="../portal/hub.css?v=5">
+<script defer src="../portal/art.js?v=3"></script>
+<script defer src="../portal/home.js?v=5"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar">
+<a class="logo" href="../index.html"><img src="../portal/mark.svg?v=sail" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
+<button id="theme" class="icon-btn" aria-label="切换明暗主题" title="切换明暗主题"><i data-i="moon"></i><i data-i="sun"></i></button>
+<button type="button" class="icon-btn" data-message aria-label="留言与反馈" title="留言与反馈"><i data-i="message"></i></button>
+<a class="to-web" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noreferrer">观澜主站<i data-i="external"></i></a>
+</div></div></header>
+<main id="main"><div class="wrap block reader">
+<div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 电路与 PCB</div>
+<div class="section-head"><div><h1>PCB 通用设计要求</h1><a class="slug" href="pcb-user-requirements.html">pcb-user-requirements</a></div>
+<div class="actions"><a class="primary" download href="pcb-user-requirements.zip"><i data-i="download"></i>下载技能包 ZIP</a></div></div>
+<div class="reading-grid"><aside><h3>本页目录</h3><a href="#part-0">PCB 用户需求</a><a href="#part-1">本地启动</a><a href="#part-2">板框圆角与四角固定孔</a><a href="#part-3">鳄鱼夹供电</a><a href="#part-4">手焊焊盘与元件</a><a href="#part-5">线宽与电源回路</a><a href="#part-6">水平、垂直与 45° 走线</a><a href="#part-7">高速走线与等长</a><a href="#part-8">地孔与屏蔽</a><a href="#part-9">布线完成后复核</a></aside><article class="prose"><h2 id="part-0">PCB 用户需求</h2>
+<h2 id="part-1">本地启动</h2>
+<p>在本机启动嘉立创 EDA（专业版）时，使用当前用户桌面上的 <code>嘉立创EDA(专业版).lnk</code> 快捷方式。用 PowerShell 时可通过 <code>[Environment]::GetFolderPath('DesktopDirectory')</code> 获取桌面目录。</p>
+<h2 id="part-2">板框圆角与四角固定孔</h2>
+<ul>
+<li>板框四角默认做 R3 圆角（半径 3 mm）。每角各设一个圆形固定孔，共四个，默认配 M3 螺丝，成品孔径 Ø3.2 mm。</li>
+<li>按外壳安装柱定位孔心。检查孔边到圆弧和直边的板材余量，并确认垫圈、支柱和螺丝刀有足够空间。若外壳公差或安装图与默认值冲突，标明冲突和实际采用的尺寸。</li>
+<li>固定孔采用非金属化通孔（NPTH），无铜环，不连接任何网络，包括 GND。按板两面螺钉头、垫圈、螺母和支柱的最大接触范围加装配及电气间隙，在所有铜层设置禁铜区，禁止走线、铺铜、焊盘和过孔进入。</li>
+<li>交付前核对钻孔文件和各层 Gerber，确认四孔均未金属化且禁铜区内无铜。若紧固件可能通过机壳或支柱带电，使用绝缘紧固件或绝缘套管配合绝缘垫片隔离。</li>
+</ul>
+<h2 id="part-3">鳄鱼夹供电</h2>
+<ul>
+<li>每个供电电位可用一组单排 1×3 排针作为输入，三个引脚全部接到同一网络。地线回流也可单独用一组。</li>
+<li>不同电位的排针组（包括电源与地）要拉开间距。按实际鳄鱼夹的尺寸和夹入方向预留空间，检查夹口张开、夹紧和取下时的活动范围，确保多只夹子能同时夹稳，裸露金属部分不会碰到相邻夹子或其他电位的引脚。</li>
+</ul>
+<h2 id="part-4">手焊焊盘与元件</h2>
+<p>电阻、电容等两端贴片元件默认在 PCB 上使用 0805 焊盘，实际装配 0603 元件，给烙铁留出操作空间。BOM 按实装规格填写 0603，装配说明注明“0805 焊盘，实装 0603”。</p>
+<p>选封装时对照元件尺寸和焊盘内间距，确认两端电极均能与焊盘充分搭接。若标准 0805 焊盘间距过大，向内延长焊盘并保留外侧手焊空间。</p>
+<h2 id="part-5">线宽与电源回路</h2>
+<p>布线前按网络类别设置线宽、间距和过孔规则。普通低压、小电流手焊板可用下表作为布线起点。表中数值不代表额定载流能力。</p>
+<table>
+<thead>
+<tr>
+<th>网络</th>
+<th>起始线宽</th>
+<th>画板时检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通低速信号</td>
+<td>0.20 mm</td>
+<td>空间充足时避免使用板厂极限线宽、线距</td>
+</tr>
+<tr>
+<td>小电流电源支路</td>
+<td>0.40 mm</td>
+<td>电源线比普通信号线宽，焊盘引出处缩窄段尽量短</td>
+</tr>
+<tr>
+<td>电源入口及主干</td>
+<td>0.80 mm 起或铺铜</td>
+<td>按各支路合计电流核算，检查连接器、热焊盘辐条和过孔处的瓶颈</td>
+</tr>
+<tr>
+<td>地回路</td>
+<td>优先连续地平面</td>
+<td>必须单独走线时，按实际回流电流和压降核算</td>
+</tr>
+<tr>
+<td>控阻信号</td>
+<td>按实际叠层计算</td>
+<td>根据目标阻抗、介质厚度、铜厚和参考层确定线宽及间距</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>核对最大持续电流、脉冲工况、铜厚、内外层、线长、允许温升和往返压降。必要时加宽、铺铜或并联过孔。缺少电流或叠层数据时标明待核实项。</li>
+<li>去耦电容靠近电源脚，缩短电源脚、电容和地之间的回路。开关电源按芯片推荐布局压缩高频电流环路，控制 SW 节点铜皮面积，反馈线避开电感和 SW 节点。</li>
+<li>小信号采样远离大电流回路。分流电阻采用开尔文取样，从电阻两端的指定取样点分别引线，避免将载流铜箔压降计入测量值。</li>
+</ul>
+<h2 id="part-6">水平、垂直与 45° 走线</h2>
+<ul>
+<li>以水平、垂直直线为主，用 45° 斜线过渡。需要转向 90° 时优先用两个 45° 转角或圆弧，避免锐角、无意义的折返和细碎短线。</li>
+<li>相邻信号层之间没有完整参考平面隔开时，尽量一层横走、一层竖走，必须交叉时在不同层正交通过，减少长距离上下重叠。双层板优先保留连续地面，不为追求正交换层切断回流。</li>
+<li>同层相邻线尽量缩短平行段，优先拉大时钟、开关节点与敏感模拟线的间距。先布关键回路和受约束信号，再布普通信号。</li>
+</ul>
+<h2 id="part-7">高速走线与等长</h2>
+<ol>
+<li>按信号边沿、传输距离和器件布局指南识别高速网络。先确认接口拓扑、目标阻抗、最大长度、允许时延差和板厂叠层，再在 EDA 中建立差分对和等长组。</li>
+<li>高速线沿连续参考平面短直布线，避开地缝、开槽、固定孔禁铜区和密集过孔形成的平面缺口。减少换层、长支线和测试点残桩。</li>
+<li>差分对尽量同层并行、保持线宽和对内间距稳定，进出焊盘和换层尽量对称，两线过孔数量及所跨层保持一致。检查弯角和扇出段引入的偏差。</li>
+<li>只对有时序要求的网络做匹配。先检查差分对内偏差，再按接口要求核对各数据组与对应时钟或选通信号的时延。独立收发对、无关信号不强制等长。</li>
+<li>根据允许时延差和各层传播速度确定长度容差，计入换层过孔及规范要求的封装延迟。优先调整路径，再在偏差产生处附近给较短线补偿，蛇形段之间留足间距，避免密集回折造成自耦合。</li>
+</ol>
+<h2 id="part-8">地孔与屏蔽</h2>
+<ul>
+<li>去耦电容地端就近打地孔。高速信号在两个同网地参考层之间换层时，在信号过孔旁放回流地孔，差分对尽量对称布置。参考层电位不同时优先调整走线层，禁止用地孔直接短接不同网络。</li>
+<li>在连接器地脚附近、上下层地铜连接处及需要屏蔽的区域边缘布置接地缝合过孔。按干扰频段、叠层和器件指南确定孔距，检查过孔避空是否割裂其他平面。</li>
+<li>先把时钟、开关电源等干扰源与高阻输入、基准和微弱信号分开。需要屏蔽时，用多点接地的护线或地铜配合地孔围栏，清除悬空铜岛。靠近控阻线增加地铜后重新核算阻抗。</li>
+<li>高阻节点先评估漏电和寄生电容，按器件手册决定是否使用驱动护环。地孔、屏蔽铜及护线均须避开四角固定孔禁铜区和电气隔离带。</li>
+</ul>
+<h2 id="part-9">布线完成后复核</h2>
+<p>重新铺铜并运行 DRC，检查未布线网络、线宽线距及禁铜区。逐层查看关键线下方的回流路径、最窄供电段和换层地孔。对受约束网络记录目标值、实际长度或时延差、阻抗计算依据和超差项。区分设计计算与实测结果。</p>
+<p>可查阅 TI 的<a href="https://www.ti.com/lit/an/spraar7j/spraar7j.pdf" rel="noreferrer">高速接口布局指南</a>和<a href="https://www.ti.com/lit/an/snva054c/snva054c.pdf" rel="noreferrer">开关电源 PCB 布局指南</a>，以及 ADI 的<a href="https://www.analog.com/en/resources/technical-articles/avoid-pclayout-gotchas-in-ismrf-products.html" rel="noreferrer">射频布局与接地屏蔽注意事项</a>。</p>
+</article></div></div></main>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg?v=sail" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<div role="status" id="notice"></div>
+<dialog id="messageModal" aria-labelledby="msgTitle">
+<div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
+<form id="feedback" method="post" action="https://formsubmit.co/ajax/7fd10ed1b226ce28de8b72ec224c1932">
+<input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
+<label>联系方式 <small>选填</small><input type="text" maxlength="160" name="contact" autocomplete="off" placeholder="邮箱、微信或 QQ 等"></label>
+<label class="wide">反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
+<p class="wide" id="privacy">如需回复，请留下联系方式。填写的信息将通过 FormSubmit 转交站点维护者，不会在页面公开。请勿提交密码或项目机密。</p>
+<div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage" disabled>发送留言</button><button type="button" id="copyMessage">复制留言</button></div>
+<p class="wide" id="formStatus" role="status"></p>
+</form>
+</dialog>
+</body></html>

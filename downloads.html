@@ -13,9 +13,9 @@
 <link rel="manifest" href="site.webmanifest">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
 <link rel="stylesheet" href="portal/site.css?v=3">
-<link rel="stylesheet" href="portal/hub.css">
+<link rel="stylesheet" href="portal/hub.css?v=5">
 <script defer src="portal/art.js?v=3"></script>
-<script defer src="portal/home.js?v=4"></script>
+<script defer src="portal/home.js?v=5"></script>
 
 </head>
 <body id="top">
@@ -34,7 +34,7 @@
 <div class="section-head"><h1>下载中心</h1><a class="more" href="files.html">文件索引 <i data-i="chevron"></i></a></div>
 <div class="skill-banner">
 <div><div class="eyebrow">ANALOG IC / SKILLS</div><h2>Skill 库</h2><p>按用途查找技能，在线阅读使用说明和配套文档，也可以下载单个技能包。</p></div>
-<div class="actions"><a class="primary" href="skills.html">查看 41 个 Skill <i data-i="chevron"></i></a><a href="skills/analogic-skills.zip" download><i data-i="download"></i> 下载合集</a></div>
+<div class="actions"><a class="primary" href="skills.html">查看 42 个 Skill <i data-i="chevron"></i></a><a href="skills/analogic-skills.zip" download><i data-i="download"></i> 下载合集</a></div>
 </div>
 <div class="section-head"><h2><i data-i="download"></i>软件与资料</h2></div>
 <div class="downloads">
@@ -44,7 +44,7 @@
 <div class="actions"><a class="primary" href="opencircuit-eda/download.html">前往下载页 <i data-i="chevron"></i></a></div>
 </div>
 <div>
-<h3><i data-i="report"></i>仿真报告 · PDF</h3>
+<h3 id="reports"><i data-i="report"></i>仿真报告 · PDF</h3>
 <a download href="pre-simulation/Cadence前仿真总报告.pdf">Cadence 前仿真总报告 <i data-i="download"></i></a>
 <div class="report-links">
 <a download href="pre-simulation/01_电流基准/01_电流基准_仿真报告.pdf">电流基准</a>
@@ -64,7 +64,8 @@
 </div>
 </div>
 </section>
-</div></main>
+</div>
+</main>
 <footer><div class="wrap"><a class="logo" href="index.html"><img src="portal/mark.svg?v=sail" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
 <div role="status" id="notice"></div>
 <dialog id="messageModal" aria-labelledby="msgTitle">

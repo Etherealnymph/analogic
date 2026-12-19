@@ -13,10 +13,10 @@
 <link rel="manifest" href="site.webmanifest">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
 <link rel="stylesheet" href="portal/site.css?v=3">
-<link rel="stylesheet" href="portal/hub.css">
+<link rel="stylesheet" href="portal/hub.css?v=5">
 <script defer src="portal/art.js?v=3"></script>
-<script defer src="portal/projects.js?v=3"></script>
-<script defer src="portal/home.js?v=4"></script>
+<script defer src="portal/projects.js?v=5"></script>
+<script defer src="portal/home.js?v=5"></script>
 
 </head>
 <body id="top">
@@ -35,7 +35,7 @@
 <div class="copy">
 <div class="eyebrow"><span></span> GUANLAN <b>/</b> ANALOG IC LAB</div>
 <h1 id="title">模拟集成电路<span class="seal" aria-hidden="true">观澜</span></h1>
-<p>运行仿真，查找原理图与论文，进入<a href="doc/circuits-and-systems-classroom/index.html">电路与系统课堂</a>，查看<a href="razavi-bench/index.html">AI 跑分榜</a>、赛题和<a href="ic-careers/index.html">就业行情</a>。</p>
+<p>读<a href="doc/circuits-and-systems-classroom/index.html">课堂讲义</a>，查<a href="circuit-reference/index.html">电路拓扑</a>，动手搭电路、看波形。<br>查看<a href="razavi-bench/index.html">AI 跑分榜</a>、<a href="ciciec/11ciciecindex.html">集创赛题</a>和<a href="ic-careers/index.html">就业行情</a>。</p>
 <div class="actions"><a class="primary" href="projects.html">浏览工程 <i data-i="chevron"></i></a><a href="downloads.html"><i data-i="download"></i> 下载中心</a></div>
 <div class="runtime" id="runtime" title="起点为北京时间 2026 年 12 月 14 日 00:00"><i data-i="pulse"></i><span id="elapsed-label">运行时间</span><time id="elapsed" role="timer"></time><small>北京时间</small></div>
 </div>
@@ -43,14 +43,20 @@
 </div>
 </section>
 <section class="wrap block" aria-labelledby="picks">
-<div class="section-head"><h2 id="picks"><i data-i="grid"></i>常用工程</h2><a class="more" href="projects.html">全部工程 <i data-i="chevron"></i></a></div>
+<div class="section-head"><h2 id="picks"><i data-i="grid"></i>常用工程</h2><a class="more" href="projects.html">全部工程 <span id="project-count"></span><i data-i="chevron"></i></a></div>
 <div class="cards" id="cards"><a href="opencircuit-eda/index.html">OpenCircuit EDA</a><a href="pre-simulation/web.html">Cadence 前仿真</a><a href="reading/index.html">模拟 IC 阅读库</a></div>
+<div class="project-links">
+<a href="circuitjs/index.html"><b>CircuitJS 工作台</b><span>调元件，看波形</span></a>
+<a href="cadence-bridge/v2/web.html"><b>Cadence Bridge</b><span>对比运放 PVT 指标</span></a>
+<a href="PaperDB/index.html"><b>PaperDB 论文库</b><span>检索 JSSC 与 ISSCC 题录</span></a>
+</div>
 <div class="quicklinks">
-<a href="skills.html"><i data-i="code"></i><b>Skill 库</b><span>在线阅读与下载</span><i data-i="chevron"></i></a>
+<a href="skills.html"><i data-i="code"></i><b>Skill 库</b><span>按用途查找与下载</span><i data-i="chevron"></i></a>
 <a href="files.html"><i data-i="folder"></i><b>文件索引</b><span>按目录查找资料</span><i data-i="chevron"></i></a>
 <button type="button" data-message><i data-i="message"></i><b>留言与反馈</b><span>报告问题或提出建议</span><i data-i="chevron"></i></button>
 </div>
-</section></main>
+</section>
+</main>
 <footer><div class="wrap"><a class="logo" href="index.html"><img src="portal/mark.svg?v=sail" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
 <div role="status" id="notice"></div>
 <dialog id="messageModal" aria-labelledby="msgTitle">

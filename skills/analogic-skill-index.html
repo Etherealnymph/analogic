@@ -13,9 +13,9 @@
 <link rel="manifest" href="../site.webmanifest">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
 <link rel="stylesheet" href="../portal/site.css?v=3">
-<link rel="stylesheet" href="../portal/hub.css">
+<link rel="stylesheet" href="../portal/hub.css?v=5">
 <script defer src="../portal/art.js?v=3"></script>
-<script defer src="../portal/home.js?v=4"></script>
+<script defer src="../portal/home.js?v=5"></script>
 
 </head>
 <body id="top">
@@ -33,9 +33,42 @@
 <div class="crumb"><a href="../downloads.html">下载中心</a> / <a href="../skills.html">Skill 库</a> / 技能导航</div>
 <div class="section-head"><div><h1>技能导航</h1><a class="slug" href="analogic-skill-index.html">analogic-skill-index</a></div>
 <div class="actions"><a class="primary" download href="analogic-skills.zip"><i data-i="download"></i>下载合集 ZIP</a></div></div>
-<div class="reading-grid"><aside><h3>本页目录</h3><a href="#part-0">AnalogIC 技能导航</a><a href="#part-1">按目录找</a><a href="#part-2">土豆姐技能</a><a href="#part-3">Matt Pocock 技能</a></aside><article class="prose"><h2 id="part-0">AnalogIC 技能导航</h2>
-<p>依据用户的目标和交付物，从下表选入口。路径相对本文件解析。入口技能已在当前会话注册时，可以用它的完整技能名调用；也可以直接读取对应的本地 SKILL.md 及它实际引用的配套文件。按任务需要组合入口。搭建测试台或检查实际工程时，优先使用相应的专业技能。若某项工作依赖当前环境提供不了的工具、连接或权限，说明具体缺项并继续能完成的部分。</p>
-<h2 id="part-1">按目录找</h2>
+<div class="reading-grid"><aside><h3>本页目录</h3><a href="#part-0">AnalogIC 技能导航</a><a href="#part-1">电路与 PCB</a><a href="#part-2">检索、文档与交付</a><a href="#part-3">土豆姐技能</a><a href="#part-4">Matt Pocock 技能</a></aside><article class="prose"><h2 id="part-0">AnalogIC 技能导航</h2>
+<p>先确认要操作的对象和交付物，再从下表打开对应的 <code>SKILL.md</code>。用户点名的技能优先。需要组合时，只选分工互补的技能。配套文件的相对路径以引用它的文档为准。</p>
+<h2 id="part-1">电路与 PCB</h2>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>选择依据</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>芯片设计与仿真</td>
+<td>在 Virtuoso 或 Spectre 中处理 Library、CellView、测试台、网表、PVT 或 Calibre 物理验证。</td>
+<td><a href="cadence-analog-ic.html">cadence-analog-ic</a></td>
+</tr>
+<tr>
+<td>网页电路调试</td>
+<td>在已打开的 OpenCircuit EDA 工作台中定位实例、调试电路、运行 ngspice 或导出波形。</td>
+<td><a href="opencircuit-workbench.html">opencircuit-workbench</a></td>
+</tr>
+<tr>
+<td>通用 PCB 设计与审查</td>
+<td>启动嘉立创 EDA 专业版，或检查 R3 圆角、M3 绝缘固定孔与禁铜区、鳄鱼夹供电、手焊焊盘、线宽与回流、高速等长、地孔和屏蔽。</td>
+<td><a href="pcb-user-requirements.html">pcb-user-requirements</a></td>
+</tr>
+<tr>
+<td>嘉立创免费打样</td>
+<td>刚性板确定走免费打样时，追加检查原理图连接、板框尺寸、层数、阻焊、ERC/DRC、Gerber 与钻孔文件，并核对当期券种。</td>
+<td><a href="jlcpcb-free-pcb.html">jlcpcb-free-pcb</a></td>
+</tr>
+</tbody>
+</table>
+<p>用户只说“检查 DRC”时，先根据工程文件区分芯片版图和 PCB。芯片版图选 <code>cadence-analog-ic</code>。PCB 先按通用要求审查，以用户的安装图和电气条件为准。仅指定嘉立创 EDA 时，按通用要求处理。明确要免费打样时，再叠加 <code>jlcpcb-free-pcb</code>。</p>
+<h2 id="part-2">检索、文档与交付</h2>
 <table>
 <thead>
 <tr>
@@ -49,16 +82,6 @@
 <td><code>find-skill/</code></td>
 <td>不记得技能名或希望自动选取技能时，根据任务检索个人技能库。</td>
 <td><a href="find-skill.html">find-skill</a></td>
-</tr>
-<tr>
-<td><code>cadence-analog-ic/</code></td>
-<td>模拟 IC 拓扑与工艺适配、Cadence 测试台、Spectre 前仿真、Calibre 结果或工程交付。</td>
-<td><a href="cadence-analog-ic.html">cadence-analog-ic</a></td>
-</tr>
-<tr>
-<td><code>jlcpcb-free-pcb/</code></td>
-<td>嘉立创 EDA 原理图、刚性 PCB 板框与层数、布局布线、ERC/DRC 或免费打样前预检。</td>
-<td><a href="jlcpcb-free-pcb.html">jlcpcb-free-pcb</a></td>
 </tr>
 <tr>
 <td><code>write-docs/</code></td>
@@ -77,17 +100,17 @@
 </tr>
 <tr>
 <td><code>output-briefly/</code></td>
-<td>精简交付，只保留源码和必要目录结构，额外文件按用户要求添加。</td>
+<td>用户只要源码和必要目录结构时选用。额外文件按明确要求添加，跳过完整归档流程。</td>
 <td><a href="output-briefly.html">output-briefly</a></td>
 </tr>
 <tr>
 <td><code>output/</code></td>
-<td>归档各类工程，记录关键技术、改动和性能变化，编写复现与验收文档。专业技能已规定交付文件时，沿用其文件名和路径。</td>
+<td>用户需要工程归档、版本交接或验收材料时选用。记录改动、性能变化、复现步骤和验证证据，沿用专业技能指定的文件名和路径。</td>
 <td><a href="output.html">output</a></td>
 </tr>
 <tr>
 <td><code>icon_palette/</code></td>
-<td>制作渐变图标。仅对软件开发提示词规范应用命名、字体与窗口大小、三种主题和按需启用的中英双语。</td>
+<td>制作或检查桌面图标时读规范第 1 至 6 节。开发软件界面或编写相关提示词时，另读第 7 节，核对应用命名、Etherealnymph 署名、设置页作者按钮、字号、窗口、主题与语言。</td>
 <td><a href="icon-palette.html">icon-palette</a> · <a href="icon-palette--icon_palette.md.html">图标与软件界面规范</a></td>
 </tr>
 <tr>
@@ -102,12 +125,7 @@
 </tr>
 </tbody>
 </table>
-<h3>两项专业技能的分工</h3>
-<ul>
-<li>模拟 IC 的 Library、CellView、网表、PVT 和 Calibre 物理验证，使用 <a href="cadence-analog-ic.html">cadence-analog-ic</a>。它还规定新旧工程隔离、仿真输出位置和交付文档。</li>
-<li>电路板原理图与板级布局、打样工艺和 Gerber，使用 <a href="jlcpcb-free-pcb.html">jlcpcb-free-pcb</a>。同样叫 DRC 时，根据对象是芯片版图还是 PCB 选择入口。</li>
-</ul>
-<h2 id="part-2">土豆姐技能</h2>
+<h2 id="part-3">土豆姐技能</h2>
 <table>
 <thead>
 <tr>
@@ -131,7 +149,7 @@
 </tbody>
 </table>
 <p>复述现有需求选 <code>in-your-own-words</code>。需要逐轮确认取舍时选 Matt 的 <code>grill-me</code> 或 <code>grill-with-docs</code>。</p>
-<h2 id="part-3">Matt Pocock 技能</h2>
+<h2 id="part-4">Matt Pocock 技能</h2>
 <p>插件调用名使用 <code>mattpocock-skills:&lt;技能名&gt;</code>。读取本地归档时，从对应子目录的 SKILL.md 开始，按需读取同目录的模板和参考文件。</p>
 <h3>engineering</h3>
 <table>

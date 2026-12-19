@@ -14,6 +14,12 @@ main{flex:1}
 .quicklinks .glyph:last-child{margin-left:auto;width:15px}
 .quicklinks span,.skill-banner p,.skill-row p,.crumb{color:var(--faint);font-size:14px}
 .quicklinks b{font-size:16px}
+.project-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:13px;margin-top:18px;font-size:14px}
+.project-links a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:15px 21px;color:var(--link)}
+.project-links a:hover b{text-decoration:underline;text-underline-offset:3px}
+.project-links span{color:var(--faint);font-size:13px}
+@media(max-width:990px){.project-links a{display:grid}}
+@media(max-width:710px){.project-links{grid-template-columns:1fr}.project-links a{display:flex;justify-content:space-between;padding:12px}.project-links a+a{border-top:1px solid var(--edge)}}
 .block h1{font-family:inherit;font-size:clamp(25px,2.5vw,34px);letter-spacing:0;line-height:1.35;margin:0}
 .skill-banner{padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(115deg,var(--soft),var(--card));border:1px solid var(--edge);border-radius:17px;margin:26px 0 36px}
 .skill-banner h2{margin:8px 0 3px}

@@ -1,33 +1,36 @@
 ---
 name: analogic-skill-index
-description: 为 AnalogIC 的 docs/skill 目录导航。按任务定位通用工程交付与验收、图标配色、模拟 IC 与 Cadence 仿真、嘉立创 PCB、文档与电子科大本科论文排版、大白话解释、土豆姐需求澄清或 Matt Pocock 工程流程的技能及配套文件。
+description: 按任务查找 AnalogIC 技能和配套文档，区分芯片仿真与网页调试、PCB 通用要求与免费打样预检、源码交付与完整归档，也可查找软件开发、写作和沟通技能。
 ---
 
 # AnalogIC 技能导航
 
-依据用户的目标和交付物，从下表选入口。路径相对本文件解析。入口技能已在当前会话注册时，可以用它的完整技能名调用；也可以直接读取对应的本地 SKILL.md 及它实际引用的配套文件。按任务需要组合入口。搭建测试台或检查实际工程时，优先使用相应的专业技能。若某项工作依赖当前环境提供不了的工具、连接或权限，说明具体缺项并继续能完成的部分。
+先确认要操作的对象和交付物，再从下表打开对应的 `SKILL.md`。用户点名的技能优先。需要组合时，只选分工互补的技能。配套文件的相对路径以引用它的文档为准。
 
-## 按目录找
+## 电路与 PCB
+
+| 任务 | 选择依据 | 入口 |
+| --- | --- | --- |
+| 芯片设计与仿真 | 在 Virtuoso 或 Spectre 中处理 Library、CellView、测试台、网表、PVT 或 Calibre 物理验证。 | [cadence-analog-ic](cadence-analog-ic/SKILL.md) |
+| 网页电路调试 | 在已打开的 OpenCircuit EDA 工作台中定位实例、调试电路、运行 ngspice 或导出波形。 | [opencircuit-workbench](../../opencircuit-eda/skills/opencircuit-workbench/SKILL.md) |
+| 通用 PCB 设计与审查 | 启动嘉立创 EDA 专业版，或检查 R3 圆角、M3 绝缘固定孔与禁铜区、鳄鱼夹供电、手焊焊盘、线宽与回流、高速等长、地孔和屏蔽。 | [pcb-user-requirements](pcb-user-requirements/SKILL.md) |
+| 嘉立创免费打样 | 刚性板确定走免费打样时，追加检查原理图连接、板框尺寸、层数、阻焊、ERC/DRC、Gerber 与钻孔文件，并核对当期券种。 | [jlcpcb-free-pcb](jlcpcb-free-pcb/SKILL.md) |
+
+用户只说“检查 DRC”时，先根据工程文件区分芯片版图和 PCB。芯片版图选 `cadence-analog-ic`。PCB 先按通用要求审查，以用户的安装图和电气条件为准。仅指定嘉立创 EDA 时，按通用要求处理。明确要免费打样时，再叠加 `jlcpcb-free-pcb`。
+
+## 检索、文档与交付
 
 | 目录 | 什么时候去这里 | 技能入口 |
 | --- | --- | --- |
 | `find-skill/` | 不记得技能名或希望自动选取技能时，根据任务检索个人技能库。 | [find-skill](find-skill/SKILL.md) |
-| `cadence-analog-ic/` | 模拟 IC 拓扑与工艺适配、Cadence 测试台、Spectre 前仿真、Calibre 结果或工程交付。 | [cadence-analog-ic](cadence-analog-ic/SKILL.md) |
-| `pcb-user-requirements/` | PCB 用户需求，涵盖本地启动、R3 圆角、M3 固定孔、鳄鱼夹供电、手焊封装、线宽、高速与等长布线、地孔及屏蔽，适用于各种打样方式。 | [pcb-user-requirements](pcb-user-requirements/SKILL.md) |
-| `jlcpcb-free-pcb/` | 嘉立创免费打样的刚性 PCB 设计与预检。 | [jlcpcb-free-pcb](jlcpcb-free-pcb/SKILL.md) |
 | `write-docs/` | 撰写、润色和排版中文文档或技术报告。写电子科大本科论文时，查封面、字体、图表、公式、引用与参考文献规范。 | [write-docs](write-docs/SKILL.md) · [本科论文排版规范](write-docs/references/uestc-undergraduate-thesis.md) |
 | `explain-clearly/` | 为零基础读者回答和解释问题。用大白话、生活比喻和具体例子讲清原理或操作步骤。 | [清晰化（explain-clearly）](explain-clearly/SKILL.md) |
 | `path/` | 统一使用相对路径，确定引用基准，检查文件、图片和工程链接。 | [path](path/SKILL.md) |
-| `output-briefly/` | 精简交付，只保留源码和必要目录结构，额外文件按用户要求添加。 | [output-briefly](output-briefly/SKILL.md) |
-| `output/` | 归档各类工程，记录关键技术、改动和性能变化，编写复现与验收文档。专业技能已规定交付文件时，沿用其文件名和路径。 | [output](output/SKILL.md) |
-| `icon_palette/` | 制作渐变图标。仅对软件开发提示词规范应用命名、字体与窗口大小、三种主题和按需启用的中英双语。 | [icon-palette](icon_palette/SKILL.md) · [图标与软件界面规范](icon_palette/icon_palette.md) |
+| `output-briefly/` | 用户只要源码和必要目录结构时选用。额外文件按明确要求添加，跳过完整归档流程。 | [output-briefly](output-briefly/SKILL.md) |
+| `output/` | 用户需要工程归档、版本交接或验收材料时选用。记录改动、性能变化、复现步骤和验证证据，沿用专业技能指定的文件名和路径。 | [output](output/SKILL.md) |
+| `icon_palette/` | 制作或检查桌面图标时读规范第 1 至 6 节。开发软件界面或编写相关提示词时，另读第 7 节，核对应用命名、Etherealnymph 署名、设置页作者按钮、字号、窗口、主题与语言。 | [icon-palette](icon_palette/SKILL.md) · [图标与软件界面规范](icon_palette/icon_palette.md) |
 | `poteto/` | 复述需求、把模糊描述说准确，或把一项任务的论证和验收做深。 | 见「土豆姐技能」 |
 | `matt-pocock/skills/` | 需求访谈、规格、任务拆分、实现、测试、调试、审查、交接。 | 见「Matt Pocock 技能」 |
-
-### 两项专业技能的分工
-
-- 模拟 IC 的 Library、CellView、网表、PVT 和 Calibre 物理验证，使用 [cadence-analog-ic](cadence-analog-ic/SKILL.md)。它还规定新旧工程隔离、仿真输出位置和交付文档。
-- 设计或审查电路板时先看 [PCB 用户需求](pcb-user-requirements/SKILL.md)。涉及嘉立创免费打样时，再用 [jlcpcb-free-pcb](jlcpcb-free-pcb/SKILL.md)。同样叫 DRC 时，根据对象是芯片版图还是 PCB 选择入口。
 
 ## 土豆姐技能
 
