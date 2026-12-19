@@ -6,7 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="在已打开的 OpenCircuit EDA 3 工作台中，使用页面内 API 调试电路，加载工程、定位实例及 PDK 模型、运行 ngspice、读取波形并导出图层或工程。">
 <title>OpenCircuit 工作台 · Skill 库</title>
-<link rel="icon" href="../portal/mark.svg" type="image/svg+xml">
+<link rel="icon" href="../portal/mark.ico?v=sail" type="image/x-icon">
+<link rel="icon" href="../portal/ic-sail.png" type="image/png" sizes="64x64">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("analogic:theme")||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
 <link rel="stylesheet" href="../portal/site.css?v=3">
 <link rel="stylesheet" href="../portal/hub.css">
@@ -17,7 +18,7 @@
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap bar">
-<a class="logo" href="../index.html"><img src="../portal/mark.svg" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
+<a class="logo" href="../index.html"><img src="../portal/mark.svg?v=sail" width="42" height="42" alt=""><b>Analog<span>IC</span></b></a>
 <nav aria-label="主导航"><a href="../index.html">首页</a><a href="../projects.html">工程导航</a><a href="../downloads.html" class="active" aria-current="page">下载中心</a><a href="../files.html">文件索引</a><a href="../related.html">关联项目</a></nav>
 <div class="tools">
 <button id="find" aria-label="搜索全部文件" title="搜索全部文件（按 /）"><i data-i="search"></i><span>搜索文件</span><kbd>/</kbd></button>
@@ -81,16 +82,17 @@ return {volts: output.values[0], amps: current.values[0], engine: result.engine}
 <h2 id="part-3">导出</h2>
 <p>await eda.exportArtifact(format) 返回 {name,blob}，由调用者决定是否写入文件。在浏览器与宿主边界传输时，可用 blob.text() 读取文本或用 blob.arrayBuffer() 读取二进制。project 导出工程 JSON，native 导出入口原文，spice 导出展开工艺库并保留当前分析卡的 SPICE 网表，bom 导出本层物料表，svg、png 导出当前层，all-png 导出逐层 PNG 的 ZIP，pdf 导出逐层矢量 PDF，kicad 和 kicad-xml 导出当前层的 KiCad 原理图和网表，csv 导出仿真数据。交付前核对文件名、Blob 大小与预期页数或图层数。</p>
 </article></div></div></main>
-<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
+<footer><div class="wrap"><a class="logo" href="../index.html"><img src="../portal/mark.svg?v=sail" alt="" width="28" height="28">AnalogIC</a><span>观澜的模拟集成电路工程</span><button data-message>留言与反馈</button><a href="#top">回到顶部 ↑</a></div></footer>
 <div role="status" id="notice"></div>
 <dialog id="messageModal" aria-labelledby="msgTitle">
 <div class="dialog-top"><h2 id="msgTitle"><i data-i="message"></i>留言与反馈</h2><button type="button" class="icon-btn" aria-label="关闭留言" id="closeMessage"><i data-i="x"></i></button></div>
 <form id="feedback" method="post" action="https://formsubmit.co/7fd10ed1b226ce28de8b72ec224c1932" target="_blank" rel="noopener">
 <input type="hidden" name="_subject" value="AnalogIC · 留言与反馈"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
 <label>称呼 <small>选填</small><input maxlength="40" name="nickname" autocomplete="off" placeholder="怎么称呼你"></label>
-<label>反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
+<label>联系方式 <small>选填</small><input type="text" maxlength="160" name="contact" autocomplete="off" placeholder="邮箱、微信或 QQ 等"></label>
+<label class="wide">反馈类型<select name="topic"><option>功能建议</option><option>使用问题</option><option>资料纠错</option><option>其他留言</option></select></label>
 <label class="wide">留言内容<textarea required minlength="5" maxlength="2000" name="message" rows="5" placeholder="请描述遇到的问题或建议，至少 5 个字"></textarea></label>
-<p class="wide" id="privacy">留言由 FormSubmit 转交站点维护者。请勿填写个人信息、凭据或项目机密。</p>
+<p class="wide" id="privacy">如需回复，请留下联系方式。填写的信息将通过 FormSubmit 转交站点维护者，不会在页面公开。请勿提交密码或项目机密。</p>
 <div class="wide guide-actions"><button type="submit" class="primary" id="sendMessage">发送留言 <i data-i="external"></i></button><button type="button" id="copyMessage">复制留言</button></div>
 <p class="wide" id="formStatus" role="status"></p>
 </form>

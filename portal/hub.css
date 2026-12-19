@@ -131,5 +131,6 @@ main{flex:1}
  .bar .to-web{font-size:12px}
  .bar .logo{font-size:18px;gap:5px}
  #messageModal{padding:18px}
+ #feedback{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:410px){.bar .to-web .glyph{display:none}.bar .to-web{padding-left:6px}.tools .icon-btn{width:31px}.bar .logo img{width:29px;height:29px}}

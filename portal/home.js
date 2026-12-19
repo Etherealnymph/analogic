@@ -69,7 +69,7 @@ if(offline){
  link.className='primary';
  link.textContent='打开在线留言 ↗';
  $('#sendMessage').replaceWith(link);
- $('#privacy').textContent='本地文件无法直接发送。请复制留言后粘贴到在线页面，或运行“启动网站.bat”后填写。';
+ $('#privacy').textContent='本地文件无法直接发送。复制留言会包含你填写的称呼和联系方式，请粘贴到在线留言页面后提交。';
 }
 function openFeedback(){
  if(!dialog.open)dialog.showModal();
@@ -101,9 +101,14 @@ form.onsubmit=e=>{
  feedbackStatus.textContent='请在新标签页完成验证并查看提交结果。未提交成功时可回来复制留言。';
 };
 $('#copyMessage').onclick=async()=>{
- const {topic,nickname,message}=form.elements;
+ const {topic,nickname,contact,message}=form.elements;
  if(!message.value.trim()){message.focus();feedbackStatus.textContent='请先写下留言内容。';return}
- const text=[topic.value,nickname.value.trim(),message.value.trim()].filter(Boolean).join('\n');
+ const text=[
+  topic.value,
+  nickname.value.trim() && '称呼：'+nickname.value.trim(),
+  contact?.value.trim() && '联系方式：'+contact.value.trim(),
+  message.value.trim()
+ ].filter(Boolean).join('\n');
  try{await navigator.clipboard.writeText(text);feedbackStatus.textContent='留言已复制，尚未发送。'}
  catch{message.select();feedbackStatus.textContent='已选中正文，请手动复制。'}
 };
