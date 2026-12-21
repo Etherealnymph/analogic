@@ -448,6 +448,11 @@
   /* 3. 原理图画布区域 */
   #pane-canvas { flex: 1; min-width: 300px; background: #ffffff; }
   #canvas-body { position: relative; flex: 1; overflow: hidden; background: #ffffff; }
+  #workspace-main.canvas-focus > :not(#pane-canvas) { display: none; }
+  #canvas-focus { color: var(--accent); }
+  #canvas-focus[aria-pressed="false"] .restore, #canvas-focus[aria-pressed="true"] .expand { display:none; }
+  #schematic-svg path.net-hover { stroke: #cc5400; stroke-width: 3.6; }
+  #schematic-svg .net-hover text { fill: #b34500; }
   #schematic-svg { width: 100%; height: 100%; display: block; }
 
   /* 面包屑层级导航条 */
@@ -1267,7 +1272,7 @@
     #status-bar { font-size: 10px; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/classic-X7iNN_Bw.js"></script>
+  <script type="module" crossorigin src="./assets/classic-CTI3GPy8.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/navigation-wpfLPBye.js">
   <link rel="modulepreload" crossorigin href="./assets/bench-measure-vQ9MOM7A.js">
   <link rel="stylesheet" crossorigin href="./assets/navigation-D8nE0v2s.css">
@@ -1389,6 +1394,13 @@ if (location.protocol==='file:') document.addEventListener('DOMContentLoaded',()
           <div class="menu-item" onclick="toggleLayer('dcOp', event)"><span><i class="check-col" id="chk-dcOp"> </i><span data-i18n="l_dc_op">静态工作点标注 (DC OP)</span></span></div>
           <div class="menu-sep"></div>
           <div class="menu-item" onclick="toggleFloatingIsland(event)"><span><i class="check-col" id="chk-floatingIsland">✓</i><span data-i18n="l_island">悬浮移动岛</span></span></div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <span data-i18n="menu_power">电源显示 ▸</span>
+        <div class="menu-sub">
+          <div class="menu-item" onclick="setPowerMode('dots')"><span><i class="check-col" id="chk-power-dots">✓</i><span data-i18n="power_dots">圆点与图例</span></span></div>
+          <div class="menu-item" onclick="setPowerMode('rails')"><span><i class="check-col" id="chk-power-rails"> </i><span data-i18n="power_rails">电源母线与接地符号</span></span></div>
         </div>
       </div>
       <div class="menu-item">
@@ -1650,6 +1662,10 @@ if (location.protocol==='file:') document.addEventListener('DOMContentLoaded',()
     <div class="pane-header-full">
       <span data-i18n="pane_canvas">📐 原理图视图</span>
       <div class="pane-actions">
+        <button class="icon-btn" id="canvas-focus" aria-pressed="false">
+          <span class="expand" data-i18n="canvas_expand">放大画布</span>
+          <span class="restore" data-i18n="canvas_restore">恢复分栏</span>
+        </button>
         <button class="icon-btn" data-i18n-title="tip_move_left" title="左移区域" onclick="movePane('canvas', -1)">◀</button>
         <button class="icon-btn" data-i18n-title="tip_move_right" title="右移区域" onclick="movePane('canvas', 1)">▶</button>
       </div>
@@ -1698,12 +1714,12 @@ if (location.protocol==='file:') document.addEventListener('DOMContentLoaded',()
 
       <svg id="schematic-svg" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <pattern id="world-grid-small" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
+          <pattern id="world-grid-small" x="-1" y="-1" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.85" fill="#d4deec"/>
           </pattern>
           <pattern id="world-grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
             <rect width="100" height="100" fill="url(#world-grid-small)"/>
-            <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+            <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#dbe5f2" stroke-width="1"/>
           </pattern>
         </defs>
         <g id="viewport"></g>
@@ -2089,6 +2105,7 @@ if (location.protocol==='file:') document.addEventListener('DOMContentLoaded',()
   <span>🤖 AI 电路助手</span>
   <span style="font-size:11px;color:#38bdf8;">点击展开</span>
 </div>
+
 
 
 <!-- 弹窗：新建工程文件 / 文件夹 -->
