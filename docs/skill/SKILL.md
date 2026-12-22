@@ -23,7 +23,8 @@ description: 按任务查找 AnalogIC 技能和配套文档，区分芯片仿真
 | 目录 | 什么时候去这里 | 技能入口 |
 | --- | --- | --- |
 | `find-skill/` | 不记得技能名或希望自动选取技能时，根据任务检索个人技能库。 | [find-skill](find-skill/SKILL.md) |
-| `write-docs/` | 撰写、润色和排版中文文档或技术报告。写电子科大本科论文时，查封面、字体、图表、公式、引用与参考文献规范。 | [write-docs](write-docs/SKILL.md) · [本科论文排版规范](write-docs/references/uestc-undergraduate-thesis.md) |
+| `article/` | 降低中文文章的 AI 味，精简套话和重复，保留作者语气与事实。 | [article](article/SKILL.md) |
+| `docx/` | 撰写、润色和排版中文文档或技术报告。写电子科大本科论文时，查封面、字体、图表、公式、引用与参考文献规范。 | [docx](docx/SKILL.md) · [本科论文排版规范](docx/references/uestc-undergraduate-thesis.md) |
 | `explain-clearly/` | 为零基础读者回答和解释问题。用大白话、生活比喻和具体例子讲清原理或操作步骤。 | [清晰化（explain-clearly）](explain-clearly/SKILL.md) |
 | `path/` | 统一使用相对路径，确定引用基准，检查文件、图片和工程链接。 | [path](path/SKILL.md) |
 | `output-briefly/` | 用户只要源码和必要目录结构时选用。额外文件按明确要求添加，跳过完整归档流程。 | [output-briefly](output-briefly/SKILL.md) |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文文章润色"
+  short_description: "减少中文文章中的套话和机械重复，保留作者语气、事实与论证边界"
+  default_prompt: "使用 $article 润色这篇中文文章，保留原意和我的语气。"
