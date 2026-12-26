@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 设计与组件库"
+  short_description: "设计、实现与检查网页、桌面和游戏界面，按需检索离线组件和官方资料"
+  default_prompt: "使用 $ui-library 根据当前项目设计和实现界面。"

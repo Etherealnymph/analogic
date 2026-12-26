@@ -7,6 +7,15 @@ description: 按任务查找 AnalogIC 技能和配套文档，区分芯片仿真
 
 先确认要操作的对象和交付物，再从下表打开对应的 `SKILL.md`。用户点名的技能优先。需要组合时，只选分工互补的技能。配套文件的相对路径以引用它的文档为准。
 
+## 统一入口
+
+- [game](game/SKILL.md) 负责游戏开发，自动选择引擎、玩法、美术和测试角色。游戏界面可转入 UI 设计入口。
+- [ui-library](ui-library/SKILL.md) 负责 UI 设计、交互、前端与桌面实现、验收和组件检索。只设计游戏界面时也可直接使用。
+
+## Agency Agents 专业角色
+
+界面设计、游戏开发、文献综述、前端与桌面应用、电气与嵌入式、统计及测试任务，查阅 [42 个角色的中文用途与技能入口](agency-agents/README.md)。按任务打开相应的 SKILL.md，再读取同目录的 role.md。前端开发可直接进入 [engineering-frontend-developer](agency-agents/engineering/engineering-frontend-developer/SKILL.md)。
+
 ## 电路与 PCB
 
 | 任务 | 选择依据 | 入口 |
@@ -29,6 +38,7 @@ description: 按任务查找 AnalogIC 技能和配套文档，区分芯片仿真
 | `path/` | 统一使用相对路径，确定引用基准，检查文件、图片和工程链接。 | [path](path/SKILL.md) |
 | `output-briefly/` | 用户只要源码和必要目录结构时选用。额外文件按明确要求添加，跳过完整归档流程。 | [output-briefly](output-briefly/SKILL.md) |
 | `output/` | 用户需要工程归档、版本交接或验收材料时选用。记录改动、性能变化、复现步骤和验证证据，沿用专业技能指定的文件名和路径。 | [output](output/SKILL.md) |
+| `ui-library/` | 检索六个离线 UI 组件库，按图册编号查预览、视频和源码，选型并接入工程。 | [ui-library](ui-library/SKILL.md) |
 | `icon_palette/` | 制作或检查桌面图标时读规范第 1 至 6 节。开发软件界面或编写相关提示词时，另读第 7 节，核对应用命名、Etherealnymph 署名、设置页作者按钮、字号、窗口、主题与语言。 | [icon-palette](icon_palette/SKILL.md) · [图标与软件界面规范](icon_palette/icon_palette.md) |
 | `poteto/` | 复述需求、把模糊描述说准确，或把一项任务的论证和验收做深。 | 见「土豆姐技能」 |
 | `matt-pocock/skills/` | 需求访谈、规格、任务拆分、实现、测试、调试、审查、交接。 | 见「Matt Pocock 技能」 |
