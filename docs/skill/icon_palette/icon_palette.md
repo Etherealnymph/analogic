@@ -135,6 +135,10 @@ Crisp anti-aliased edges centered with ~6% even transparent padding.
 - 设置页允许添加按钮时，优先将署名做成「作者 Etherealnymph」按钮。用户点击后，用系统默认浏览器打开 [Etherealnymph 主页](https://etherealnymph.github.io/web-projects/index.html)。仅打开设置页时不触发跳转。
 - 英文界面使用「Author Etherealnymph」，链接地址保持不变。
 
+### 版本信息
+
+在设置页显示只读的「版本号」和「更新日期」（YYYY-MM-DD）。从项目版本配置和对应版本的发布记录读取，随版本同步更新。缺少数据时标为「待确认」，不要用设备当天日期代替。验收时打开设置页，核对两项与当前版本的发布信息一致。英文标签使用「Version」和「Last updated」。
+
 ### 基础设置
 
 - 设置页提供字体大小、默认窗口大小和主题三项。保存用户选择，重启后恢复。默认窗口大小用于下次打开窗口。

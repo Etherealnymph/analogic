@@ -5,4 +5,4 @@ description: 制作或检查桌面软件图标。开发软件界面或编写相�
 
 读取同目录的 [图标与软件界面规范](icon_palette.md)。制作图标时执行第 1 至 6 节，参考图路径相对于规范所在目录解析。仅当提示词要求开发软件、实现或修改应用界面，或编写此类开发提示词时，才应用第 7 节。单独制作图标或处理其他非软件开发任务时跳过该节。
 
-应用第 7 节时，在软件界面标明作者 **Etherealnymph**。设置页支持添加按钮时，优先提供「作者」按钮，点击后打开[作者主页](https://etherealnymph.github.io/web-projects/index.html)。
+应用第 7 节时，在软件设置页显示当前版本号和更新日期，并在软件界面标明作者 **Etherealnymph**。设置页支持添加按钮时，优先提供「作者」按钮，点击后打开[作者主页](https://etherealnymph.github.io/web-projects/index.html)。

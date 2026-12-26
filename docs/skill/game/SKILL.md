@@ -22,4 +22,10 @@ description: 游戏开发统一入口。用于原创游戏策划、原型、玩�
 | 性能、回归测试、无障碍 | [testing-performance-benchmarker](../agency-agents/testing/testing-performance-benchmarker/SKILL.md)、[testing-test-automation-engineer](../agency-agents/testing/testing-test-automation-engineer/SKILL.md)、[testing-accessibility-auditor](../agency-agents/testing/testing-accessibility-auditor/SKILL.md) |
 | HUD、菜单、背包、设置、按钮和交互反馈 | [UI 设计入口](../ui-library/SKILL.md)，按引擎使用原生控件或适配网页实现 |
 
+## 游戏设置
+
+开发游戏或修改设置界面时，在设置页显示只读的「版本号」和「更新日期」（YYYY-MM-DD）。从项目版本配置和对应版本的发布记录读取，随版本同步更新。缺少数据时标为「待确认」，不要用设备当天日期代替。验收时打开设置页，核对两项与当前版本的发布信息一致。
+
+## 交付
+
 只要求策划时提供设计成果。要求实现时实际开发，按范围验证输入、状态切换、失败重试、画面适配和性能。区分实测结果与尚未运行的项目。

@@ -9,7 +9,7 @@ description: 按任务查找 AnalogIC 技能和配套文档，区分芯片仿真
 
 ## 统一入口
 
-- [game](game/SKILL.md) 负责游戏开发，自动选择引擎、玩法、美术和测试角色。游戏界面可转入 UI 设计入口。
+- [game](game/SKILL.md) 负责游戏开发，自动选择引擎、玩法、美术和测试角色。游戏设置页显示版本号和更新日期。游戏界面可转入 UI 设计入口。
 - [ui-library](ui-library/SKILL.md) 负责 UI 设计、交互、前端与桌面实现、验收和组件检索。只设计游戏界面时也可直接使用。
 
 ## Agency Agents 专业角色
@@ -39,7 +39,7 @@ description: 按任务查找 AnalogIC 技能和配套文档，区分芯片仿真
 | `output-briefly/` | 用户只要源码和必要目录结构时选用。额外文件按明确要求添加，跳过完整归档流程。 | [output-briefly](output-briefly/SKILL.md) |
 | `output/` | 用户需要工程归档、版本交接或验收材料时选用。记录改动、性能变化、复现步骤和验证证据，沿用专业技能指定的文件名和路径。 | [output](output/SKILL.md) |
 | `ui-library/` | 检索六个离线 UI 组件库，按图册编号查预览、视频和源码，选型并接入工程。 | [ui-library](ui-library/SKILL.md) |
-| `icon_palette/` | 制作或检查桌面图标时读规范第 1 至 6 节。开发软件界面或编写相关提示词时，另读第 7 节，核对应用命名、Etherealnymph 署名、设置页作者按钮、字号、窗口、主题与语言。 | [icon-palette](icon_palette/SKILL.md) · [图标与软件界面规范](icon_palette/icon_palette.md) |
+| `icon_palette/` | 制作或检查桌面图标时读规范第 1 至 6 节。开发软件界面或编写相关提示词时，另读第 7 节，核对应用命名、Etherealnymph 署名、设置页作者按钮、版本号、更新日期、字号、窗口、主题与语言。 | [icon-palette](icon_palette/SKILL.md) · [图标与软件界面规范](icon_palette/icon_palette.md) |
 | `poteto/` | 复述需求、把模糊描述说准确，或把一项任务的论证和验收做深。 | 见「土豆姐技能」 |
 | `matt-pocock/skills/` | 需求访谈、规格、任务拆分、实现、测试、调试、审查、交接。 | 见「Matt Pocock 技能」 |
 
