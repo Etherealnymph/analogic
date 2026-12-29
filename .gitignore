@@ -239,8 +239,6 @@ desktop.ini
 
 # Local reference materials and upstream classroom development files
 /ciciec/README.md
-/ciciec/README_CN.md
-/ciciec/README_EN.md
 /ciciec/模拟与混合信号芯片设计/“青软晶尊”企业命题.md
 /doc/tool/
 /doc/circuits-and-systems-classroom/.github/

@@ -158,7 +158,7 @@
     $('#category').textContent=item.group+'　/　'+item.path;
     $('#title').textContent=item.title;
     document.title=item.title+' · 电路与系统课堂';
-    $('#download').href=item.path;
+    $('#download').href=item.path.replace(/README\.md$/, 'README_en.md');
     $('#original').href=source+item.path;
     $('#raw').textContent=item.raw;
     const panel=$('#content');
