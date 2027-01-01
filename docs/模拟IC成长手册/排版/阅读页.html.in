@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" data-page="@slug">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@title · AnalogIC</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<script defer src="live.js"></script>
+<link rel="stylesheet" href="speech.css">
+<script defer src="speech.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">跳到正文</a>
+<header><div class="bar">
+<a class="home" href="../../index.html#handbook">← AnalogIC</a>
+<a class="brand" href="index.html">模拟 IC 成长手册</a>
+@voice
+<button type="button" id="menu" aria-controls="chapters" aria-expanded="false">篇目</button>
+<a href="#top" class="up">回到页首 ↑</a>
+</div></header>
+<main>
+<nav id="chapters" aria-label="手册篇目">@nav</nav>
+<div class="paper">
+<article id="article">@body</article>
+<div class="source"><a data-disk="@source" hidden download>本篇 Markdown</a><a href="#top">回到页首 ↑</a></div>
+<nav class="adjacent" aria-label="篇间导航">@prev@next</nav>
+</div>
+</main>
+</body>
+</html>

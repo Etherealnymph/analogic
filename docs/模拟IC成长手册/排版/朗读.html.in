@@ -1,0 +1,8 @@
+<div class="narrator" role="group" aria-label="正文朗读">
+<button class="narrate" type="button">朗读正文</button>
+<button class="end-speech" type="button" hidden>停止</button>
+<select class="speech-rate" aria-label="朗读语速" title="朗读语速"><option value="0.75">0.75 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option><option value="1.75">1.75 倍</option><option value="2">2 倍</option></select>
+<select class="speech-voice" aria-label="本机中文语音" title="本机中文语音" hidden></select>
+<span class="speech-count" hidden></span>
+<span class="speech-message" role="status" hidden></span>
+</div>

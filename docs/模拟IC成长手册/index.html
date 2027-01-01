@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模拟 IC 成长手册 · AnalogIC</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<script defer src="live.js"></script>
+<link rel="stylesheet" href="speech.css">
+<script defer src="speech.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">跳到正文</a>
+<header><div class="bar">
+<a class="home" href="../../index.html#handbook">← AnalogIC</a>
+<a class="brand" href="index.html">模拟 IC 成长手册</a>
+<div class="narrator" role="group" aria-label="正文朗读">
+<button class="narrate" type="button">朗读正文</button>
+<button class="end-speech" type="button" hidden>停止</button>
+<select class="speech-rate" aria-label="朗读语速" title="朗读语速"><option value="0.75">0.75 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option><option value="1.75">1.75 倍</option><option value="2">2 倍</option></select>
+<select class="speech-voice" aria-label="本机中文语音" title="本机中文语音" hidden></select>
+<span class="speech-count" hidden></span>
+<span class="speech-message" role="status" hidden></span>
+</div>
+<button type="button" id="menu" aria-controls="chapters" aria-expanded="false">篇目</button>
+<a href="#top" class="up">回到页首 ↑</a>
+</div></header>
+<main>
+<nav id="chapters" aria-label="手册篇目"><a href="index.html" aria-current="page">手册目录</a><b>课程与设计</b><a href="01.html"><small>01</small>模拟 IC 方向选择</a><a href="02.html"><small>02</small>本科课程与实验训练</a><a href="03.html"><small>03</small>两级运放设计与仿真</a><a href="04.html"><small>04</small>读研与课题组选择</a><b>求职与入职</b><a href="05.html"><small>05</small>上海、深圳、北京模拟 IC 校招</a><a href="06.html"><small>06</small>校招岗位与薪资对照</a><a href="07.html"><small>07</small>模拟 IC 面试练习</a><a href="08.html"><small>08</small>劳动合同核对表</a><a href="09.html"><small>09</small>薪资与福利协商</a><a href="10.html"><small>10</small>入职与转岗</a><b>生活与选择</b><a href="11.html"><small>11</small>大学初恋与相处</a><a href="life.html">大二生活、AI 与家庭开支</a><a href="dialogue.html">五类沟通场景与网络风险</a><a href="years.html">普通家庭十年规划（2027—2036）</a><b>延伸阅读</b><a href="read-写给二十多岁的你——二十条人生建议.html">写给二十多岁的你——二十条人生建议</a><b>实验室</b><a href="experiments.html">前仿真实验选读</a><a href="模拟IC大二实战/从两码之差开始学模拟IC.html">SAR ADC 互动练习</a></nav>
+<div class="paper">
+<article id="article"><h1>模拟 IC 成长手册</h1>
+<p class="byline">上海、深圳、北京　·　2027 年 1 月 1 日修订</p><nav aria-label="本篇小节" class="contents"><a href="#s1">一、本科生指南</a><a href="#s2">二、课业之外</a><a href="#s3">三、本周练习</a><a href="#s4">四、数据来源与适用范围</a></nav>
+<p>寒假做的 10 位 SAR ADC，差分输入是 0.604 V。手算得 821，仿真连着四帧都输出 823。把两个数写成二进制，前八位完全一样，到第九次比较才分开。</p>
+<p>如果明天能找老师聊十分钟，带上这张<a href="模拟IC大二实战/从两码之差开始学模拟IC.html#sar">逐位判决表</a>，再带一张静态扫描图。你可以问得很具体，“D1 是第一处判错的位，可前几次电容切换以后，上极板电压就跟手算对不上了。下一次仿真，先改比较间隔，还是先查两边的负载？”</p>
+<p>大二找课题组，除了问有没有流片机会，也问一句“上一次本科生拿着波形来，谁和他一起看的？”想保研的话，先查学院当届的排名算法。排十二周的实验之前，把期中、期末和要交大作业的那几周标出来。</p>
+<h2 id="s1">一、本科生指南</h2>
+<div aria-label="篇目、内容" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">篇目</th>
+<th style="text-align:center">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="01.html">01　模拟 IC 方向选择</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">从水温显示误差入手，比较前端放大、数据转换和电源设计。</div></td>
+</tr>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="02.html">02　本科课程与实验训练</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">把模电、信号与系统、随机数学用到同一组实验里。</div></td>
+</tr>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="03.html">03　两级运放设计与仿真</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">给温度传感器做缓冲器，查清换上 10 pF 负载后的振铃。</div></td>
+</tr>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="04.html">04　读研与课题组选择</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">分别向导师和在读学生打听带教、流片与测试。</div></td>
+</tr>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="05.html">05　上海、深圳、北京模拟 IC 校招</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">14 条岗位样本，同一份项目经历投两个方向的写法。</div></td>
+</tr>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="06.html">06　校招岗位与薪资对照</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">18 条公开报价，按合同算出第一年能确定拿到的钱。</div></td>
+</tr>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="07.html">07　模拟 IC 面试练习</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">36 道口试题。电流减半或负载翻倍，原来的结论还成立吗？</div></td>
+</tr>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="08.html">08　劳动合同核对表</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">从三方协议到劳动合同，核对试用期、工时与竞业限制。</div></td>
+</tr>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="09.html">09　薪资与福利协商</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">月薪多一千元和入职多拿一万八，分两年算。</div></td>
+</tr>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="10.html">10　入职与转岗</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">判断入职第一年能接手什么电路，什么时候值得换组。</div></td>
+</tr>
+<tr>
+<td data-label="篇目" style="text-align:center"><div class="cell"><a href="11.html">11　大学初恋与相处</a></div></td>
+<td data-label="内容" style="text-align:center"><div class="cell">从表白时机、信任和日常误会，谈到异地、远嫁、安家和双方父母。</div></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">二、课业之外</h2>
+<ul>
+<li><a href="life.html">大二生活、AI 与家庭开支</a>。AI 几分钟就能把工程搭好，自己还要学多久？手头的钱有限，哪些值得花？</li>
+<li><a href="dialogue.html">五类沟通场景与网络风险</a>。从办事、面试到第一次约人见面，收了 200 个例子。最后一部分讲怎样识别网络骗局。</li>
+<li><a href="years.html">普通家庭十年规划（2027—2036）</a>。按年写了几种打算，家里急需用钱、没考上研或工作有变时，也有别的走法。</li>
+</ul>
+<div class="additions"><h3>2.1 延伸阅读</h3><ul><li><a href="read-写给二十多岁的你——二十条人生建议.html">写给二十多岁的你——二十条人生建议</a></li><li><a href="experiments.html">前仿真实验选读</a></li></ul></div><h2 id="s3">三、本周练习</h2>
+<ul class="tasks">
+<li><label><input type="checkbox"/>找三份模拟设计和两份相近的工作，看看哪几个团队收本科生。碰到同一份招聘简章的转载，只算一次。</label></li>
+<li><label><input type="checkbox"/>在学校的仿真环境里手动扫一次 MOS 管，再用脚本跑。故意拿掉一组结果，看汇总表里能不能发现少了一组。</label></li>
+<li><label><input type="checkbox"/>带一张图去找老师或师兄师姐。把你解释不通的那一段圈出来。</label></li>
+<li><label><input type="checkbox"/>想做完十二周的运放练习，先把考试和回家那几天从日历上划掉，看看还剩几个空闲的下午。</label></li>
+<li><label><input type="checkbox"/>约个想见的人吃饭、打球或散步。见面的时候，把手机收起来。</label></li>
+</ul>
+<p>开头那组直流测试里，一帧的十次比较，可以在<a href="模拟IC大二实战/从两码之差开始学模拟IC.html">SAR ADC 逐位判决与比较器迟滞</a>里逐位查看。ADC 用的是已有的前仿真数据。往下还有一道比较器练习，门限是假设的，可以自己改。</p>
+<h2 id="s4">四、数据来源与适用范围</h2>
+<p>招聘资料以 2027 届简章为主，表里注明了往届和未标届别的记录。到了自己投简历那年，再查一次具体团队和工作城市。谈薪篇用假设的录用条件算账，签合同前要核对当地当年的规定。</p>
+<p class="disk-actions" hidden=""><a data-disk="模拟IC本科生指南/修订前原稿.txt">查看拆分前的原稿备份</a>。</p>
+</article>
+<div class="source"><a data-disk="%E7%BB%99%E6%83%B3%E5%81%9A%E6%A8%A1%E6%8B%9F%E8%8A%AF%E7%89%87%E8%AE%BE%E8%AE%A1%E7%9A%84%E6%9C%AC%E7%A7%91%E7%94%9F%E2%80%94%E2%80%94%E8%A1%8C%E4%B8%9A%E3%80%81%E8%83%BD%E5%8A%9B%E3%80%81%E8%96%AA%E6%B0%B4%E3%80%81%E5%8F%91%E5%B1%95%E4%B8%8E%E7%88%B1%E6%83%85.md" hidden download>本篇 Markdown</a><a href="#top">回到页首 ↑</a></div>
+<nav class="adjacent" aria-label="篇间导航"><a href="模拟IC大二实战/从两码之差开始学模拟IC.html"><small>互动练习</small>逐位判决</a><a href="01.html"><small>下一篇</small>模拟 IC 方向选择</a></nav>
+</div>
+</main>
+</body>
+</html>

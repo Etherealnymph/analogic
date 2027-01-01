@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAR ADC 逐位判决与比较器迟滞 · 大二实战手册</title>
+<style>
+:root{--ink:#102e38;--mute:#46606a;--teal:#006b61;--orange:#a23b17;--line:#c7d7d8;--pale:#e7f3f0}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f6f8f7;font:16px/1.84 "Microsoft YaHei",SimSun}
+main{max-width:940px;margin:0 auto;padding:38px 36px 76px}header{padding:16px 0 26px;border-top:4px solid var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}nav{display:flex;gap:10px 23px;flex-wrap:wrap;font-size:.92em}
+h1,h2,h3,p,ul,ol{margin:0 0 .85em}h1,h2,h3{line-height:1.4}h1{font-size:clamp(29px,4.7vw,43px);letter-spacing:-1px;margin:.36em 0}h2{font-size:clamp(22px,3.2vw,29px);margin:.4em 0 .6em}h3{font-size:19px;margin:1.35em 0 .55em}
+p{max-width:51em}strong{font-weight:bold;color:#005d55}li+li{margin-top:8px}li{padding-left:3px}ul,ol{padding-left:1.4em}
+section{border-top:1px solid #abc0c1;padding:28px 0 22px}.k{color:var(--teal);font-size:14px;font-weight:bold;letter-spacing:1.6px}
+.small,small{font-size:14px;color:var(--mute)}code{font:1em "Times New Roman","Microsoft YaHei";overflow-wrap:anywhere;background:#ebf0f1;padding:2px 5px}
+.box{padding:20px 22px;background:white;border:1px solid var(--line);border-radius:12px;margin:18px 0}.box>:last-child{margin-bottom:0}
+.note{border-left:4px solid var(--teal);padding:12px 18px;background:var(--pale);margin:16px 0}
+.num{font-family:"Times New Roman","Microsoft YaHei";font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:6px;background:white;padding:5px 12px}
+button:hover{border-color:var(--teal);background:var(--pale)}:focus-visible{outline:3px solid #ce7619;outline-offset:3px}
+#chips{display:grid;grid-template-columns:66px repeat(10,minmax(0,1fr));gap:5px;margin:8px 0 20px}
+#chips>div,#chips button{line-height:1.8;font-size:16px;text-align:center;padding:6px 0}#chips span{display:block}
+#chips>div{font-size:16px;text-align:left}#chips button span:first-child,#chips>div span:first-child{font-size:14px}
+#chips .wrong{color:var(--orange);border:2px solid var(--orange);padding:5px 0;background:#fff1e6}
+#chips [aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+#chips .wrong[aria-pressed=true]{background:var(--orange);color:white;border-color:var(--orange)}
+#details{margin:12px 0;border-top:1px solid var(--line);padding-top:15px}.measures{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.measures div{background:#f2f6f6;padding:10px 14px;border-radius:5px;font-size:14px}.measures b{font: bold 23px/1.4 "Times New Roman","Microsoft YaHei";display:block}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;margin-bottom:14px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 9px}th{background:#e4eeed}td:first-child{font-weight:bold;min-width:6em}
+#hyst input{border:1px solid #90a7ae;border-radius:4px;padding:4px 2px;width:5em;text-align:center;background:#fcfffe}#hyst td,#hyst th{vertical-align:middle;text-align:center}#hyst td:first-child{min-width:0}
+.bad{font-weight:bold;color:var(--orange)}.pass{font-weight:bold;color:var(--teal)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:14px}
+#summary{margin:0 0 12px}details{margin:16px 0}summary{cursor:pointer;color:var(--teal);font-weight:bold}details[open] summary{margin-bottom:10px}
+@media(max-width:650px){body{font-size:15px}main{padding:20px 15px 40px}.box{padding:14px 10px}#chips{gap:2px;grid-template-columns:42px repeat(10,minmax(0,1fr))}
+#chips>div,#chips button{font-size:14px}#chips button span:first-child,#chips>div span:first-child{font-size:11px}
+.measures{gap:4px}.measures div{font-size:12px;padding:7px 5px}.measures b{font-size:17px}
+td,th{padding:7px 4px;font-size:13px}#hyst input{width:4.2em}#hyst td,#hyst th{font-size:12px;padding:6px 1px}
+h3{font-size:17px}.k{font-size:13px}.note{padding:10px}.small,small{font-size:13px}section{padding:21px 0}}
+@media print{body{font-size:10.5pt;background:white}main{padding:0}nav,.toolbar{display:none}section{border:0;padding-top:8px}h2,h3,summary{break-after:avoid}.box,tr,.note{break-inside:avoid}details>*{display:block}*{print-color-adjust:exact}}
+h1{text-align:center}p{text-indent:2em}details{margin-block:1em}summary{cursor:pointer;font-weight:bold}th,td{text-align:center;vertical-align:middle}h2,h3{scroll-margin-top:1rem}
+</style>
+<link rel="stylesheet" href="../speech.css">
+<script defer src="../speech.js"></script>
+<div class="speech-lab">@voice</div>
+<main>
+<header>
+<div class="k"><a href="../index.html">成长手册</a>　 /　 <a href="../02.html#s4">本科课程与实验训练</a></div>
+<h1>SAR ADC 逐位判决与比较器迟滞</h1>
+<p>把 821 和 823 写成十位二进制，圈出第一处不同。点开对应的位号，看比较器在那一刻收到了多大的差分电压。</p>
+<nav><a href="#sar">01　拆开一帧 ADC</a><a href="#hys">02　验收五档迟滞</a><a href="#plan">03　安排一学期</a><a href="#lab">04　找课题组</a></nav>
+</header>
+<section id="sar">
+<div class="k">01　 /　 波形复盘</div>
+<h2>一、两码偏差</h2>
+<p>这份 10 位 SAR ADC 的差分输入范围按 −1 V 到 +1 V 计算。1 LSB = 2 V ÷ 1024 = 1.953125 mV。输入 0.604 V 时，按原工程的向下取整规则，理想码为 ⌊(0.604 + 1) × 512⌋ = 821。先把 821 和 823 写成十位二进制，从高位向低位找第一处分歧。</p>
+<div class="box">
+<div class="k">第 2 帧　 ·　 点击位号查看当次比较</div>
+<div id="chips" role="group" aria-label="十次比较，选择一位"><div><span>位号</span><span>理想</span><span>锁存</span></div></div>
+<div id="details" aria-live="polite"></div>
+<p class="small">原始记录为 TT、27 °C、50 MS/s 下的前仿真。上极板差指比较时钟下降穿过 0.6 V 前 40 ps 的 V(tp) − V(tn)。按原控制逻辑，在 Valid 上升穿过 0.6 V 后 65 ps 读取 outp，以 0.6 V 判高低。两种读数对应不同时间。</p>
+</div>
+<h3>1.1 第九次比较与初始误差</h3>
+<p>输入是 604 mV，第一次比较前已读到 602.610 mV。第二次比较前是 108.186 mV。两读数相差 <strong>494.424 mV</strong>，理想值为 500 mV。两次读数之间包含电容切换、建立和比较器动作，不能用这个差值直接认定某只电容偏了多少。</p>
+<p>再看 D3。比较前上极板差为正，最后却锁存为 0，与理想码一致。固定时刻的一个电压值描述不了整个判决过程。把时钟、两侧上极板、Valid 和 outp 放在同一条时间轴上，才能核对采样过程。</p>
+<h3 id="gain">1.2 增益交叉核对</h3>
+<table>
+<thead><tr><th>已有数据</th><th>怎样计算</th><th>增益估计</th></tr></thead>
+<tbody>
+<tr><td>静态扫描</td><td>66 个点中去掉打到 0 和 1023 的两端，对其余 64 点拟合输出码与输入电压。</td><td>516.54 码/V</td></tr>
+<tr><td>低频正弦</td><td>取 256 点的第 3 个频点，单边基波峰值除以 0.98 V 输入峰值。</td><td>516.59 码/V</td></tr>
+<tr><td>近 10 MHz 正弦</td><td>条件同上，基波在第 51 个频点。</td><td>516.65 码/V</td></tr>
+</tbody></table>
+<p>三组数据的结果都比理想的 512 码/V 高约 0.9%。静态拟合得到 <strong>code ≈ 516.5385 × Vin + 511.4174</strong>，代入另一个测试台的 0.604 V，预测约 823.41 码。整体斜率已能解释这次偏差的大部分。接下来可以追问，电路中什么机制改变了这个比例？</p>
+<p>这也解释了为什么低频 SNDR 约 61.98 dB 与码值偏差可以并存。若整段正弦只乘以常数且没有削顶，基波会跟着变大，却不会凭空产生谐波。SNDR 不是绝对增益精度测试。64 点最大绝对拟合残差约 0.462 码，也不能当作全码 INL。定义见 <a href="https://www.analog.com/en/resources/app-notes/an-835.html">ADI 的 ADC 测试说明</a>和<a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-010.pdf">静态指标教程</a>。</p>
+<h3>1.3 比较间隔与顶板负载</h3>
+<ol>
+<li><strong>先查建立时间。</strong>复制测试台，核对实际绑定的 Verilog-A 视图。将位间等待参数 settle 从 770 ps 单独改成 1000 ps，保持 first_settle 和 decide_delay 不变。先核对每帧 10 次比较、一次 EOC，读码时 EOC 有效且数据已稳定。再比较首步变化量、D1 前残差与静态斜率。若这些量几乎不动，就降低对建立不足的怀疑。若超时，先修正测量窗口，不能沿用上一帧码。</li>
+<li><strong>再查负载敏感性。</strong>恢复原等待时间，两侧顶板各对地并联相同的理想小电容，例如各加 10 fF、20 fF，零附加电容作对照。由电荷守恒，理想化的首步大小约为 1 V × 1.2288 pF ÷ (2.4576 pF + C<sub>额外</sub>)。记录首步和斜率是否反向变化，同时记录第一次比较前的差分电压。实验能验证敏感性，不能单独证明原电路有多少寄生。</li>
+</ol>
+<div class="note"><strong>自己复算。</strong> 在本页所在目录运行 <code>python sar_review.py</code>，再运行 <code>python sar_review.py --frame 3 --lead 100</code>。只依赖 Python 3 标准库。观察采样时刻变化对首步读数的影响，解释哪些结论仍然成立。</div>
+<details><summary>数据来源与读数时刻</summary>
+<p>四帧直流记录来自同一次前仿真。供电 1.2 V，参考电压 1 V，采样率 50 MS/s。波形表保留复算用的 20 列，时间单位为秒，电压单位为伏。信号越过 0.6 V 的时刻按相邻两点线性插值。</p>
+<p>比较开始前 40 ps 读上极板。按原控制器的 decide_delay 设置，在 valid 上升沿后 65 ps 读 outp。等到 eoc 上升沿后 200 ps，再独立读十条输出码线，和逐位拼出的码核对。</p>
+<p>本机手册的“模拟IC大二实战”文件夹里有复算脚本和数据。复算使用保存的波形，无需启动 Spectre。</p>
+<div id="local-files"></div></details>
+<script>
+if(location.protocol==="file:"){
+ for(const [title,path] of [["复算脚本","sar_review.py"],["逐位波形","数据/逐位波形.csv"],["静态扫描","数据/oa_sparse.csv"],["低频","数据/oa_fft_low.csv"],["近 10 MHz","数据/oa_fft_10MHz.csv"]]){
+ const link=document.createElement("a");link.href=path;link.textContent=title;link.download="";
+ document.getElementById("local-files").append(link,"　");
+ }
+}
+</script>
+</section>
+<section id="hys">
+<div class="k">02　 /　 设计验收</div>
+<h2>二、五档迟滞与门限误差</h2>
+<p>大创项目的迟滞比较器用于慢变信号报警。这里关心上升和下降门限以及误报、漏检。ADC 里的动态比较器则要在限定时间内分辨很小的差分残差。两者都能练习测量，验收条件各有侧重。</p>
+<p>设输入上升时翻转的门限为 V↑，下降时为 V↓，都以参考点为零。<strong>宽度 H = V↑ − V↓，中心偏移 M = (V↑ + V↓) ÷ 2。</strong> 可以把两条门限同时向右移动 6 mV，看看宽度与报警位置怎样变化。</p>
+<div class="box">
+<div class="k">输入相对门限　 /　 全表单位 mV</div>
+<p class="small">以下为自拟教学数据。根据大创方案，标称条件下各档宽度误差不超过 ±2 mV，同工况相邻后档至少宽 2 mV，10 mV 档中心偏移绝对值不超过 5 mV。</p>
+<table id="hyst"><thead><tr><th>目标</th><th>V↑</th><th>V↓</th><th>宽度</th><th>中心</th><th>比前档宽</th></tr></thead><tbody></tbody></table>
+<div id="summary" role="status"></div>
+<div class="toolbar"><button id="gap">档差过小</button><button id="shift">中心偏移</button><button id="ok">理想五档</button></div>
+<p class="small">试着只改两个门限，把第一组数据改到通过。再让每档的宽度都精确达标，同时让窄档报警点偏离目标。表内只检验上述三项。</p>
+</div>
+<h3>2.1 测试台误差</h3>
+<ol>
+<li><strong>固定档位，改变输入斜率。</strong> 用慢三角波扫过两个门限，先让电路到达确定的初态。在输出越过高低电平中点时读取输入值。把斜率降为一半再测，保持负载和其他条件相同。时钟型实现还应记录采样相位与周期。</li>
+<li><strong>估算延迟引入的假迟滞。</strong> 对连续时间比较器，若双向斜率绝对值为 S，两个方向延迟分别为 t₁、t₂，测得的宽度可近似多出 S × (t₁ + t₂)。例如 10 mV/μs 与双向各 0.1 μs，会多出约 2 mV，正好用掉单档误差预算。延迟会随输入过驱等因素改变，这只能估量级。<a href="https://www.ti.com/lit/ds/symlink/tlv3231-q1.pdf">TI 的比较器数据手册</a>给出了延迟和迟滞的例子。</li>
+<li><strong>最后比较自动模式。</strong> 预先标好无事件区间、真实小信号的开始时间和允许响应窗口。把同一段“安静 → 干扰 → 微弱真实信号”依次送入五个固定档与自动模式。统计无事件时误报次数、有事件时漏检次数、恢复到窄档的用时、总电源平均电流。单列换档瞬间的输出毛刺。把调参和最终评估用的干扰序列分开。</li>
+</ol>
+<div class="note"><strong>答辩时主动做一次取舍。</strong> 假设只用 10、20、30 mV 三档就能得到类似结果，你愿意删掉中间两档吗？列出五档能救回哪一次真实事件，以及为此多消耗的电流和时间。若没有看出收益，就把结论限定在该批测试上。</div>
+</section>
+<section id="plan">
+<div class="k">03　 /　 课程与动手</div>
+<h2>三、每周六小时安排</h2>
+<p>以下按有校内仿真环境、目标是晶体管级设计来安排。两小时跟着模集课手算，两次各 90 分钟做仿真，最后一小时整理失败案例、找人评审。考试周减掉新实验。先查自己学院的推免细则和成绩权重，别靠别人的排名经验猜。</p>
+<table>
+<thead><tr><th>时间</th><th>动手内容</th><th>能交给别人看的结果</th></tr></thead>
+<tbody>
+<tr><td>第 1–2 周</td><td>信号与系统配合 ADC 复算。手写前 3 次电荷切换，核对 10 位输出和两种增益估计。</td><td>一页纸解释为什么频谱看起来很好，直流仍可能偏两码。</td></tr>
+<tr><td>第 3–4 周</td><td>器件物理配合模集。固定 VDS 和体偏置，选工艺允许的 3 个沟道长度，各扫一次 VGS，导出 ID、gm 和 gds。</td><td>画 gm/ID 对 ID/W、gm/gds 对 ID/W。说明选定的管子在实际偏置下能提供多少跨导与本征增益。</td></tr>
+<tr><td>第 5–7 周</td><td>在电流镜和差分对上验证尺寸。扫输出电压、输入共模，标出电流开始偏离目标的位置。再测固定迟滞档。</td><td>一张带电流方向、直流电压和余量的原理图，一张上下门限表。</td></tr>
+<tr><td>第 8–10 周</td><td>随机数学配合比较器。先扫工艺角、电源和温度，再用支持失配的模型做 Monte Carlo。每个样本用同一组器件失配依次测五档。</td><td>按样本计算四个相邻档差的最小值。保留反例、种子、样本数和未完成数。不同样本的各档平均值不能代替逐颗检查。</td></tr>
+<tr><td>第 11–12 周</td><td>有校内授权就画一个差分对或电流镜版图，查方向、邻近环境、走线与衬底连接。完成 DRC、LVS，再提取寄生并复测。暂时没环境就做等效寄生敏感性实验。</td><td>标出哪根线或哪个节点最敏感。手加理想电容的结果注明为估算，后仿真需要提取网表。</td></tr>
+</tbody></table>
+<h3>3.1 器件尺寸初估</h3>
+<p>以单管为例，若需要 gm = 0.6 mS，暂选 gm/ID = 15 V⁻¹，电流估计为 40 μA。如果你在目标工艺、选定 L 和对应偏置下查得 ID/W = 4 μA/μm，初始 W 就是 10 μm。这个电流密度是练习假设。把器件放回完整电路后复核工作点，再检查带宽、噪声和摆幅。换工艺时重新查表。</p>
+<h3>3.2 仿真结果核查</h3>
+<ul>
+<li>实际生成的网表里，改过的器件尺寸、模型、测试台和 HDL 版本是否真的生效？</li>
+<li>负载、偏置、输入共模、温度、采样时刻和指标定义是否一致？功耗有无漏算参考源或控制逻辑？</li>
+<li>把瞬态最大步长减半，关键结果是否稳定？检查输出保存点，稀疏采样的数据无法恢复未保存的瞬变。</li>
+<li>故意给分析脚本一帧无效数据和一个单位错误，确认它会明确报错。让 AI 生成脚本时，自己保留两三个手算样本作核对。遵守课题组的资料使用约定，给外部工具用去标识化的简化电路和合成数据。</li>
+</ul>
+</section>
+<section id="lab">
+<div class="k">04　 /　 研究与求职</div>
+<h2>四、课题组与设计评审</h2>
+<p>拿着招聘简章找课题组，先看自己喜欢的岗位对学历有什么要求。<a href="https://www.chipanalog.com/about/career/campus">川土微电子 2027 届校招</a>的模拟设计岗要求硕士及以上，涉及设计、版图和调试。<a href="https://job.hust.edu.cn/zpinfo1/2407265.htm">圣邦微电子 2027 届校招</a>的信号链和电源设计岗最低学历为硕士，另有面向本科的版图和测试岗位。到你毕业那年，按当届简章再核对一次。</p>
+<h3>4.1 导师与学生访谈</h3>
+<p>问老师，本科生入组一个学期，能否独立承担一个子模块，谁看第一次原理图？问学生，最近一次评审改了什么，回片后谁搭板测，前一位本科生最后做到了哪一步？如果只能拿到几份往届报告，继续找能给你具体反馈的人。</p>
+<div class="note"><strong>给老师的短消息参考，亲自复算后再用。</strong><br>老师您好，我在复查一个 10 位 SAR ADC 的前仿真。直流和两组正弦数据得到的增益都比理想值高约 0.9%。我打算分别改变位间等待时间和顶板负载，观察静态斜率与首步变化。想请您帮我看一下，这两个实验还漏掉了哪些会混淆结论的因素？我整理了一页波形和计算过程，方便时想请教您十分钟。</div>
+<h3>4.2 单页实验记录</h3>
+<ol>
+<li>在什么输入、供电、温度、模型和负载下，哪一项偏离了多少？</li>
+<li>我猜原因是什么？如果猜对了，改变一个参数后，哪条曲线应朝哪个方向移动？</li>
+<li>改了什么，保持了什么？别人从哪个版本能复跑？</li>
+<li>结果与预测差多少？有没有超时、无效帧或反例？</li>
+<li>本次能排除什么，还有哪两种解释分不开？下一次实验如何把它们区分开？</li>
+</ol>
+<p><strong>期末自测。</strong> 请同学随便改一个你没预演过的输入共模、偏置或负载。你先写下预测，再运行，最后用一张工作点表或一段波形解释误差。这样的练习也适合组会和面试。</p>
+</section>
+</main>
+<script>
+const rows=[[9,25.600004,604,602.610187,595.019870,197.088738,1.201532,1,1],
+[8,26.652097,104,108.185920,347.899320,194.837263,1.201761,1,1],
+[7,27.701939,-146,-138.776761,224.362124,163.026949,0.001061,0,0],
+[6,28.719969,-21,-15.211749,162.677807,184.061821,0.001342,0,0],
+[5,29.759035,41.5,46.502629,131.804084,176.167267,1.202013,1,1],
+[4,30.790207,10.25,15.635105,116.362522,187.956142,1.201821,1,1],
+[3,31.833168,-5.375,0.216866,108.648774,233.787505,0.389511,0,0],
+[2,32.921962,2.4375,7.935514,104.792736,196.737954,1.201481,1,1],
+[1,33.973703,-1.46875,4.079663,102.862324,206.276845,1.200926,0,1],
+[0,35.034986,0.484375,2.151590,101.896460,215.616640,1.199758,1,1]];
+const find=s=>document.querySelector(s);
+const buttons=rows.map(([bit,t,ref,dv,cm,dt,out,a,b],i)=>{
+ const btn=document.createElement('button');
+ btn.setAttribute('aria-label','D'+bit+'，理想 '+a+'，锁存 '+b);
+ btn.innerHTML='<span>D'+bit+'</span><span>'+a+'</span><span>'+b+'</span>';
+ if(a!==b)btn.className='wrong';
+ btn.onclick=()=>show(i);
+ find('#chips').append(btn);
+ return btn;
+});
+function show(i){
+ const [bit,t,ref,dv,cm,dt,out,a,b]=rows[i];
+ buttons.forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i?'true':'false'));
+ let hint='两条路径本位判决相同。';
+ if(i===0)hint='初始差分电压已比输入小约 1.39 mV。点 D8 查看第一次切换之后的值。';
+ if(i===1)hint='从 D9 到 D8，差分电压减少约 494.424 mV，理想减少量是 500 mV。';
+ if(bit===3)hint='提前 40 ps 读到的正残差很小。锁存时 outp 低于门限，实际判为 0。';
+ if(bit===1)hint='前八位完全一致。这里理想判 0，实际判 1，D1 的权重为 2 码。';
+ if(bit===0)hint='上一步判决已不同，电容切换方向随之改变。两条路径末位都为 1。';
+ find('#details').innerHTML='<b>第 '+(i+1)+' 次比较　D'+bit+'</b>　<span class="small">时钟下降沿 '+t.toFixed(4)+' ns</span>'+
+ '<div class="measures"><div>理想残差 / mV<b>'+ref.toFixed(3)+'</b></div><div>上极板差 / mV<b>'+dv.toFixed(3)+'</b></div><div>上极板共模 / mV<b>'+cm.toFixed(3)+'</b></div></div>'+
+ '<p class="small">从时钟沿到 Valid 共 '+dt.toFixed(1)+' ps，锁存时 outp 为 '+out.toFixed(4)+' V。</p>'+hint;
+}
+show(8);
+const specs=[10,15,20,25,30];
+const fields=specs.map((w,i)=>{
+ const tr=find('#hyst tbody').insertRow();
+ tr.insertCell().textContent=w;
+ for(const dir of ['上升','下降']){
+  const input=document.createElement('input');
+  input.type='number'; input.step='any'; input.setAttribute('aria-label',w+' mV 档'+dir+'门限，单位毫伏');
+  input.addEventListener('input',evaluate);
+  tr.insertCell().append(input);
+ }
+ for(let j=0;j<3;j++)tr.insertCell();
+ return tr;
+});
+function preset(widths,offset=0){
+ fields.forEach((tr,i)=>{
+  const inp=tr.querySelectorAll('input');
+  inp[0].value=widths[i]/2+offset;
+  inp[1].value=-widths[i]/2+offset;
+ });
+ evaluate();
+}
+function evaluate(){
+ const errors=[];
+ let last=NaN;
+ fields.forEach((tr,i)=>{
+  const [up,dn]=[...tr.querySelectorAll('input')].map(el=>el.valueAsNumber);
+  const w=up-dn,m=(up+dn)/2,g=w-last;
+  const fail=[Math.abs(w-specs[i])>2+1e-9,i===0&&Math.abs(m)>5+1e-9,g<2-1e-9];
+  [w,m,g].forEach((v,j)=>{
+   const c=tr.cells[3+j]; c.textContent=Number.isFinite(v)?String(+v.toFixed(5)):'—';
+   c.className=fail[j]?'bad':'';
+  });
+  if(!Number.isFinite(w)||!Number.isFinite(m))errors.push('请填全 '+specs[i]+' mV 档的门限');
+  else{
+   if(fail[0])errors.push(specs[i]+' mV 档宽度超差');
+   if(fail[1])errors.push('窄档中心偏移超过 5 mV');
+   if(fail[2])errors.push(specs[i-1]+' 和 '+specs[i]+' mV 档的宽度增量小于 2 mV');
+  }
+  last=w;
+ });
+ find('#summary').textContent=errors.length?errors.join('。')+'。':'通过表内三项检查。接下来测换档毛刺和恢复时间。';
+ find('#summary').className=errors.length?'bad':'pass';
+}
+find('#gap').onclick=()=>preset([10,17,18,25,30]);
+find('#shift').onclick=()=>preset(specs,6);
+find('#ok').onclick=()=>preset(specs);
+find('#gap').click();
+</script>
+</html>

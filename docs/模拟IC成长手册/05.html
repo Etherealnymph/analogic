@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN" data-page="05">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上海、深圳、北京模拟 IC 校招 · AnalogIC</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<script defer src="live.js"></script>
+<link rel="stylesheet" href="speech.css">
+<script defer src="speech.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">跳到正文</a>
+<header><div class="bar">
+<a class="home" href="../../index.html#handbook">← AnalogIC</a>
+<a class="brand" href="index.html">模拟 IC 成长手册</a>
+<div class="narrator" role="group" aria-label="正文朗读">
+<button class="narrate" type="button">朗读正文</button>
+<button class="end-speech" type="button" hidden>停止</button>
+<select class="speech-rate" aria-label="朗读语速" title="朗读语速"><option value="0.75">0.75 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option><option value="1.75">1.75 倍</option><option value="2">2 倍</option></select>
+<select class="speech-voice" aria-label="本机中文语音" title="本机中文语音" hidden></select>
+<span class="speech-count" hidden></span>
+<span class="speech-message" role="status" hidden></span>
+</div>
+<button type="button" id="menu" aria-controls="chapters" aria-expanded="false">篇目</button>
+<a href="#top" class="up">回到页首 ↑</a>
+</div></header>
+<main>
+<nav id="chapters" aria-label="手册篇目"><a href="index.html">手册目录</a><b>课程与设计</b><a href="01.html"><small>01</small>模拟 IC 方向选择</a><a href="02.html"><small>02</small>本科课程与实验训练</a><a href="03.html"><small>03</small>两级运放设计与仿真</a><a href="04.html"><small>04</small>读研与课题组选择</a><b>求职与入职</b><a href="05.html" aria-current="page"><small>05</small>上海、深圳、北京模拟 IC 校招</a><a href="06.html"><small>06</small>校招岗位与薪资对照</a><a href="07.html"><small>07</small>模拟 IC 面试练习</a><a href="08.html"><small>08</small>劳动合同核对表</a><a href="09.html"><small>09</small>薪资与福利协商</a><a href="10.html"><small>10</small>入职与转岗</a><b>生活与选择</b><a href="11.html"><small>11</small>大学初恋与相处</a><a href="life.html">大二生活、AI 与家庭开支</a><a href="dialogue.html">五类沟通场景与网络风险</a><a href="years.html">普通家庭十年规划（2027—2036）</a><b>延伸阅读</b><a href="read-写给二十多岁的你——二十条人生建议.html">写给二十多岁的你——二十条人生建议</a><b>实验室</b><a href="experiments.html">前仿真实验选读</a><a href="模拟IC大二实战/从两码之差开始学模拟IC.html">SAR ADC 互动练习</a></nav>
+<div class="paper">
+<article id="article"><h1>上海、深圳、北京模拟 IC 校招</h1><nav aria-label="本篇小节" class="contents"><a href="#s1">一、三地岗位样本</a><a href="#s2">二、项目简历</a><a href="#s3">三、实习与秋招时间表</a><a href="#s4">四、投递与初面</a><a href="#s5">五、四周投递记录</a><a href="#s6">六、面试反问</a></nav>
+
+<p>搜“模拟 IC 设计工程师”，同一家公司的三个结果，点进去可能分别是音频转换器、开关电源和高速接口。投音频组，面试官可能请你当场算 ADC 的频谱。换到电源组，可能刚画完框图就得接着画负载阶跃。同一段项目经历，简历里最先写哪张图，就取决于你投给谁。</p>
+<p>就你手头的 SAR ADC 和五档比较器，先看数据转换、精密信号链和模拟前端，能用上已经做过的练习。想投电源、驱动，再补环路和保护。喜欢高速接口，就给时钟和噪声多留点时间。</p>
+<h2 id="s1">一、三地岗位样本</h2>
+<p>下表以 2027 届招聘简章及 2026 年发布的职位页为主，另列一条未注明届别的企业招聘资料。到自己毕业那年，记得重查哪些组还在招。最后一列是备考建议，企业的要求看原页。</p>
+<div aria-label="城市、企业和岗位原页、学历或页面条件、面试前补的一张图" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">城市</th>
+<th style="text-align:center">企业和岗位原页</th>
+<th style="text-align:center">学历或页面条件</th>
+<th style="text-align:center">面试前补的一张图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">上海</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://job.tju.edu.cn/recruitment/content/type/2/id/6432.html" rel="noreferrer">瑞芯微 · Audio Codec</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">硕士及以上，ADC／DAC</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">固定输入幅度，对比两种输入频率的频谱及误差来源</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">上海</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://job.tju.edu.cn/recruitment/content/type/2/id/6432.html" rel="noreferrer">瑞芯微 · 电源</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">硕士及以上，DC-DC</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">一次负载阶跃，标出电感电流和输出电压的恢复</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">上海</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://job.tju.edu.cn/recruitment/content/type/2/id/6432.html" rel="noreferrer">瑞芯微 · SerDes</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">硕士及以上，PLL、CDR 等</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">加抖动前后采样点分布及其假设</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">上海</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://career.nankai.edu.cn/correcruit/content/id/116449.html" rel="noreferrer">南芯 · 模拟 IC</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">该页列本科</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">从规格、仿真到测试要求的对照表</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">上海</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://career.ecnu.edu.cn/career/xjhxx/view/240434941618425856" rel="noreferrer">旋智 · 模拟电路</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">硕士及以上，驱动、电源与信号链</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">门限随温度、斜率与负载的变化</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">深圳</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://jiuye.uestc.edu.cn/career/recruitment/online/fzt0xmx3yznm" rel="noreferrer">思远 · 模拟 IC</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">硕士及以上，也列珠海</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">低功耗检测电路的响应时间与电流</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">深圳</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://gdjy.hfut.edu.cn/detail/job?career_id=694329&amp;id=3226083" rel="noreferrer">峰岹 · 模拟 IC</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">单岗列硕士及以上</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">过流检测的门限、延时和误触发案例</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">北京</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://job.hust.edu.cn/zpinfo1/2407265.htm" rel="noreferrer">圣邦 · 高速接口</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">硕士</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">眼图上的异常怎样对应采样时刻</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">北京</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://job.hust.edu.cn/zpinfo1/2407265.htm" rel="noreferrer">圣邦 · 马达驱动</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">硕士</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">开关干扰下保护电路的误触发统计</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">北京</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://career.nankai.edu.cn/company/index/sxid/175/id/22225.html" rel="noreferrer">思凌科 · 模拟集成电路设计</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">本科及以上，企业介绍未标届别</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">比较器从设计、版图到台架验证的测试点</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">北京</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://career.nankai.edu.cn/correcruit/content/id/76962.html" rel="noreferrer">科通电子继电器总厂 · 产品设计师（模拟 IC）</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">页面硕士，正文本科及以上且接收应届，先核实</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">画一张小规模晶体管级电路并说明流片接口要求</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">北京、上海、深圳</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://job.hust.edu.cn/zpinfo1/2407265.htm" rel="noreferrer">圣邦 · 信号链</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">硕士</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">放大器、采样和量化各占多少误差</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">北京、上海、深圳</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://job.hust.edu.cn/zpinfo1/2407265.htm" rel="noreferrer">圣邦 · 电源</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">硕士</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">供电与负载变化分开测试的结果</div></td>
+</tr>
+<tr>
+<td data-label="城市" style="text-align:center"><div class="cell">北京、上海、深圳</div></td>
+<td data-label="企业和岗位原页" style="text-align:center"><div class="cell"><a href="https://www.chipanalog.com/about/career/campus" rel="noreferrer">川土 · IC 模拟设计</a></div></td>
+<td data-label="学历或页面条件" style="text-align:center"><div class="cell">硕士及以上</div></td>
+<td data-label="面试前补的一张图" style="text-align:center"><div class="cell">同一模块从原理图、版图到计划如何实测</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>有的简章把上海、深圳、北京写在一行，具体到某个组，办公地点可能只有一个。电话里不妨问得直白一点。“这个岗位编号归哪个产品组？发录用通知以前，工作城市能定下来吗？要是调剂，我能跟那边的主管先聊一次吗？” 报价见<a href="06.html">校招岗位和薪资对照</a>。</p>
+<h2 id="s2">二、项目简历</h2>
+<h3 id="p2-1">2.1 数据转换与精密信号链</h3>
+<p>把 SAR ADC 放在简历上半页。交代参考了哪篇论文、测试台是谁搭的，留下几行写自己亲自查过的一处偏差。下面这段适合已经动手复核、能解释每个数字的同学。</p>
+<blockquote>
+<p>参与复现 10 位、50 MS/s 单调切换 SAR ADC。复核 TT 前仿真时，发现输入 0.604 V，输出比理想值高 2 码。逐次检查比较时钟和锁存结果，前八次判决一致，到 D1 首次不同。用静态扫描和两组正弦分别估算转换增益，结果均比理想值高约 0.9%。位间建立时间和顶板负载的影响还需分开验证。</p>
+</blockquote>
+<p>下面补一行“理想电容、行为级控制，尚未做全码静态线性度测试和硅片实测”。论文里的实测成绩留给论文作者。自己准备一张能在白板上重画的时序图，讲清采样、比较、电容切换和转换结束发生在什么时候。课题组没同意公开的工艺文件、工程包和截图别发出去。</p>
+<h3 id="p2-2">2.2 传感器、电源检测与驱动</h3>
+<p>这次把五档比较器排到前面。假如大创还在定方案，可以讲讲你们打算怎样判断多出来的两档有没有用。</p>
+<blockquote>
+<p>参与制定 10 至 30 mV 五档迟滞比较器的验证方案。分别检查各档宽度误差、相邻档差和门限中心偏移。计划给固定档与自动模式输入同一段带干扰的微弱信号，比较误报、漏检、恢复时间和控制电路的耗流。</p>
+</blockquote>
+<p>第二项可以放测过的两级运放或电流镜。负载多大、供电多少、在哪组条件下失效，留给面试官一处能接着问的细节。要投开关电源，值得另外花时间做一页环路实验。</p>
+<h2 id="s3">三、实习与秋招时间表</h2>
+<div aria-label="时间、具体动作、结束条件" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">时间</th>
+<th style="text-align:center">具体动作</th>
+<th style="text-align:center">结束条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">大二下</div></td>
+<td data-label="具体动作" style="text-align:center"><div class="cell">读 12 份岗位，选 3 位老师，完成一次复算和一次汇报</div></td>
+<td data-label="结束条件" style="text-align:center"><div class="cell">有人能指出作品中一处没验证的假设</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">大二暑假</div></td>
+<td data-label="具体动作" style="text-align:center"><div class="cell">争取校内实验室、短期跟测或可持续的设计练习</div></td>
+<td data-label="结束条件" style="text-align:center"><div class="cell">留下三页能对外展示的材料</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">大三上</div></td>
+<td data-label="具体动作" style="text-align:center"><div class="cell">补版图、验证和技术英语，两次模拟面试</div></td>
+<td data-label="结束条件" style="text-align:center"><div class="cell">能现场改一个参数，先预测再复算</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">大三寒假至下学期</div></td>
+<td data-label="具体动作" style="text-align:center"><div class="cell">盯暑期实习窗口，核实届别、最短到岗周期、学校审批、住宿</div></td>
+<td data-label="结束条件" style="text-align:center"><div class="cell">每个申请都有明确投递记录和联系人</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">毕业前一学年</div></td>
+<td data-label="具体动作" style="text-align:center"><div class="cell">提前关注提前批、秋招和补录。读研则按硕士毕业年份重新排</div></td>
+<td data-label="结束条件" style="text-align:center"><div class="cell">取得书面录用并核对条件，继续保留升学或次选方案</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>暑期实习和秋招的开放时间，每家公司都可能不同。平时看企业校招官网、学校就业网和目标城市高校的宣讲页。先搜“模拟设计、模拟前端、混合信号”，结果太杂，就换成模块名，比如 ADC、AFE、PMIC、Bandgap、LDO、PLL、SerDes、Sensor Interface。加上城市、届别和“实习”或“校招”。看到转载，回原页核对编号和城市。</p>
+<h2 id="s4">四、投递与初面</h2>
+<p>拿到职位说明，把“必须满足”和“有则优先”分开看。写着“有流片经验优先”，而你只做到前仿，可以如实写下进度，再附上后面准备怎么测。学历和届别按实际情况填。</p>
+<p>认识在那家工作的师兄师姐，可以先请教岗位，再问内推。</p>
+<blockquote>
+<p>师兄你好，我在看你们上海做音频转换器的岗位，编号是［编号］。我最近在查一个 SAR 的码值偏差。这个组招实习生，更看重采样电路还是系统建模？如果方向合适，能麻烦你帮我内推吗？</p>
+</blockquote>
+<p>先弄清自己投过的职位还能不能内推。给陌生人发简历时，别把证件、账号也交出去。材料不必太长，一页简历加三页作品就能放下规格与分工、实验和反例、结论和没测的部分。文件名带上姓名、岗位和届别。发之前换个设备打开 PDF，尤其看公式和联系方式。</p>
+<p>过了对方说好的时间还没消息，可以问一次。确实有另一家在等答复，才加上截止日期。</p>
+<blockquote>
+<p>您好，我上周三参加了［团队］的技术面，还需要补什么材料吗？另一份录用要在［日期］前答复，方便告诉我这边大概什么时候有结果吗？</p>
+</blockquote>
+<p>面完趁还记得，写下原题、当时用了什么假设、对方追问的是哪一步。回去把漏掉的条件补上，最好做一次小实验，再录两分钟听听自己现在怎么答。等消息的时候，其他合适的岗位照常投。</p>
+<h2 id="s5">五、四周投递记录</h2>
+<div aria-label="观察、先核实、下一轮只改一件事" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">观察</th>
+<th style="text-align:center">先核实</th>
+<th style="text-align:center">下一轮只改一件事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="观察" style="text-align:center"><div class="cell">投了不少，几乎无笔试</div></td>
+<td data-label="先核实" style="text-align:center"><div class="cell">有没有把一家多平台转载算了几次，届别和地区是否匹配</div></td>
+<td data-label="下一轮只改一件事" style="text-align:center"><div class="cell">选同等匹配的岗位，比较换掉简历第一项后的回复</div></td>
+</tr>
+<tr>
+<td data-label="观察" style="text-align:center"><div class="cell">首面总卡在基本功</div></td>
+<td data-label="先核实" style="text-align:center"><div class="cell">在白板上能否画小信号图，能否估数量级</div></td>
+<td data-label="下一轮只改一件事" style="text-align:center"><div class="cell">每天闭卷推一道曾经答不出的题</div></td>
+</tr>
+<tr>
+<td data-label="观察" style="text-align:center"><div class="cell">项目被追问几句就说不下去</div></td>
+<td data-label="先核实" style="text-align:center"><div class="cell">哪些数字来自论文、脚本或队友</div></td>
+<td data-label="下一轮只改一件事" style="text-align:center"><div class="cell">亲自复跑一个最坏工况，备好测量定义</div></td>
+</tr>
+<tr>
+<td data-label="观察" style="text-align:center"><div class="cell">终面后没结果</div></td>
+<td data-label="先核实" style="text-align:center"><div class="cell">名额、部门匹配和审批时间是否清楚</div></td>
+<td data-label="下一轮只改一件事" style="text-align:center"><div class="cell">询问进度，继续投递其他独立团队</div></td>
+</tr>
+<tr>
+<td data-label="观察" style="text-align:center"><div class="cell">只收到相邻岗</div></td>
+<td data-label="先核实" style="text-align:center"><div class="cell">是否喜欢测试开发、应用或版图本身</div></td>
+<td data-label="下一轮只改一件事" style="text-align:center"><div class="cell">约在岗工程师谈一周做什么，再决定是否接受</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>一家公司的同一职位在三个网站出现，投递表里只占一行。手头只有几次面试时，先看每次停在哪一步，不必急着算成功率。</p>
+<div aria-label="公司／团队／编号、城市与届别、硬条件、我能举证的要求、缺口、投递／反馈时间、下一步与截止日" class="table" role="region" tabindex="0"><table class="wide">
+<thead>
+<tr>
+<th style="text-align:center">公司／团队／编号</th>
+<th style="text-align:center">城市与届别</th>
+<th style="text-align:center">硬条件</th>
+<th style="text-align:center">我能举证的要求</th>
+<th style="text-align:center">缺口</th>
+<th style="text-align:center">投递／反馈时间</th>
+<th style="text-align:center">下一步与截止日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="公司／团队／编号" style="text-align:center"><div class="cell">示例 · 音频 ADC 组</div></td>
+<td data-label="城市与届别" style="text-align:center"><div class="cell">上海／按当届核对</div></td>
+<td data-label="硬条件" style="text-align:center"><div class="cell">硕士</div></td>
+<td data-label="我能举证的要求" style="text-align:center"><div class="cell">SAR 误差分析</div></td>
+<td data-label="缺口" style="text-align:center"><div class="cell">音频带内噪声</div></td>
+<td data-label="投递／反馈时间" style="text-align:center"><div class="cell">仅作研究</div></td>
+<td data-label="下一步与截止日" style="text-align:center"><div class="cell">周五询问实习资格</div></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s6">六、面试反问</h2>
+<ul>
+<li>“去年招进来的同事，半年时自己在做哪块电路？第一张图是谁帮忙看的？”</li>
+<li>“要是我负责的模块回片后在低温下出了问题，我能不能跟着去实验室查？”</li>
+<li>“职位里写了混合信号。新人平常画原理图多，还是做行为模型和回归验证多？写文档大概要花多少时间？”</li>
+<li>“上一次流片前大家忙了多久，后来怎么调休的？平时在什么园区上班？”</li>
+</ul>
+<p>如果主管说去了就能跟着做设计，招聘人员却说先去外地支持客户，先别急着选一句爱听的。请两边把实际工作地点、第一项任务和预计持续时间说清楚，再决定签不签。</p>
+
+
+</article>
+<div class="source"><a data-disk="%E6%A8%A1%E6%8B%9FIC%E6%9C%AC%E7%A7%91%E7%94%9F%E6%8C%87%E5%8D%97/05-%E4%B8%8A%E6%B5%B7%E6%B7%B1%E5%9C%B3%E5%8C%97%E4%BA%AC%E7%9A%84%E6%A8%A1%E6%8B%9FIC%E6%B1%82%E8%81%8C%E5%AE%9E%E6%88%98.md" hidden download>本篇 Markdown</a><a href="#top">回到页首 ↑</a></div>
+<nav class="adjacent" aria-label="篇间导航"><a href="04.html"><small>上一篇</small>读研与课题组选择</a><a href="06.html"><small>下一篇</small>校招岗位与薪资对照</a></nav>
+</div>
+</main>
+</body>
+</html>

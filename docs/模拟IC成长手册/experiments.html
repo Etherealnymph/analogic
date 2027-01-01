@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-page="experiments">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前仿真实验选读 · AnalogIC</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<script defer src="live.js"></script>
+<link rel="stylesheet" href="speech.css">
+<script defer src="speech.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">跳到正文</a>
+<header><div class="bar">
+<a class="home" href="../../index.html#handbook">← AnalogIC</a>
+<a class="brand" href="index.html">模拟 IC 成长手册</a>
+<div class="narrator" role="group" aria-label="正文朗读">
+<button class="narrate" type="button">朗读正文</button>
+<button class="end-speech" type="button" hidden>停止</button>
+<select class="speech-rate" aria-label="朗读语速" title="朗读语速"><option value="0.75">0.75 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option><option value="1.75">1.75 倍</option><option value="2">2 倍</option></select>
+<select class="speech-voice" aria-label="本机中文语音" title="本机中文语音" hidden></select>
+<span class="speech-count" hidden></span>
+<span class="speech-message" role="status" hidden></span>
+</div>
+<button type="button" id="menu" aria-controls="chapters" aria-expanded="false">篇目</button>
+<a href="#top" class="up">回到页首 ↑</a>
+</div></header>
+<main>
+<nav id="chapters" aria-label="手册篇目"><a href="index.html">手册目录</a><b>课程与设计</b><a href="01.html"><small>01</small>模拟 IC 方向选择</a><a href="02.html"><small>02</small>本科课程与实验训练</a><a href="03.html"><small>03</small>两级运放设计与仿真</a><a href="04.html"><small>04</small>读研与课题组选择</a><b>求职与入职</b><a href="05.html"><small>05</small>上海、深圳、北京模拟 IC 校招</a><a href="06.html"><small>06</small>校招岗位与薪资对照</a><a href="07.html"><small>07</small>模拟 IC 面试练习</a><a href="08.html"><small>08</small>劳动合同核对表</a><a href="09.html"><small>09</small>薪资与福利协商</a><a href="10.html"><small>10</small>入职与转岗</a><b>生活与选择</b><a href="11.html"><small>11</small>大学初恋与相处</a><a href="life.html">大二生活、AI 与家庭开支</a><a href="dialogue.html">五类沟通场景与网络风险</a><a href="years.html">普通家庭十年规划（2027—2036）</a><b>延伸阅读</b><a href="read-写给二十多岁的你——二十条人生建议.html">写给二十多岁的你——二十条人生建议</a><b>实验室</b><a href="experiments.html" aria-current="page">前仿真实验选读</a><a href="模拟IC大二实战/从两码之差开始学模拟IC.html">SAR ADC 互动练习</a></nav>
+<div class="paper">
+<article id="article"><h1>前仿真实验选读</h1>
+<p class="byline">2026 年 12 月 28 日至 30 日　·　七组实验与九讲视频</p><nav aria-label="本篇小节" class="contents"><a href="#s1">一、电流源失配与 DNL</a><a href="#s2">二、差分对与五管 OTA</a><a href="#s3">三、流水线 ADC 与循环 ADC</a><a href="#s4">四、10 位 ADC 与电容 DAC</a><a href="#s5">五、带隙基准与输出电流</a><a href="#s6">六、1.2 V LDO 启动与负载跳变</a><a href="#s7">七、单调切换 SAR ADC</a><a href="#s8">八、模拟集成电路九讲</a></nav>
+<p>第一次看这些报告，建议先看电流舵 DAC 的第 31 码和第 32 码。只读两个数，就能查出这一步对电流源失配有多敏感。下文的数字取自各工程保存的前仿真记录。</p>
+<p class="offline">从本机完整工程打开首页，可在各节末尾查看原始图表、仿真报告和视频。</p><h2 id="s1">一、电流源失配与 DNL</h2>
+<p>从 31 走到 32，二进制的低五位一起从 1 变成 0，高一位从 0 变成 1。这时两组电流的差额决定了输出往前走多大一步。</p>
+<p>在读数台点“看 31 → 32”，记录相邻两码的输出差。把 U5 栅压升高 2 mV 后，步长由 1.234 mV 缩到 0.396 mV。虽然还在往上走，这一步已经短了约 68%。再往前、往后各看一码，看看变化集中在哪儿。要换成 DNL，按读数台采用的满量程和 1023 个间隔计算理想步长。</p>
+<p class="disk-actions" hidden=""><a data-disk="../../pre-simulation/20261230-CurrentDNL/film/仿真读数台.html">仿真读数台</a>　<a data-disk="../../pre-simulation/20261230-CurrentDNL/film/互动课堂.html">三道随堂题</a>　<a data-disk="../../pre-simulation/20261230-CurrentDNL/仿真报告.pdf">仿真报告</a></p>
+<h2 id="s2">二、差分对与五管 OTA</h2>
+<p>同一组电阻负载差分对，换掉理想尾电流源后，输入共模下限从 0.542 V 抬到 0.747 V。先在原理图上标出多出来的 205 mV 可能落在哪只管子上，再去查边界附近的工作点。报告同时检查器件工作区、尾电流和源极节点电压，找出最先越界的那一项。</p>
+<p>换到五管 OTA，先试单管查表，选定电流和沟道长度，再看尺寸表给出的宽度。用算出来的值跑一次直流工作点，记录原来估计的漏源电压和实际读数差多少。</p>
+<p class="disk-actions" hidden=""><a data-disk="../../pre-simulation/20261228-OTA5/五管OTA-单管查表.html">单管查表</a>　<a data-disk="../../pre-simulation/20261228-OTA5/五管OTA-尺寸计算表.html">尺寸计算表</a>　<a data-disk="../../pre-simulation/20261228-OTA5/02-会话速查.html">工作点与仿真读数</a></p>
+<h2 id="s3">三、流水线 ADC 与循环 ADC</h2>
+<p>输入 0.3 V，两条路径的输出码都是 102。第 2、4 级分别加入 −50 mV 和 +50 mV 失调，开启校正后，这个输入点仍然得到 102。若只能多测几个点，试试码边界两侧，看看切换发生在哪里。</p>
+<p class="disk-actions" hidden=""><a data-disk="../../pre-simulation/20261229-ADCDAC/results.png">ADC 与 DAC 课件实验图</a>　<a data-disk="../../pre-simulation/ADC-3D-Deep/互动课堂.html">ADC 互动课堂</a></p>
+<h2 id="s4">四、10 位 ADC 与电容 DAC</h2>
+<p>10 位版本同样输入 0.3 V，输出码是 819。要比较两个版本，先把输入量程和位数写在纸上。这个版本还检查了 1024 个码中心，足以逐码看输出是否匹配。想知道码宽，还得找相邻的转换边界。</p>
+<p>桥接 DAC 加入 50 fF 和 20 fF 寄生电容后，补偿前最小步长是 0.956480 mV，补偿后是 0.977516 mV。把两条步长曲线叠在一起，找出差异最大的几次进位。</p>
+<p class="disk-actions" hidden=""><a data-disk="../../pre-simulation/20261229-ADCDAC10/compare.png">补偿前后对照图</a>　<a data-disk="../../pre-simulation/20261229-ADCDAC10/preview.png">10 位电路图</a></p>
+<h2 id="s5">五、带隙基准与输出电流</h2>
+<p>在 TT、27 ℃、1.8 V 下，100 µA 支路的仿真值为 99.99895 µA。只看这一行，很容易忽略温度。把温度从 0 ℃ 扫到 80 ℃，本组记录给出的电流温漂是 42.83 ppm/℃。再换一组工艺角，看看哪条曲线离目标最近，哪条最平。</p>
+<p class="disk-actions" hidden=""><a data-disk="../../pre-simulation/20261229-Bandgap/corners.png">工艺角对照图</a>　<a data-disk="../../pre-simulation/20261229-Bandgap/仿真报告.pdf">仿真报告</a></p>
+<h2 id="s6">六、1.2 V LDO 启动与负载跳变</h2>
+<p>在 TT、27 ℃、1.8 V 供电、2.4 kΩ 负载下，硬启动峰值为 1.22027 V，软启动降到了 1.20021 V。把启动曲线放大，软启动中途还有一次回落。挑一个下游电路能接受的电压范围，量一量从上电到输出进入该范围且不再离开，一共用了多久。</p>
+<p>再翻到 100 ns 边沿的负载跳变记录。以 1.2 V 为基准，欠冲为 34.68 mV，过冲为 30.36 mV。启动和负载跳变是两次不同的测试，读数时先核对激励。</p>
+<p class="disk-actions" hidden=""><a data-disk="../../pre-simulation/20261229-LDO/start.png">启动波形</a>　<a data-disk="../../pre-simulation/20261229-LDO/step.png">负载跳变</a>　<a data-disk="../../pre-simulation/20261229-LDO/仿真报告.pdf">仿真报告</a></p>
+<h2 id="s7">七、单调切换 SAR ADC</h2>
+<p>50 MS/s 下，每个采样周期有 20 ns。这组前仿真的四个周期各完成十次判决，最长转换时间为 10.280 ns。固定输入 0.604 V 时输出 823，按本例的量化规则应为 821。</p>
+<p>打开<a href="模拟IC大二实战/从两码之差开始学模拟IC.html#sar">逐位判决练习</a>，分别点 D9 和 D1。哪一次比较最早出现残差偏移？哪一次才改变了输出位？练习页和这份报告各自使用留存数据，比较频谱时请核对对应的记录。</p>
+<p class="disk-actions" hidden=""><a data-disk="../../pre-simulation/20261229-LiuSAR/tran.png">时域波形</a>　<a data-disk="../../pre-simulation/20261229-LiuSAR/fft.png">频谱</a>　<a data-disk="../../pre-simulation/20261229-LiuSAR/仿真报告.pdf">仿真报告</a></p>
+<h2 id="s8">八、模拟集成电路九讲</h2>
+<p>第 1 讲从五管 OTA 开始，第 2、3 讲可以对照看两版 ADC 和 DAC。第 4、5 讲讲基准与稳压，第 6、7 讲回到逐次逼近和电流源失配。想先看采样和量化过程，可以从最后两讲开始。</p>
+<p class="disk-actions" hidden=""><a data-disk="../../pre-simulation/IC-Cinema/B站投稿/选集.html">九讲选集</a>　<a data-disk="../../pre-simulation/IC-Cinema/B站投稿/选集.html#7">第七讲</a>　<a data-disk="../../pre-simulation/ADC-3D-Lesson/ADC-3D.mp4">ADC 三维演示</a></p>
+</article>
+<div class="source"><a data-disk="%E5%AE%9E%E9%AA%8C%E9%80%89%E8%AF%BB.md" hidden download>本篇 Markdown</a><a href="#top">回到页首 ↑</a></div>
+<nav class="adjacent" aria-label="篇间导航"><a href="read-写给二十多岁的你——二十条人生建议.html"><small>上一篇</small>写给二十多岁的你——二十条人生建议</a><a href="index.html"><small>返回</small>手册目录</a></nav>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+.narrator{display:flex;align-items:center;gap:8px;margin-left:auto;position:relative;font:14px/1.5 "Times New Roman","Microsoft YaHei",SimSun}
+.narrator [hidden]{display:none!important}
+.narrator button,.narrator select{display:block;margin:0;cursor:pointer;font:inherit;color:inherit;background:var(--paper,#fff);border:1px solid var(--line,#ccc);border-radius:6px;height:34px;padding:3px 9px}
+.narrator select{padding:3px 4px;max-width:118px;text-overflow:ellipsis}
+.narrator button:hover,.narrator select:hover{border-color:currentColor}
+.narrator .narrate{display:flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;font-weight:bold}
+.narrate:before{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.narrator[data-state=reading] .narrate:before{height:12px;width:4px;border-block:0;border-inline:3px solid currentColor}
+.speech-count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.speech-message{position:absolute;top:calc(100% + 6px);left:0;width:max-content;max-width:min(72vw,320px);padding:9px 12px;border-radius:6px;border:1px solid var(--line,#ccc);background:var(--paper,#fff);box-shadow:0 4px 12px #0001}
+.speaking-now{background:var(--shade,#eef1f1);box-shadow:inset 3px 0 currentColor;outline-offset:2px}
+tr.speaking-now{outline:2px solid currentColor;outline-offset:-2px}h2.speaking-now{padding-left:.55em}
+.speech-lab{position:sticky;z-index:9;top:0;border-bottom:1px solid var(--line);background:white;padding:9px 12px}
+.speech-lab .narrator{max-width:870px;margin:auto}
+.speech-lab+main section,.speech-lab+main h3{scroll-margin-top:72px}
+@media(max-width:950px){.narrator{gap:5px}.bar{gap:.7em}.speech-voice{max-width:90px!important}.speech-count{font-size:12px}.speech-message{left:auto;right:0}}
+@media(max-width:820px){
+.bar{flex-wrap:wrap;gap:0 .7em;padding:8px 0}.bar .narrator{order:4;width:100%;margin-top:7px}
+:root[data-page]{scroll-padding-top:110px}
+#chapters{top:91px;max-height:calc(100dvh - 91px)}.lookup{top:91px}
+.narrator button,.narrator select{height:32px;padding:2px 6px;font-size:13px}
+.narrator .speech-voice{max-width:105px!important;min-width:0;flex-shrink:2}
+.speech-message{right:auto;left:0}
+.narrator .end-speech{flex:none}
+}
+@media(max-width:380px){.speech-count{display:none}.narrator .speech-voice{max-width:90px!important}}
+@media print{.narrator,.speech-lab{display:none}.speaking-now{outline:0}}

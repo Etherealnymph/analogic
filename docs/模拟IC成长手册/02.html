@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN" data-page="02">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本科课程与实验训练 · AnalogIC</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<script defer src="live.js"></script>
+<link rel="stylesheet" href="speech.css">
+<script defer src="speech.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">跳到正文</a>
+<header><div class="bar">
+<a class="home" href="../../index.html#handbook">← AnalogIC</a>
+<a class="brand" href="index.html">模拟 IC 成长手册</a>
+<div class="narrator" role="group" aria-label="正文朗读">
+<button class="narrate" type="button">朗读正文</button>
+<button class="end-speech" type="button" hidden>停止</button>
+<select class="speech-rate" aria-label="朗读语速" title="朗读语速"><option value="0.75">0.75 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option><option value="1.75">1.75 倍</option><option value="2">2 倍</option></select>
+<select class="speech-voice" aria-label="本机中文语音" title="本机中文语音" hidden></select>
+<span class="speech-count" hidden></span>
+<span class="speech-message" role="status" hidden></span>
+</div>
+<button type="button" id="menu" aria-controls="chapters" aria-expanded="false">篇目</button>
+<a href="#top" class="up">回到页首 ↑</a>
+</div></header>
+<main>
+<nav id="chapters" aria-label="手册篇目"><a href="index.html">手册目录</a><b>课程与设计</b><a href="01.html"><small>01</small>模拟 IC 方向选择</a><a href="02.html" aria-current="page"><small>02</small>本科课程与实验训练</a><a href="03.html"><small>03</small>两级运放设计与仿真</a><a href="04.html"><small>04</small>读研与课题组选择</a><b>求职与入职</b><a href="05.html"><small>05</small>上海、深圳、北京模拟 IC 校招</a><a href="06.html"><small>06</small>校招岗位与薪资对照</a><a href="07.html"><small>07</small>模拟 IC 面试练习</a><a href="08.html"><small>08</small>劳动合同核对表</a><a href="09.html"><small>09</small>薪资与福利协商</a><a href="10.html"><small>10</small>入职与转岗</a><b>生活与选择</b><a href="11.html"><small>11</small>大学初恋与相处</a><a href="life.html">大二生活、AI 与家庭开支</a><a href="dialogue.html">五类沟通场景与网络风险</a><a href="years.html">普通家庭十年规划（2027—2036）</a><b>延伸阅读</b><a href="read-写给二十多岁的你——二十条人生建议.html">写给二十多岁的你——二十条人生建议</a><b>实验室</b><a href="experiments.html">前仿真实验选读</a><a href="模拟IC大二实战/从两码之差开始学模拟IC.html">SAR ADC 互动练习</a></nav>
+<div class="paper">
+<article id="article"><h1>本科课程与实验训练</h1><nav aria-label="本篇小节" class="contents"><a href="#s1">一、基础课与工作点分析</a><a href="#s2">二、课本电路与仿真实验</a><a href="#s3">三、四年课程安排</a><a href="#s4">四、SAR ADC 两码偏差</a><a href="#s5">五、实验复现记录</a></nav>
+
+<h2 id="s1">一、基础课与工作点分析</h2>
+<p>下周要讲差分对，今晚复习模电就用自己的原理图。先在纸上估算输出电阻，再调出直流工作点，把每只管子的输出电导代进去。要是手算值正好大了一倍，沿着输出节点找找，有没有漏掉一条并联支路？</p>
+<div aria-label="优先级、课程、课后自测" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">优先级</th>
+<th style="text-align:center">课程</th>
+<th style="text-align:center">课后自测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="优先级" style="text-align:center"><div class="cell">第一层</div></td>
+<td data-label="课程" style="text-align:center"><div class="cell">电路、模电、半导体器件</div></td>
+<td data-label="课后自测" style="text-align:center"><div class="cell">画出小信号等效电路，解释偏置、电压余量、增益和摆幅</div></td>
+</tr>
+<tr>
+<td data-label="优先级" style="text-align:center"><div class="cell">第一层</div></td>
+<td data-label="课程" style="text-align:center"><div class="cell">信号与系统、自动控制、复变函数相关内容</div></td>
+<td data-label="课后自测" style="text-align:center"><div class="cell">从极点、零点和反馈关系预判波形，解释振铃为什么出现</div></td>
+</tr>
+<tr>
+<td data-label="优先级" style="text-align:center"><div class="cell">第二层</div></td>
+<td data-label="课程" style="text-align:center"><div class="cell">概率统计、随机信号</div></td>
+<td data-label="课后自测" style="text-align:center"><div class="cell">区分工艺偏移与局部失配，读懂直方图、噪声谱和积分带宽</div></td>
+</tr>
+<tr>
+<td data-label="优先级" style="text-align:center"><div class="cell">第二层</div></td>
+<td data-label="课程" style="text-align:center"><div class="cell">数电、计算机基础、Python 或 MATLAB</div></td>
+<td data-label="课后自测" style="text-align:center"><div class="cell">理解采样时序，批量处理仿真结果，自动找出失败条件</div></td>
+</tr>
+<tr>
+<td data-label="优先级" style="text-align:center"><div class="cell">随方向加深</div></td>
+<td data-label="课程" style="text-align:center"><div class="cell">电力电子、电磁场、通信原理、数字信号处理</div></td>
+<td data-label="课后自测" style="text-align:center"><div class="cell">分别支撑电源、高速和射频、数据转换等方向</div></td>
+</tr>
+<tr>
+<td data-label="优先级" style="text-align:center"><div class="cell">贯穿始终</div></td>
+<td data-label="课程" style="text-align:center"><div class="cell">技术英语与写作</div></td>
+<td data-label="课后自测" style="text-align:center"><div class="cell">读懂英文数据手册的脚注，用一页纸解释一次设计取舍</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>课外每周要是还能腾出六小时，可以拿两小时推导做题，两小时画电路、跑仿真，剩下两小时整理数据，找同学或老师看一次。考试周先复习。想推免，早点查学院当届细则，尤其是排名怎么算、哪些课有要求、英语门槛和申请时间。</p>
+<p>练自动化用公开模型就能开始。先手工测一个点，再写脚本扫一遍。结果对不上时，手里有一份能回头查的记录。向外部工具提问时换成公开的简化例子，工艺文件、未公开电路和客户数据留在获准的环境里。</p>
+<h2 id="s2">二、课本电路与仿真实验</h2>
+<p>从一只 MOS 管开始。固定沟道长度、漏源电压和体偏置，扫栅源电压，记录电流、跨导 gm、输出电阻 ro 和跨导电流比 gm/ID。换个沟道长度再跑一次。把两组曲线放在一起看，同样的电流密度下，哪一组增益潜力高，寄生电容又大了多少？换工艺、换偏置时，记得重新查表。</p>
+<p>接着画电流镜、共源级、差分对和有源负载。看图时试着把输入共模电压一点点往上推，先猜哪只管最先没了电压余量。把答案写在纸边，再去扫共模。猜错了，沿着那条支路把电压重新加一遍。</p>
+<p>接成反馈电路以后，给它一小一大两个阶跃。小阶跃适合拿来和环路增益、相位裕度、带宽相互印证。大阶跃要是拖了很久才恢复，看看输出是不是有一段几乎以固定斜率爬升，有没有哪个节点进了饱和。</p>
+<p>第一次画版图，选一对需要匹配的电流镜就够忙一阵。两只管子朝向一样吗，左右邻居一样吗，到电源的走线压降差多少？按工艺规则做设计规则检查 DRC、版图与原理图一致性检查 LVS，再做寄生提取 PEX 和后仿。带宽掉下去了，挑出你最怀疑的那个节点，单独验证它多出来的寄生能不能解释这部分变化。</p>
+<p>每张图边上留一小块地方，写模型、供电、温度、输入、负载和测量方法。原始数据、版本和重跑步骤也留下。这样过两个月再写简历，还分得清哪张是前仿、哪张是后仿。设计交付制造才谈得上流片，拿到样片完成测量才有回片实测。</p>
+<p>建议从<a href="https://sunlab.ee.tsinghua.edu.cn/zh/courses/" rel="noreferrer">清华大学孙楠课题组的模拟集成电路与数据转换器课程</a>开始。教材可选 Razavi 的《模拟 CMOS 集成电路设计》作主线，学一个模块就做一个实验。学校有授权的 Cadence Virtuoso 和 Spectre 就跟老师用同一环境。缺少商业软件时，可用 xschem、ngspice 和公开的 <a href="https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html" rel="noreferrer">SKY130 器件模型文档</a>练习，先确认手里的模型支持哪些分析。</p>
+<h2 id="s3">三、四年课程安排</h2>
+<div aria-label="时间、主任务、学期结束能拿出来什么" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">时间</th>
+<th style="text-align:center">主任务</th>
+<th style="text-align:center">学期结束能拿出来什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">大一</div></td>
+<td data-label="主任务" style="text-align:center"><div class="cell">数学、电路、编程，做一个能测量的电子小系统</div></td>
+<td data-label="学期结束能拿出来什么" style="text-align:center"><div class="cell">一张原理图、一组实测数据和一次故障复盘</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">大二</div></td>
+<td data-label="主任务" style="text-align:center"><div class="cell">器件和模拟电路，进入实验室或组建两人学习小组</div></td>
+<td data-label="学期结束能拿出来什么" style="text-align:center"><div class="cell">一份晶体管级运放的初版报告</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">大三上</div></td>
+<td data-label="主任务" style="text-align:center"><div class="cell">改进运放，学习版图与后仿，试一个细分方向</div></td>
+<td data-label="学期结束能拿出来什么" style="text-align:center"><div class="cell">一份前后仿对比，或一份说明验证边界的完整前仿报告</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">大三下与暑假</div></td>
+<td data-label="主任务" style="text-align:center"><div class="cell">申请实习、联系课题组，比较升学与就业</div></td>
+<td data-label="学期结束能拿出来什么" style="text-align:center"><div class="cell">一次正式技术反馈、两位在读生的实际体验、一页简历</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">大四</div></td>
+<td data-label="主任务" style="text-align:center"><div class="cell">按推免、考研或秋招的主线投入，毕业设计延续同一主题</div></td>
+<td data-label="学期结束能拿出来什么" style="text-align:center"><div class="cell">一套自己能从头讲到尾的设计和测试材料</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>如果已经大三、大四了，不用照着表往回补。比如离申请只剩六周，可以先把<a href="03.html">运放练习</a>做到第六周，边做边投。写明哪些工况已经跑过、还差哪一步，面试时就有东西可讲了。</p>
+<h2 id="s4">四、SAR ADC 两码偏差</h2>
+<p>输入 0.604 V，理想输出码是 821，保存下来的四帧却全是 823。先把两个数都写成十位二进制，从高位往低位比。前八位都一样，直到 D1 才分开。再把波形往前翻，一直看到采样和第一次电容切换。</p>
+<p>再看<a href="模拟IC大二实战/从两码之差开始学模拟IC.html#gain">三组数据</a>。静态扫描拟合出的斜率是 516.54 码/V。换用低频和接近 10 MHz 的正弦波，从基波幅度估出来的增益分别是 516.59 和 516.65 码/V。三次都比理想值 512 码/V 高约 0.9%。下一轮可以先查增益偏高的原因。光凭 D1 判错这一次，还说不清是哪只器件出了问题。</p>
+<ul>
+<li><a href="模拟IC大二实战/从两码之差开始学模拟IC.html">逐位交互手册</a>能查看时钟、差分残差、共模与锁存读数。以上数据来自既有前仿真，未包含版图提取与样片实测。</li>
+<li><a data-disk="模拟IC大二实战/sar_review.py" download="">复算脚本</a>用 Python 标准库即可运行。在脚本目录里执行 <code>python sar_review.py --frame 2 --lead 40</code>，再把 40 变为 100。把两张结果并排看。提前读数以后，上极板电压变了多少？第一处判决分歧还在 D1 吗？</li>
+<li>下次进实验室，先只改两次比较之间的等待时间。改回原值后，再单独改两侧的附加负载。每帧是不是恰好十次比较，读码时转换结束信号是否有效，都得检查。有失效帧就单列出来。</li>
+</ul>
+<h2 id="s5">五、实验复现记录</h2>
+<p>单开一个目录，把说明、脚本、配置、原始结果、汇总和图放好。外部模型只写版本和获准的调用方法。给脚本几组缺数据、工况重复或单位写错的输入，看它能不能指明哪儿出了问题。</p>
+<p>接下来，请没参与过项目的同学从一个干净目录开始，照着说明重跑一个工况。你先忍住别在旁边提醒。他第一次停下来问你的那句话，多半就是说明里该补的那一句。</p>
+<p>技术英语也可以这样练。找一页手册，圈出 typical、minimum、maximum、unless otherwise noted 和脚注。合上手册，用中文写出测试条件。再试着用一分钟英文讲给同学听，自己改了什么，结果跟预想差了多少，还有哪两个原因没分开。</p>
+
+
+</article>
+<div class="source"><a data-disk="%E6%A8%A1%E6%8B%9FIC%E6%9C%AC%E7%A7%91%E7%94%9F%E6%8C%87%E5%8D%97/02-%E6%9C%AC%E7%A7%91%E5%9B%9B%E5%B9%B4%E7%BB%83%E4%BB%80%E4%B9%88.md" hidden download>本篇 Markdown</a><a href="#top">回到页首 ↑</a></div>
+<nav class="adjacent" aria-label="篇间导航"><a href="01.html"><small>上一篇</small>模拟 IC 方向选择</a><a href="03.html"><small>下一篇</small>两级运放设计与仿真</a></nav>
+</div>
+</main>
+</body>
+</html>

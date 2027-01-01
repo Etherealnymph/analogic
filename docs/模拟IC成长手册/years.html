@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="zh-CN" data-page="years">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>普通家庭十年规划（2027—2036） · AnalogIC</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<script defer src="live.js"></script>
+<link rel="stylesheet" href="speech.css">
+<script defer src="speech.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">跳到正文</a>
+<header><div class="bar">
+<a class="home" href="../../index.html#handbook">← AnalogIC</a>
+<a class="brand" href="index.html">模拟 IC 成长手册</a>
+<div class="narrator" role="group" aria-label="正文朗读">
+<button class="narrate" type="button">朗读正文</button>
+<button class="end-speech" type="button" hidden>停止</button>
+<select class="speech-rate" aria-label="朗读语速" title="朗读语速"><option value="0.75">0.75 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option><option value="1.75">1.75 倍</option><option value="2">2 倍</option></select>
+<select class="speech-voice" aria-label="本机中文语音" title="本机中文语音" hidden></select>
+<span class="speech-count" hidden></span>
+<span class="speech-message" role="status" hidden></span>
+</div>
+<button type="button" id="menu" aria-controls="chapters" aria-expanded="false">篇目</button>
+<a href="#top" class="up">回到页首 ↑</a>
+</div></header>
+<main>
+<nav id="chapters" aria-label="手册篇目"><a href="index.html">手册目录</a><b>课程与设计</b><a href="01.html"><small>01</small>模拟 IC 方向选择</a><a href="02.html"><small>02</small>本科课程与实验训练</a><a href="03.html"><small>03</small>两级运放设计与仿真</a><a href="04.html"><small>04</small>读研与课题组选择</a><b>求职与入职</b><a href="05.html"><small>05</small>上海、深圳、北京模拟 IC 校招</a><a href="06.html"><small>06</small>校招岗位与薪资对照</a><a href="07.html"><small>07</small>模拟 IC 面试练习</a><a href="08.html"><small>08</small>劳动合同核对表</a><a href="09.html"><small>09</small>薪资与福利协商</a><a href="10.html"><small>10</small>入职与转岗</a><b>生活与选择</b><a href="11.html"><small>11</small>大学初恋与相处</a><a href="life.html">大二生活、AI 与家庭开支</a><a href="dialogue.html">五类沟通场景与网络风险</a><a href="years.html" aria-current="page">普通家庭十年规划（2027—2036）</a><b>延伸阅读</b><a href="read-写给二十多岁的你——二十条人生建议.html">写给二十多岁的你——二十条人生建议</a><b>实验室</b><a href="experiments.html">前仿真实验选读</a><a href="模拟IC大二实战/从两码之差开始学模拟IC.html">SAR ADC 互动练习</a></nav>
+<div class="paper">
+<article id="article"><h1>普通家庭十年规划（2027—2036）</h1>
+<p class="byline">写于 2026 年 12 月 31 日</p><nav aria-label="本篇小节" class="contents"><a href="#s1">一、起点与取舍</a><a href="#s2">二、环境与趋势</a><a href="#s3">三、逐年计划</a><a href="#s4">四、十条建议</a><a href="#s5">五、家庭收支与职业选择</a><a href="#s6">六、不同起点</a><a href="#s7">七、头九十天</a><a href="#s8">八、十年之后</a></nav>
+<p>假设明天我满二十岁，还在读大学。父母能让我把书读完，毕业后我得自己付房租。家里没有人能给我安排工作，遇上大事，父母也需要我搭把手。</p>
+<p>头几年，我想攒够一笔钱，够我辞掉一份糟糕的工作，撑到下一份工资到账。还有件事想趁早试试。没人替我介绍，单凭手里的作品，能不能让一个陌生人愿意把下一件事交给我？</p>
+<p>十年后，我想过一个这样的星期二。白天能处理一件有难度的事，傍晚有力气去打球，父母来电话时我有耐心听完。倘若工作出了变故，回家吃过饭，我知道明天该联系谁、手里的钱能用多久，也知道这件事不会把全家的生活一起打乱。</p>
+
+<p>想做模拟芯片设计的同学，可以配合<a href="index.html">本科生专题</a>阅读。里面用一颗运放和几份校招简章，讨论 AI、产品周期和两个人选城市的难题。</p>
+<span class="anchor" id="一起点与取舍"></span><h2 id="s1">一、起点与取舍</h2>
+<p>如果只能选一条路线，我倾向于<strong>先在学校把一门手艺练到能接受外人检验，毕业后去有多家同类雇主的地方工作，学会独立负责一件事，再选择长期定居地</strong>。如果真正喜欢的岗位有明确的研究生学历要求，且读研的账算得过来，我愿意把几年时间用在深造上。</p>
+<p>这套选择里，我把三件不那么顺利的事提前算进去了。毕业后可能有几个月找不到对口工作，第一份工作的内容可能在两年内被工具大幅改写，父母可能比我预想得更早需要经济支持。即使只发生其中一件，我也希望自己还有时间认真做下一次决定。</p>
+<p>以下按电子信息专业来排。假设我读大二，离本科毕业还有两年多，平时喜欢动手，数学和英语都还有进步空间。已经工作、读职校、学文科、在县城生活，或眼下家里就等着用钱，可以直接读<a href="#%E5%85%AD%E4%B8%8D%E5%90%8C%E8%B5%B7%E7%82%B9">第六章</a>。</p>
+<ul>
+<li><strong>专业上</strong>，先试硬件测试与验证，辅以 Python 数据处理。它让我有机会用手上的课程、实验条件和公开资料做出第一份作品。半年内也试一次电路设计，比较自己更愿意长期追究哪类问题。</li>
+<li><strong>地域上</strong>，把家乡附近的产业城市和一个外地就业中心放进同一张表。有同行可以请教、有下一家单位可去、付得起搬家的头笔钱，我才动身。</li>
+<li><strong>钱上</strong>，毕业前优先解决求职车费、租房押金和第一笔生活费。工作后先备出一个月必要开支，再视收入和家庭负担往三到六个月努力。有余力时，我也会花钱缩短通勤、看望朋友。</li>
+<li><strong>生活上</strong>，每周至少留一个晚上给工作和学习之外的事。恋爱、友谊和照顾父母从今天起就有位置。买房、结婚、生育由生活条件和当事人的意愿决定，日历上先不填年份。</li>
+</ul>
+<p>这份计划里，最难的取舍也许是主动放弃一些看上去很好的机会。假如同时备考、刷绩点、做比赛、经营账号、学投资、接兼职，我很可能每晚都睡得很迟，到毕业时依然说不清自己可以做什么。<strong>每学期只挑一件课业之外最值得做成的事。</strong> 如果家里急需钱，这件事可以就是找一份靠谱的有薪工作。</p>
+<span class="anchor" id="二环境与趋势"></span><h2 id="s2">二、环境与趋势</h2>
+<h3 id="p2-1">2.1 毕业人数与求职时间</h3>
+<p>据教育部公布的预计数字，<a href="https://www.beijing.gov.cn/ywdt/zybwdt/202611/t20261122_4955054.html" rel="noreferrer">2027 届全国普通高校毕业生约有 1,299 万人</a>。再看同一个月、不同年龄段的处境。<a href="https://www.cnfin.com/kx/detail/20261217/4510490_1.html" rel="noreferrer">2026 年 11 月，全国城镇调查失业率为 5.1%，城镇 16—24 岁劳动力失业率为 16.7%，25—29 岁为 7.4%</a>。按<a href="https://www.stats.gov.cn/sj/zxfb/202401/t20240117_1946641.html" rel="noreferrer">国家统计局的统计口径</a>，这两组年龄数据都剔除了在校生。</p>
+<p>16.7% 的分母是这个年龄段城镇非在校劳动力，里面有不同学历、不同求职经历的人。不能把它套到一个班上，推算毕业时会有几个人找不到工作。它提醒我，刚进入社会的几年，找到一份合适的工作确实可能需要时间，家里的预算也应允许这段时间存在。</p>
+<p>我真正要查的是，过去两届和我学校、专业、成绩相近的人，去了哪些单位？哪些岗位今年仍然招新人？他们最初投了什么，最后靠什么进的？有一位学长愿意把求职中碰过的壁说具体，常常就能省下我一个学期的误打误撞。</p>
+<h3 id="p2-2">2.2 行业景气与岗位需求</h3>
+<p><a href="https://www.stats.gov.cn/zwfwck/sjfb/202610/t20261019_1965618.html" rel="noreferrer">国家统计局的初步核算</a>显示，2026 年前三季度国内生产总值同比增长 4.6%，三个季度分别增长 5.0%、4.3% 和 4.5%。二季度放缓，三季度略有回升。对普通家庭来说，全国经济仍在增长，自己所在的行业却可能正在缩减开支，这两件事可以同时发生。</p>
+<p><a href="https://www.stats.gov.cn/zwfwck/sjfb/202612/t20261215_1966084.html" rel="noreferrer">2026 年 1—11 月，社会消费品零售总额同比增长 1.0%，制造业投资下降 3.7%，房地产开发投资下降 22.1%</a>。同一时期，<a href="https://www.stats.gov.cn/zwfwck/sjfb/202612/t20261215_1966094.html" rel="noreferrer">高技术制造业增加值增长 15%，信息传输、软件和信息技术服务业生产指数增长 10.2%</a>。这几项指标分别衡量消费、投资和生产活动，无法直接推出某个岗位的招聘增幅。</p>
+<p>假如父亲在装修行业，母亲经营建材店，我又去做家居销售，全家的收入都可能跟着本地新房装修订单走。此时，即使老家能免费住，去邻市拿一份客户来源不同的工作也有吸引力。反过来，若父母身体需要人照应，本地工作能省下照护费用和长途奔波，它也有工资条上看不见的价值。</p>
+<p>换到一台具体的仪器上，问题就清楚多了。谁设计电路？谁写测试程序？谁判断出厂前的读数偏差？谁给客户做培训？谁负责返修和备件？其中哪些工作，在我负担得起生活费的城市有新人岗位？</p>
+<p><strong>一个行业的增长，最后得经过企业订单、团队预算、岗位要求这几道关，才可能成为我的工作机会。</strong> 我会把“电子行业值得调查”写在纸上，旁边留一栏，专门记下不支持这个想法的证据。</p>
+<p>还有一笔钱值得问，客户什么时候把货款付回来？<a href="https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html" rel="noreferrer">2026 年 11 月末，规模以上工业企业应收账款平均回收期为 72.2 天，比上年同期多 1.1 天</a>。全国平均数无法判断某家公司会不会拖欠工资。面试一家靠项目结款的单位时，我会单独核实底薪的发放日、绩效按签单还是回款计算，向前两届入职的同学问问实际情况。</p>
+<h3 id="p2-3">2.3 人工智能与新人培养</h3>
+<p><a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" rel="noreferrer">国际劳工组织 2025 年的全球研究</a>估计，约四分之一的劳动者所在职业有部分任务可能受生成式人工智能影响。研究者认为，许多岗位更可能经历工作内容的变化。这个比例来自全球职业任务分析，无法当作中国未来的裁员比例。</p>
+<p>国内已经能看到一些早期变化。<a href="https://qks.sufe.edu.cn/J/CDXB/Article/Details/A0q1Upsb7H-8Z7I-n4ce-FutC-yuaG7oZhZBuh/CN" rel="noreferrer">何勤、李鑫悦对 2022—2023 年中国在线招聘数据的研究</a>发现，工作流程较固定的职业，招聘需求收缩得更明显，无经验要求的岗位受到的冲击更大。<a href="https://wjgl.sufe.edu.cn/J/CJYJ/Article/Details/A0fcMSuxh5-Gypg-g6kN-7E9r-AlqZdDWwTo7l" rel="noreferrer">廖婉晴等人对上市公司招聘的研究</a>还观察到，企业更看重能与大模型配合的工作能力，对学历和经验的要求也有所提高。研究用的是特定时期的招聘广告，无法从中数出今天有多少在职人员因 AI 丢了工作。</p>
+<p>我担心一个很具体的问题。过去新人靠整理资料、核算数字、写初稿熟悉业务。工具接手一部分工作后，企业可能少招一个助理，也可能让原来的助理负责核查例外、和客户确认问题。<strong>第一种风险是进不了门，第二种风险是进门就被要求做以前第二年才学的事。</strong></p>
+<p>我给自己留一段笨功夫。第一次手工核对一小批数据，写下结果应该落在哪个范围，再让 AI 帮忙写脚本。故意放进一条重复记录、一处单位错误、一段缺失值，看它能否发现。写报告时，把“亲眼看到的”“推出来的”“还不知道的”分开。涉及雇主、客户和同事的私密信息，只在获准的环境里处理。</p>
+<p>找实习时，我想跟一次返工。做客服，看看什么问题让用户反复来电，听听有经验的人怎么改解释。做运营，挑一次数据突然变好的活动，查清是新增客户、统计口径改变，还是同一批人被重复统计。做工程，记录一个软件判断为合格、现场却不能用的例子。这样，即使初稿只要几分钟就能生成，我也能向面试官解释什么结果值得相信。</p>
+<h3 id="p2-4">2.4 父母养老与家庭安排</h3>
+<p><a href="https://www.stats.gov.cn/zwfwck/sjfb/202601/t20260119_1962338.html" rel="noreferrer">国家统计局的人口数据</a>显示，2025 年末全国 60 岁及以上人口约 3.23 亿，比上年增加 1,307 万。这个趋势让我想起一个常被漏掉的变量。二十岁时，父母可能是我遇事首先求助的人。到三十岁，我们之间谁更需要谁，说不定会有变化。</p>
+<p>趁大家身体还好，我想听听父母希望在哪里养老、愿不愿意换城市、有没有想完成的事。我也要问清他们最担心什么。有时我以为家里需要每个月多寄一笔钱，父母在乎的却是遇到急事时，县里有没有一个能马上过来的人。</p>
+<h3 id="p2-5">2.5 预期偏差与计划调整</h3>
+<div aria-label="接下来实际发生的事、早期迹象、计划调整" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">接下来实际发生的事</th>
+<th style="text-align:center">早期迹象</th>
+<th style="text-align:center">计划调整</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="接下来实际发生的事" style="text-align:center"><div class="cell">本地相关企业持续招人</div></td>
+<td data-label="早期迹象" style="text-align:center"><div class="cell">几家不同雇主都招新人，实习能接触完整任务</div></td>
+<td data-label="计划调整" style="text-align:center"><div class="cell">深入这个方向，争取承担更复杂的工作</div></td>
+</tr>
+<tr>
+<td data-label="接下来实际发生的事" style="text-align:center"><div class="cell">行业产出增长，入门岗位却在减少</div></td>
+<td data-label="早期迹象" style="text-align:center"><div class="cell">连续两轮招聘，目标岗位偏向资深人员</div></td>
+<td data-label="计划调整" style="text-align:center"><div class="cell">试投相邻的应用、质量、售后技术岗位，保留原有专业积累</div></td>
+</tr>
+<tr>
+<td data-label="接下来实际发生的事" style="text-align:center"><div class="cell">AI 很快能完成我大部分日常工作</div></td>
+<td data-label="早期迹象" style="text-align:center"><div class="cell">同事用工具即可复现我最熟的交付物</div></td>
+<td data-label="计划调整" style="text-align:center"><div class="cell">主动去看客户怎样使用结果，学习定标准、查例外、做验收</div></td>
+</tr>
+<tr>
+<td data-label="接下来实际发生的事" style="text-align:center"><div class="cell">家里需要有人长期照应</div></td>
+<td data-label="早期迹象" style="text-align:center"><div class="cell">短期请假已反复影响父母和自己的生活</div></td>
+<td data-label="计划调整" style="text-align:center"><div class="cell">重算通勤半径、可分担的人手和照护成本，重新选落脚点</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>我没有把某个行业十年后的工资写进预算。每年看一遍环境，遇到影响家人或收入的变化就提前重算，这比把未来十年的每个月排满更有用。</p>
+<span class="anchor" id="三逐年计划"></span><h2 id="s3">三、逐年计划</h2>
+<p>以下按 2027 年初读大二、2029 年夏毕业来排。主线先写本科毕业后工作的走法，升学的分支放在 2028 年和第五章。年份方便回头检查，晚几年到某一步也完全可以。</p>
+<h3 id="p3-1">3.1 2027 年　专业尝试</h3>
+<p>开学前，找三十条左右的招聘信息，分成硬件研发、测试验证、现场应用三组。先标出学历、城市、常见任务和明显缺口，删去同一家公司反复发布的相似岗位。遇到看不懂的词，就带着它去找课程、实验和从业者。</p>
+<p>过六周回头看一次。哪些岗位仍能投，哪些要求从“可培养”变成“有相关经验”，哪些只换了标题？我会找学校就业中心或上届学生核实一次。若条件确实提高，就把课程大作业做成能交给别人试用的东西，争取毕业前拿到一次校外反馈。</p>
+<p>春季学期做一个很小的项目。<strong>一只低通滤波器，理论、仿真和实测的截止频率为什么对不上？</strong> 用课程学过的公式估算，仿真一遍，在学校实验室按实验规范测量，保存原始数据。画出三条曲线，记录一次判断错误，再解释元件公差、测量方式分别可能带来多少差异。暂时借不到仪器，先做理论和仿真，把“尚未实测”写清楚。</p>
+<p>暑假试着让一位没参与过项目的同学照着我的记录复现。对方卡在哪里，我就补哪里。秋季再换一个目标频率，自己选元件，看看我更享受设计、查错，还是向别人讲明白原因。</p>
+<p>到了年底，我希望自己能拿出一份别人看得懂的报告，也能承认某种工作实在不适合我。发现自己喜欢讲解和客户交流，讨厌长时间调试，我就去试应用支持或技术培训。这个发现一样值钱。</p>
+<h3 id="p3-2">3.2 2028 年　实习与升学</h3>
+<p>上半年争取一段有薪、有人带、工作内容说得清的实习。面试时问一句“上一位实习生最后独立完成了什么？他交上去以后，谁给他提意见？” 如果没有合适的实习，就找校内实验室、老师或学生团队，接一件有真实使用者的任务，例如把每次都要手工整理的实验记录做成可重复使用的分析表。</p>
+<p>暑假结束前，把喜欢的工作、已经拿到的反馈和家庭预算放在一起。若最想做的是模拟芯片设计，目标岗位普遍要求硕士，自己也享受长时间推导与验证，就认真申请推免或准备考研，同时查清导师、资助和毕业去向。若更喜欢硬件调试，已有本科生能进入的岗位，实习也证明我做得来，就把主力放在秋招。</p>
+<p><strong>我要给自己一个作决定的日期。</strong> 选定主线以后，只保留一条成本较低的备选路。备考的人可以准备好简历、记下适合自己的招聘批次，不必同时把每条路都走到满负荷。</p>
+<p>遇到缩招，我尤其要小心一个诱惑。只因为这一年工作难找，就认定三年后一定好找。评估读研时，先按三年后岗位数量不变再算一次。如果仍能得到扎实训练和明确的职业入口，这几年才值得投入。若有推免机会，也要判断课题方向、导师带教和自己的兴趣是否合得来。</p>
+<h3 id="p3-3">3.3 2029 年　第一份工作</h3>
+<p>签约前，除了核对薪资、工时和工作地点，我还想知道一个新人弄错了数据以后会发生什么。有人带他回头核对原始记录，还是大家只催他重新出一张好看的图？这会显著影响我愿不愿意去。</p>
+<p>如果毕业后两个月仍没有对口岗位，先看现金够不够。余额已经逼近下次交租的钱，就优先接一份能覆盖开支的过渡工作，尽量靠近想去的行业。在入职时就约定六周后回看一次，检查是否有时间继续投递，是否学到能带去下一份工作的本事。实在顾不上学习的那几周，能把生活安顿好也很重要。</p>
+<p>假设进了一家做仪器的企业，头一个月我希望能看懂产品怎么用，独立照着规范完成一次测试。三个月后，争取把一次异常从复现、排查一直跟到修复后的复测。半年后，试着补上一条以前漏掉的测试条件，讲清它能避免哪一种返工。</p>
+<p>第一年还要学会过日子。到陌生城市先住一段时间，再决定要不要长租。走一遍晚下班时的回家路线，找家能经常吃的饭馆，认识一两个周末可以一起活动的人。让生活在这座城市扎下一点根，工作上的一次挫折就不至于占满全部世界。</p>
+<h3 id="p3-4">3.4 2030 年　独立判断与风险</h3>
+<p>这一年，我希望接到“这批样品能交付吗”这样的问题时，能说清楚已经测了什么、还有什么风险、哪些结论需要请更有经验的人确认。</p>
+<p>每月留一页私人学习笔记，只写允许保留的通用方法。比如某次误判源自测量条件不一致，下次该先核对什么。公司图纸、代码、客户资料和内部数据留在公司。需要公开展示能力时，用公开材料重新做一个小例子。</p>
+<p>年底看一看，自己能独立判断的事情有没有变多。如果仍然每天机械地重复同一步，先向主管争取跟一次完整排查，约好两三个月后看结果。一直得不到机会，就开始在职寻找更适合学习的团队。</p>
+<h3 id="p3-5">3.5 2031 年　能力与薪酬</h3>
+<p>工作两年左右，再翻出 2027 年的岗位表。以前看不懂的要求，现在能不能讲出一个具体例子？找三家愿意认真考虑的单位，了解真实工作内容和待遇。如果有合适机会，就正式申请。留在原单位也需要理由，比如有好老师、能负责新产品、工作安排适合自己的生活。</p>
+<p>这一年，我打算主动谈一次薪酬。准备一页材料，列清入职时负责什么、现在多承担了什么、哪次改进减少了多少重复劳动，注明哪些成果属于团队。谈的时候先问当前职责对应什么级别，再提出调整诉求。如果暂时无法调整，我想知道还差哪项具体表现、谁来评估、何时再谈。得到的答复本身，就是我决定去留的依据。</p>
+<p>如果外面的机会都要求我欠缺的同一项能力，比如自动化测试，就留一个季度，找一个每周都在重复的真实任务，从手工记录到自动出图逐步改进，核对节约的时间和引入的新错误。够不够换工作，到时再判断。</p>
+<p>如果公司恰好上线了能做这件事的新工具，我就换个任务。抽取一批正常记录和一批历史返工记录，看工具对哪一类判断得最差。把漏掉的错误、纠正办法、适合人工复核的场合交给团队。等工具再更新一次，这套测试仍然用得上。</p>
+<p><strong>如果 2029 年选择了读研</strong>，这几年的重心也要换成选准课题、独立做实验、写清楚结论和验证职业方向。选题前问清毕业要求和资源，毕业前一年重新去看招聘。等真正进入职场，再从 2029 年那一节开始实践。</p>
+<h3 id="p3-6">3.6 2032 年　客户与带教</h3>
+<p>如果已经熟悉实验室，我想跟一次售后，或者旁听一次客户的验收。为什么一台在实验室表现很好的设备，到用户手里却不好用？是使用环境、操作习惯、说明书，还是我们一开始就理解错了问题？</p>
+<p>这一年也试着带一次新人。有些做法跟着老师傅学，自己做时很顺手。新人问一句为什么，才发现有的讲得出依据，有的只是习惯。做完这两件事，再决定未来几年往技术深处走，还是去做应用、产品或带团队的工作。</p>
+<p>下班以后，给相处舒服的人稳定的时间。假如开始了一段认真关系，就把两人的工作地点、生活节奏、家庭责任放在同一张日历上看。两份很好的工作，有时拼不出一周一起吃三顿晚饭的生活。这个代价应当由两个人讨论。</p>
+<p>如果两人都靠同一家大客户或同一行业的奖金生活，我会在签长租约之前一起做个假设。一方待业三个月，另一方没有奖金，房租、交通和双方家庭承诺还能不能维持？这笔账要两个人一起算。收入较低的一方也可能有更难得的职业机会，不能每次都默认由这个人放弃。</p>
+<h3 id="p3-7">3.7 2033 年　城市与住处</h3>
+<p>找一个普通工作日，在想长期住的区域试一次早晚通勤。晚上去菜市场、小区、公园走一圈，查一下回父母家的门到门时间。再问自己，如果最主要的雇主明天停招，这座城市还有几家我能去的单位？</p>
+<p>如果留在大城市仍能学到想学的东西，有亲近的朋友，扣完生活费也有积累，我愿意留。如果家乡附近有能发挥所长的工作，照护和居住的压力也小很多，我愿意回来。搬走前尽量拿到真实的工作条件，不能只拿外地最累的一天和家乡春节最热闹的一天比较。</p>
+<h3 id="p3-8">3.8 2034 年　职业尝试</h3>
+<p>也许我一直想开一家小工作室，也许想回学校，或者花一段时间陪父母。这时先看看过去几年积累的选择权够我做哪一步。</p>
+<p>拿创业来说，先找三位真有这个问题的人，听他们讲最近一次为此花了多少钱、用了什么办法。用自己的时间和设备，在符合单位约定的前提下，尝试完成一笔小额付费服务。算上沟通、返工和售后的时间。如果只有夸奖，始终没人愿意付款，就到此为止。家庭应急金不放进去，也不急着租场地。</p>
+<p>如果那时的我已经很喜欢本职工作，周末更想爬山，那我就去爬山。并非所有余力都要变成第二份收入。</p>
+<h3 id="p3-9">3.9 2035 年　家庭应急安排</h3>
+<p>趁一次回家，和父母商量一件实际的事。万一有个人突然需要照顾，谁能先到，谁方便请假，谁能帮忙跑手续，哪些钱可以动？在他们同意的情况下，把重要联系方式和办事材料的位置整理好，隐私资料由本人妥善保管。</p>
+<p>父母收入下降时，我最想先弄清两件事。这个月缺一笔钱，还是往后每个月都缺一笔？只是暂时周转，可以商量一次性支援。长期缺口要一起重排支出和照护，不能靠我每年都加薪才能维持。</p>
+<p>我也会给自己留后手。独居时遇到急事，至少有一个本地朋友知道怎么联系家人。有伴侣或孩子，就把做饭、家务、陪诊、接送和请假的时间算进去。谁已经承担了太多，谁的工作机会总被牺牲，这些事情值得摊开谈。</p>
+<h3 id="p3-10">3.10 2036 年　生活取舍</h3>
+<p>年底，我想休几天假，拿出二十岁写的那份表。先看看当年特别害怕的事，有几件真的发生了，有几件后来解决得比想象中好。再记下我最愿意重过的三个普通日子，看看那几天有什么共同点。</p>
+<p>工作上能独立解决一类问题，换一家单位也有人信任我的判断。家里临时有事，我能出一份力，又不至于借钱度日。身边还有愿意跟我说真话的人。即使到这时仍租房、没有头衔，或者刚换了职业，这十年也值得。</p>
+<p>如果收入翻了几倍，却已经很久没见朋友，周日傍晚一想到上班就害怕，我会把恢复生活的精力列为下一年的头等事。十年前努力换来的选择权，到这里就该用一次了。</p>
+<span class="anchor" id="四十条建议"></span><h2 id="s4">四、十条建议</h2>
+<p>十年里一定有计划赶不上变化的时候。以下十条，是我希望到那时还能想起来的事。</p>
+<h3 id="p4-1">4.1 个人表现与外部环境</h3>
+<p>假设同学甲毕业就能住进父母准备的房子，我要交房租，还得往家里寄钱。两年后他有了一笔存款，我手上只剩几千元。把我们的账户余额直接相减，很难看出这两年谁做了更好的决定。</p>
+<p>同样，上一届同学用一份课程项目进了心仪的公司，今年部门只补一个有经验的人。此时我可以为自己少准备了什么负责，但没必要把部门少开的名额也算成自己的失败。比较两届人的结果之前，先问他们赶上的是同一轮招聘吗？</p>
+<p>碰到这样的时刻，我会在纸上分三栏写。第一栏写已经发生、暂时改不了的条件。第二栏写可以找人商量的事情，比如能否换一处合租、申请学校资助、调整家庭支出。第三栏只写本周能做的一步。写完就停，别把整个晚上交给比较。</p>
+<p>也要反过来用这把尺子。等自己顺利了，记得谁给过机会，当时赶上了怎样的好时候。以后手里有一点决定权，读到一份学校普通、经历单薄的简历，愿意多看一眼那个人到底做过什么。</p>
+<h3 id="p4-2">4.2 选择与承诺</h3>
+<p>二十岁时，我容易把选择多理解成什么都别放弃。这样过几年，几十门课各学一点，几座城市都想去，真正有分量的选择却未必增加。</p>
+<p>我愿意用两三年专心练一门本事。选择它之前先短试，选定后允许自己经历一段很笨拙的时期。判断该不该继续，我看两个迹象。过去做不到的事，现在能做到了吗？做得越来越好以后，我还愿意和这类问题长期相处吗？</p>
+<p>有些选择值得主动关上别的门。照顾一个爱的人、把一个难题追到底、在一座喜欢的城市安家，都可能值得。我想保留的自由，也包括心甘情愿地承担一份责任。</p>
+<h3 id="p4-3">4.3 工作质量与口碑</h3>
+<p>一周做完一个小项目，就有机会把六种本事都练一遍。</p>
+<div aria-label="能力、可以反复练的小动作" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">能力</th>
+<th style="text-align:center">可以反复练的小动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="能力" style="text-align:center"><div class="cell">独立思考</div></td>
+<td data-label="可以反复练的小动作" style="text-align:center"><div class="cell">动手前写下预期结果，再找一条可能推翻它的证据</div></td>
+</tr>
+<tr>
+<td data-label="能力" style="text-align:center"><div class="cell">写作与表达</div></td>
+<td data-label="可以反复练的小动作" style="text-align:center"><div class="cell">用一页纸向没参与项目的人讲清问题、证据、结论和待办</div></td>
+</tr>
+<tr>
+<td data-label="能力" style="text-align:center"><div class="cell">英语或岗位需要的外语</div></td>
+<td data-label="可以反复练的小动作" style="text-align:center"><div class="cell">每周读一小段真实手册、标准或客户来信，解决手边一个疑问</div></td>
+</tr>
+<tr>
+<td data-label="能力" style="text-align:center"><div class="cell">AI 与数字工具</div></td>
+<td data-label="可以反复练的小动作" style="text-align:center"><div class="cell">把一项重复工作交给工具试做，保留原始样本作对照</div></td>
+</tr>
+<tr>
+<td data-label="能力" style="text-align:center"><div class="cell">专业技能</div></td>
+<td data-label="可以反复练的小动作" style="text-align:center"><div class="cell">独立把一件小事从需求做到验收，保留一次失败的原因</div></td>
+</tr>
+<tr>
+<td data-label="能力" style="text-align:center"><div class="cell">合作</div></td>
+<td data-label="可以反复练的小动作" style="text-align:center"><div class="cell">接任务前说清交付时间，可能延期时提前告知，交接时注明剩余风险</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>没有现成的人脉，怎么认识第一位愿意帮忙的同行？我会从一件对方花几分钟就能回答的具体事情开始。通过公开的校友交流活动、老师介绍或学校就业平台，找到愿意交流的人，发这样一条消息。</p>
+<blockquote>
+<p>学长好，我在试着做硬件测试，整理了一页滤波器的测量记录。我把误差分析放在了最后，拿不准面试官能不能看懂我的排查过程。您如果方便，能否帮我指出一处最需要改的地方？最近忙也没关系，谢谢您。</p>
+</blockquote>
+<p>有人回信，就照着改，过一阵告诉他哪条建议起了作用。没有回复，就尊重他的时间。以后我会把自己踩过的坑整理出来，给下一届同学用。一个没背景的年轻人，也能慢慢积累起一批亲眼见过自己做事、愿意彼此帮忙的人。</p>
+<h3 id="p4-4">4.4 试错成本</h3>
+<p>先给这次尝试定个期限。</p>
+<ul>
+<li>想转行做销售，先在有正规用工安排的短期活动里试试接待和跟进，看看被连续拒绝之后，第二天还愿不愿意继续。</li>
+<li>想去外地闯，先约好几场面试，算好返程和住宿的钱，尽量把行程集中起来。</li>
+<li>想花一大笔钱报培训班，先拿公开材料完成第一次作业，把它交给从业者看，问清真正的短板。</li>
+</ul>
+<p>每次先写下愿意花的时间、能承受的损失和停止条件。比如“六周后如果我连第二次练习都在逃避，就先弄清讨厌的是工作内容、教学方式，还是最近太累”。前面已经花掉的钱，不该单独成为继续花钱的理由。</p>
+<h3 id="p4-5">4.5 收支与储蓄</h3>
+<p>刚工作时，我会分清三笔钱。下个月就要用的房租和生活费，未来一年大概率要花的搬家、回乡、修电脑等费用，剩下才是可以应急的钱。把三笔合在一起看，容易在发工资那天高估自己。</p>
+<p>我愿意花钱买一张能让我好好回家过年的车票，也愿意为少换乘两次公交多付一些房租。下单前问一句，这笔钱给我换来了多少真正用得上的时间、舒适和自由？如果谁也看不见我买了它，我还想买吗？</p>
+<p>利率、总成本、物价和复利，拿自己的账本就能学。看到“月供很低”，先找完整还款表，把利息和各项服务费合起来看。看到“稳定高回报”，先问损失由谁承担、急用时能否取回。接下来几个月要花的钱，得随时拿得到。<a href="https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1271161" rel="noreferrer">金融监管部门关于互联网借贷成本与风险的提示</a>列出过一些容易被忽略的收费方式。</p>
+<p>要是账算完，收入连必要支出都覆盖不了，先换一个问题。能否申请资助，换一种居住安排，找到更稳定的工时，或谈一次合理的加薪？困在每月几千元的缺口里，光责备自己偶尔喝了一杯奶茶，帮不上多大忙。</p>
+<h3 id="p4-6">4.6 判断依据与修正</h3>
+<p>刷到一条“某专业毕业年薪几十万”的视频，先找原始招聘要求，查清是在说基本工资、含奖金的总额，还是少数人的最高值。接着问发视频的人靠什么赚钱，还想听听学了这个专业却没留下来的人怎么说。</p>
+<p>看到“AI 一年内淘汰某专业”，我也会查三个地方。演示里有没有人事先安排好数据和规则？职业里最耗时间的五件事，它究竟做完了几件？已经用上它的企业，过去两轮到底少招了谁，又多招了谁？如果最后一个问题暂时没答案，我可以先学工具，同时保留原来值得学的专业课。</p>
+<p>我给重要决定留一张小纸条，上面写着“我现在相信什么，证据是什么，出现什么情况我会改主意”。三个月后回来读，检查当初遗漏了什么。比起事后解释自己当时多么明智，承认一次具体的误判更能提高下一次判断的质量。</p>
+<p>读历史时也可以这么做。看到一个后来成功的人，停在他作决定的那一年，遮住后面的结局。凭他当时知道的事情，我敢怎么选？同时代和他做了类似选择、后来没有留下名字的人，又去了哪里？</p>
+<h3 id="p4-7">4.7 伴侣与家庭</h3>
+<p>我最看重的是，发生分歧时，两个人是否都能保留尊严。有人说了“不”，对方能否停下来？有人做错了事，能否道歉、补救，下一次真的做得不一样？意见不同的时候，我自己能不能做到这些？</p>
+<p>决定长期共同生活前，我希望两个人能把下面几件具体的事谈透。</p>
+<ol>
+<li>如果一方失业半年，房租和日常开支怎么安排？各自已有的债务是什么？</li>
+<li>一个人拿到异地机会，另一个人的职业损失怎么补偿？多久后一起重新评估？</li>
+<li>双方父母同时需要帮助，钱和时间分别怎么分？</li>
+<li>要不要孩子？如果要，夜里谁起床，白天谁请假，谁的工作最可能受影响？</li>
+<li>吵架时哪些行为绝不能接受？需要冷静时，怎么约定回来把话说完？</li>
+</ol>
+<p>朋友也要用时间养。毕业后，大家去了不同城市，关系很容易在一句句“有空再约”里变淡。想念谁，就给出一个具体时间。也给朋友留下说最近很忙的余地。</p>
+<h3 id="p4-8">4.8 父母与子女分工</h3>
+<p>父母劝我回家考编时，我想先弄明白他们怕什么。怕我在外面被欺负，怕工作不稳，还是家里已经有件难事没人处理？不同的担心需要不同的回答。</p>
+<p>如果我打算留在外地，可以这样说。</p>
+<blockquote>
+<p>我知道你们担心我失业以后连房租都付不起。我先试到明年六月，期间把房租和生活费记清楚。到时咱们一起看看，我到底学到了什么、攒下了多少。家里这半年最需要我帮忙的事，也想听你们说说。工作的事我自己作决定，结果我会承担。</p>
+</blockquote>
+<p>如果家里希望我多出钱，我会先问清用途、期限、还有谁能分担。能长期做到的金额，就明确答应。需要借款或担保的事，先把最坏情况算明白，承担不起就拒绝。边界说得早，往后才有机会少一点怨气。</p>
+<h3 id="p4-9">4.9 健康与休息</h3>
+<p>一份工作到底占去了多少时间，下班以后才算得清。晚上九点回家，还有没有力气洗衣服、说说话、准备明天的饭？周末要睡多久才能缓过来？如果连续几个月只能靠休息日恢复上班的力气，就要认真考虑调整工作量、住处或岗位。</p>
+<p>普通的一周里，我希望大多数晚上能按时睡觉，走路、骑车或打球有固定时段，身体持续不舒服时及时就医。轮班或要照护家人的阶段，先争取一段有人替换、可以安心休息的时间。需要作息和运动方面的基本参考时，可以查阅<a href="https://www.nhc.gov.cn/xcs/c100123/202404/c30d31cb877749ce94ce23d2c55ad973/files/1733220375762_77083.pdf" rel="noreferrer">国家卫生健康委的健康素养释义</a>。</p>
+<p>每天精力最好的一段时间，我尽量留给一个需要连续思考的问题。手机离手，纸上只写下一步。忙到只剩二十分钟，就读两页、改一小段、弄明白一个错误。实在累了，就去睡觉。</p>
+<h3 id="p4-10">4.10 爱好与闲暇</h3>
+<p>我希望自己有一项做得很普通也愿意继续的爱好。比如打球总是输，画画没人点赞，买菜做饭偶尔还把锅烧糊。没人问我靠这些事挣了多少钱，我也不问自己。</p>
+<p>尤其在失业、落榜、分手这样的日子里，我会需要一些小小的确定感。楼下还有一条熟悉的路，老朋友约了周六吃面，阳台上的植物该浇水了。生活里有几件事照常发生，人就更容易重新站稳。</p>
+<p>十年听起来很长，拆开来看，大部分都是这种平常日子。把它们过好，本身就占了人生很大一部分。</p>
+<span class="anchor" id="五家庭收支与职业选择"></span><h2 id="s5">五、家庭收支与职业选择</h2>
+<h3 id="p5-1">5.1 考研与岗位要求</h3>
+<p>拿两份在天津工业大学就业网站发布的 2027 届校招材料试一次。同样对芯片感兴趣，具体工作一换，读研的价值就可能跟着变。</p>
+<div aria-label="岗位样本、该次招聘列出的学历、我接下来会调查什么" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">岗位样本</th>
+<th style="text-align:center">该次招聘列出的学历</th>
+<th style="text-align:center">我接下来会调查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="岗位样本" style="text-align:center"><div class="cell"><a href="https://jobs.tiangong.edu.cn/correcruit/content/id/55566.html" rel="noreferrer">英集芯 · IC 模拟设计工程师</a></div></td>
+<td data-label="该次招聘列出的学历" style="text-align:center"><div class="cell">硕士及以上</div></td>
+<td data-label="我接下来会调查什么" style="text-align:center"><div class="cell">意向课题组能否提供相关的设计与验证训练</div></td>
+</tr>
+<tr>
+<td data-label="岗位样本" style="text-align:center"><div class="cell"><a href="https://jobs.tiangong.edu.cn/correcruit/content/id/55566.html" rel="noreferrer">英集芯 · 硬件研发工程师</a></div></td>
+<td data-label="该次招聘列出的学历" style="text-align:center"><div class="cell">本科及以上</div></td>
+<td data-label="我接下来会调查什么" style="text-align:center"><div class="cell">能否在项目里练习硬件调试和测试异常分析</div></td>
+</tr>
+<tr>
+<td data-label="岗位样本" style="text-align:center"><div class="cell"><a href="https://jobs.tiangong.edu.cn/correcruit/content/id/55342.html" rel="noreferrer">芯源系统 · 模拟 IC 设计工程师</a></div></td>
+<td data-label="该次招聘列出的学历" style="text-align:center"><div class="cell">硕士</div></td>
+<td data-label="我接下来会调查什么" style="text-align:center"><div class="cell">自己是否喜欢电路设计，又能否接受研究训练的日常</div></td>
+</tr>
+<tr>
+<td data-label="岗位样本" style="text-align:center"><div class="cell"><a href="https://jobs.tiangong.edu.cn/correcruit/content/id/55342.html" rel="noreferrer">芯源系统 · 量产测试工程师</a></div></td>
+<td data-label="该次招聘列出的学历" style="text-align:center"><div class="cell">硕士或本科</div></td>
+<td data-label="我接下来会调查什么" style="text-align:center"><div class="cell">本科新人能接到什么任务，后续如何发展</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>这两家企业、这一届的招聘条件，只够让我提出下一步问题。我会继续查不同规模的企业，记录“要求硕士”和“硕士优先”的区别，再找几位近两年入职的人问实际录用情况。<strong>达到报名门槛与获得录用，中间还隔着一次真实选拔。</strong></p>
+<p>如果最喜欢的岗位确实需要硕士，我会把选导师看得很重。单独问几位在读生和已经毕业的人，平时多久能得到一次反馈，实验条件够不够，资助能否按时拿到，延期最常见的原因是什么，毕业生后来去了哪里。也抽几周亲手试一项相关任务，确认自己对日常工作感兴趣。</p>
+<p>算钱时，比较同一段时间里两条路各自的结余。举例说，假设读三年，每年学费、生活费和必须承担的家庭开支合计 3.6 万元，有把握拿到的资助和其他收入合计 2.4 万元，每年仍缺 1.2 万元。三年要找到 <strong>3.6 万元的实际资金来源</strong>。如果直接工作，每月扣完全部开支能留 2,500 元，三年能留 9 万元。暂不计涨薪、失业和利息，毕业那天两条路的净积累相差约 12.6 万元。</p>
+<p>这笔差额里，真正要眼下筹措的是读书的缺口，其余是放弃工作的机会成本。若能获得难以替代的训练和喜欢的职业入口，我愿意承担这笔成本。若缺口只能靠父母借钱补，先查学校的奖助、助研岗位、住宿条件和可申请的正规资助，再调整学校或时间。读书带来的收益有时要很多年才显现，没人能事先替我保证。</p>
+<p>再让行情变差一次。沿用乙地每月支出与预留 4,100 元的例子，如果毕业后先待业三个月，之后 33 个月每月存 2,500 元，三年净积累就变成 70,200 元。若另一条路仍按期读完、净支出 36,000 元，两条路差额会缩小到 106,200 元。若读完研也要花三个月找工作，研究生就得在毕业前另备过渡费。比较两条路径时，给两边都留出不顺利的可能。</p>
+<h3 id="p5-2">5.2 公务员、事业单位、国企与市场化岗位</h3>
+<p>我想听在岗的人讲讲上周二从上班到下班做了什么，最常见的麻烦是什么，几年后通常能去哪里。听完再把单位名称遮住，看看我还愿不愿意过这种生活。</p>
+<ul>
+<li><strong>公务员或事业单位岗位</strong>。如果我愿意做具体的公共事务，能接受岗位所在地、沟通协调和规章流程，也看重长期留在当地的可能，就认真准备。先看当年公告、职位表和服务要求，再用一套限时练习了解差距。</li>
+<li><strong>国企岗位</strong>。查清签约主体、实际工作地点、项目驻场或轮班安排、培养方式和薪酬构成。同一家集团里，办公室、工厂和异地项目的日子可能相差很远。</li>
+<li><strong>其他企业岗位</strong>。向未来同事打听客户、订单和人员更替，追问新人第一个项目由谁带。奖金按保守情形算，别把口头承诺拿来付房租。</li>
+</ul>
+<p>如果家里只能给我几个月缓冲，我会优先保住收入，集中准备一类考试。报名前写下复盘日期、能花的上限和落榜后的安排。再考一次需要一个新理由，比如过去确实卡在某一项、现在已有稳定进步，或者出现了更适合的岗位。单凭“都已经准备这么久了”，很难说服我再交出一年。</p>
+<h3 id="p5-3">5.3 月薪与通勤成本</h3>
+<p>下面全部是便于替换的<strong>假设数字</strong>，金额按人民币元计算。两份工作都能按时发薪，通勤、日常支出、向家里转的钱均已计入。不确定的奖金和加班费先按零处理。</p>
+<div aria-label="每月项目、甲地工作、乙地工作" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">每月项目</th>
+<th style="text-align:center">甲地工作</th>
+<th style="text-align:center">乙地工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="每月项目" style="text-align:center"><div class="cell">税费及个人缴费后到手</div></td>
+<td data-label="甲地工作" style="text-align:center"><div class="cell">8,600</div></td>
+<td data-label="乙地工作" style="text-align:center"><div class="cell">6,600</div></td>
+</tr>
+<tr>
+<td data-label="每月项目" style="text-align:center"><div class="cell">房租和水电</div></td>
+<td data-label="甲地工作" style="text-align:center"><div class="cell">2,700</div></td>
+<td data-label="乙地工作" style="text-align:center"><div class="cell">1,200</div></td>
+</tr>
+<tr>
+<td data-label="每月项目" style="text-align:center"><div class="cell">吃饭、交通、通讯等</div></td>
+<td data-label="甲地工作" style="text-align:center"><div class="cell">2,100</div></td>
+<td data-label="乙地工作" style="text-align:center"><div class="cell">1,650</div></td>
+</tr>
+<tr>
+<td data-label="每月项目" style="text-align:center"><div class="cell">给家里的固定支持</div></td>
+<td data-label="甲地工作" style="text-align:center"><div class="cell">800</div></td>
+<td data-label="乙地工作" style="text-align:center"><div class="cell">800</div></td>
+</tr>
+<tr>
+<td data-label="每月项目" style="text-align:center"><div class="cell">为回乡、维修等年度支出预留</div></td>
+<td data-label="甲地工作" style="text-align:center"><div class="cell">500</div></td>
+<td data-label="乙地工作" style="text-align:center"><div class="cell">450</div></td>
+</tr>
+<tr>
+<td data-label="每月项目" style="text-align:center"><div class="cell">每月支出与预留合计</div></td>
+<td data-label="甲地工作" style="text-align:center"><div class="cell">6,100</div></td>
+<td data-label="乙地工作" style="text-align:center"><div class="cell">4,100</div></td>
+</tr>
+<tr>
+<td data-label="每月项目" style="text-align:center"><div class="cell"><strong>每月可新增储蓄</strong></div></td>
+<td data-label="甲地工作" style="text-align:center"><div class="cell"><strong>2,500</strong></div></td>
+<td data-label="乙地工作" style="text-align:center"><div class="cell"><strong>2,500</strong></div></td>
+</tr>
+<tr>
+<td data-label="每月项目" style="text-align:center"><div class="cell">每个工作日往返通勤</div></td>
+<td data-label="甲地工作" style="text-align:center"><div class="cell">100 分钟</div></td>
+<td data-label="乙地工作" style="text-align:center"><div class="cell">40 分钟</div></td>
+</tr>
+<tr>
+<td data-label="每月项目" style="text-align:center"><div class="cell">如果到手收入暂降两成，每月仍能留</div></td>
+<td data-label="甲地工作" style="text-align:center"><div class="cell">780</div></td>
+<td data-label="乙地工作" style="text-align:center"><div class="cell">1,180</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>每月按 22 个工作日算，乙地多出约 22 小时。如果两边带教、工时和前景相似，我会选乙。甲地若有难得的完整项目、可靠的师傅和更多下一步机会，我也愿意去，半年后再看这些好处有没有兑现。</p>
+<p>另算一笔容易漏掉的钱。假设首月工资恰好在工作满一个月时到账，租金按月付，押金分别为 2,500 元和 1,000 元，搬家路费分别为 600 元和 400 元。要按原计划过完首月，甲地手头需有 <strong>9,200 元</strong>，乙地需有 <strong>5,500 元</strong>。押金将来可能退回，眼下仍要拿得出来。若首薪更晚或要一次付几个月房租，就按实际付款日重排。</p>
+<p>如果我现在只有 3,000 元，乙地也差 2,500 元。下一步是问清有无宿舍、何时起住、怎么扣费，能否先做远程面试，学校有没有适用的求职补贴。差额没解决前，我不会根据一张写着月薪的录用通知就把行李寄走。</p>
+<h3 id="p5-4">5.4 应急储蓄</h3>
+<p>沿用乙地的例子，把每月 4,100 元作为保守预算。先攒一个月，再考虑三个月的 12,300 元或六个月的 24,600 元。若从零开始、每月稳定存下 2,500 元，没有中途动用，第五个月能覆盖三个月，第十个月能覆盖六个月。实际有额外开支，时间自然往后移。</p>
+<p>我用的算法很简单。</p>
+<blockquote>
+<p><strong>能维持的月数 ≈ 可随时动用且没有其他用途的钱 ÷ 收入中断后每月仍需承担的开支</strong></p>
+</blockquote>
+<p>算分子时扣掉已经留给下学期的学费、一次性家庭支出和暂时退不回的押金。每月固定给家里的钱、必须偿还的款项和离职后需要自己承担的费用，算进分母。同一笔钱只算一次。同住家人收入稳定、住处有保障的人，和独自租房还要赡养家人的人，需要的余量自然不同。</p>
+<p>找工作时，要求先交保证金、收费“保录用”、诱导办理培训贷款，都是我会停下来核实的信号。入职前看清签约单位、工作地点、报酬、试用期、工时和社保安排，保留本人应持有的合同和记录。<a href="https://chinajob.mohrss.gov.cn/h5/c/2024-04-16/402977.shtml" rel="noreferrer">中国就业网的求职权益提示</a>列出了具体情形。</p>
+<h3 id="p5-5">5.5 住房开支</h3>
+<p>假设现在的房租每月 1,500 元，买房后预计月供、物业和日常维护分摊合计 4,000 元。先试半年，每月另存 2,500 元，看看还能不能负担回家、看病、休息和原有的家庭责任。</p>
+<p>这个试验只检查日常现金流。决定前还要单列首付、交易和装修搬家费用，并问父母出了这笔钱后，自己的养老安排是否还稳妥。再试想收入减少、想换城市、房屋一时难以卖出时，家里能怎么应对。</p>
+<p>房地产开发投资的全国变化，无法替我预测一套房子的价格。先按相同地段、通勤和居住条件查真实租金，再算一遍未来五年工资不涨、房子不升值的情形。万一得去外地工作，原来的月供加上新城市房租，能维持多久？如果只能靠短期卖出房子才能换工作，就要重新考虑这笔支出。</p>
+<p>如果工作和家庭生活都已围绕这座城市稳定下来，住得久，买得起，也确实想有自己的空间，我会认真考虑买。若支撑这个决定的主要理由是“别人都有了”或“将来一定涨”，我会继续租住，把那笔差额留在自己手上。</p>
+<span class="anchor" id="六不同起点"></span><h2 id="s6">六、不同起点</h2>
+<h3 id="p6-1">6.1 尽早就业</h3>
+<p>如果我下个月的生活费还没有着落，我会把第一年的目标缩到很小。先接上稳定收入，保住住处，弄清发薪日和每一项扣款，再找机会接触一门能涨本事的工作。暂时做一份和理想职业无关的工作，完全说得过去。</p>
+<p>找工作时，先从本地公共就业服务机构、学校就业中心、企业正式招聘渠道问起。在校生和毕业生也可以看<a href="https://www.ncss.cn/" rel="noreferrer">国家大学生就业服务平台</a>。遇到包食宿的岗位，我会问房间住几人、何时能入住、每月扣多少、离职后多久要搬走。问到能算出首月剩多少钱为止。</p>
+<p>若一天工作很长，一周能挤出两次半小时就够开始。我会从手上的活找一个台阶。做仓储，先弄清盘点差异为什么出现，再学会用表格核对出入库。做餐饮，争取跟一次订货，看看客流、备料和损耗怎么互相影响。三个月后带着这些经验，去问库存管理、采购助理或门店带班的岗位还差什么。</p>
+<h3 id="p6-2">6.2 职校与专科毕业</h3>
+<p>假如我在本地找设备维护或售后岗位，会先问三件事。师傅愿不愿意讲故障原因？新人能不能跟着看一次完整检修？哪些操作要先接受培训、取得相应资格？遇到超出授权和能力的任务，我会停下来找负责人员。</p>
+<p>第一年做一册自己的通用学习记录，每页写现象、判断依据、排查顺序和复核办法。第二年争取独立承担自己已具备资格的常见任务，学会看图纸、查手册、写交接说明。第三年看两条路，一条去做更复杂设备的维护，另一条往现场交付、备件管理或带新人走。想继续升学时，再看目标岗位究竟卡在哪一级学历。</p>
+<h3 id="p6-3">6.3 文商科背景与专业探索</h3>
+<p>我愿意从一项涉及真人的工作开始。举个例子，学校社团每次办活动，报名很多、到场很少。先征得组织者同意，统计不含身份信息的报名和到场人数，问几位自愿交流的同学为什么没来。下一次只改一件事，比如把地点、结束时间和交通方式放进提前一天的提醒里。</p>
+<p>最后写两页。第一页交代原来的问题和做了什么，第二页列出结果，以及两次活动在主题、天气、嘉宾等方面的差异。即使到场率升了，也别把功劳全算给提醒。这个例子能让未来雇主看到我怎么访谈、整理数据、写东西、组织协作和承认不确定性。</p>
+<p>如果最喜欢访谈和解释，就再试用户研究、客户服务或培训。如果喜欢找出流程里的漏洞，去看运营、采购和项目协调。若写东西最让人投入，可以找一家机构真实需要的说明书、问答页或活动手册改一版。下一件作品跟着反馈走。</p>
+<h3 id="p6-4">6.4 县城与家乡就业</h3>
+<p>在地图上画出单程通勤能接受的范围，标出本地主要用人单位、周边园区、医院学校的公开招聘渠道、经销商和服务商。再问一家经营多年的门店或工厂，“你们每个月有哪些事得专门请外地人过来做？” 这个问题可能比搜索“县城适合做什么”更有用。</p>
+<p>接下来只验证一个方向。比如有几家门店都提到设备售后，就去问设备供应商是否招聘本地服务人员、是否有培训、出差多不多、谁来承担工具和交通费用。若只有一家雇主，就多考虑技能能否转到邻市，避免将来想换工作只能从头开始。</p>
+<p>住在老家也有成本。父母帮忙做饭接送省下来的钱，背后是他们花的时间。回去前要谈清生活费、家务、隐私和照护安排，把他们的意愿也放进选择里。</p>
+<h3 id="p6-5">6.5 职业停滞</h3>
+<p>把过去四周的工作按耗时排出来，看看最占时间的三件事里，哪一件能让我接触更多判断和责任。找主管谈一次具体安排，比如“接下来一个月，能不能由我跟进这类退货，月底交一份原因分布和改进建议？” 同时了解外面的相邻岗位。</p>
+<p>若公司已明确要用软件接手我最熟悉的事，我会趁业务还在手里，争取参加一次新旧流程对照，了解它最常漏掉的个案和谁有权处理例外。同时更新简历，在外面试投岗位。能参与改进很有价值，但我不会把公司一定会安排转岗当作唯一的出路。</p>
+<p>如果本职工作已经把体力耗尽，先解决休息和收入的连续性。可以从同一行业的另一家单位、同一单位的另一个岗位试起。转行时尽量带走一项原有优势。做过餐厅前台的人理解高峰期的点单顺序，去做餐饮软件的客户实施，这段经历就有可能派上用场。</p>
+<h3 id="p6-6">6.6 落榜、失业与家庭照护</h3>
+<p>计划被打断时，我给自己一张很短的清单。</p>
+<div aria-label="时间、先处理什么" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">时间</th>
+<th style="text-align:center">先处理什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">头两天</div></td>
+<td data-label="先处理什么" style="text-align:center"><div class="cell">确认住处、可用现金、下一笔到期账单，跟一个可信的人说实情</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">第一周</div></td>
+<td data-label="先处理什么" style="text-align:center"><div class="cell">列出未来一个月必须办的事，保管好个人材料，向当地人社、医保等部门核实适用手续和期限</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">接下来几周</div></td>
+<td data-label="先处理什么" style="text-align:center"><div class="cell">同时看能尽快接上收入的工作和想长期做的工作，记录每一步反馈</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">一个月后</div></td>
+<td data-label="先处理什么" style="text-align:center"><div class="cell">根据余额、照护人手和实际回应，决定扩大地域、改投相邻岗位或暂时缩减开支</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>如果只是考试失利，先给自己几天恢复，再看成绩差在哪里。如果是父母需要照护，尽早与家人排班，把需要本人到场的事和可以远程处理的事分开。<strong>有些年份，能让一家人平稳渡过难关，就已经完成了当年最重要的工作。</strong></p>
+<span class="anchor" id="七头九十天"></span><h2 id="s7">七、头九十天</h2>
+<h3 id="p7-1">7.1 第一天</h3>
+<p>找一张纸，花四十分钟，做完下面三件事就收工。</p>
+<ul class="tasks">
+<li><label><input type="checkbox"/>用十分钟算出自己一个月最少需要多少钱，写下下一次必须付款的日期。</label></li>
+<li><label><input type="checkbox"/>用二十分钟找三条自己愿意尝试的岗位，圈出反复出现的一个具体动作，比如调试、核算、访谈、跟单。</label></li>
+<li><label><input type="checkbox"/>用十分钟把第一次练习约到日历上，写清时间、地点和完成的样子。例如“周六上午，在图书馆，用一份公开数据画出一张能解释问题的图”。</label></li>
+</ul>
+<h3 id="p7-2">7.2 练习与反馈</h3>
+<div aria-label="时间、主要动作、可以拿出来看的结果" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">时间</th>
+<th style="text-align:center">主要动作</th>
+<th style="text-align:center">可以拿出来看的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">第 1—7 天</div></td>
+<td data-label="主要动作" style="text-align:center"><div class="cell">选两个方向，查清近期岗位和自己的生活成本</div></td>
+<td data-label="可以拿出来看的结果" style="text-align:center"><div class="cell">一页预算、六条岗位记录</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">第 8—21 天</div></td>
+<td data-label="主要动作" style="text-align:center"><div class="cell">按城市和雇主去重，逐步看到约三十条，向两位做这行的人请教</div></td>
+<td data-label="可以拿出来看的结果" style="text-align:center"><div class="cell">一张岗位比较表、一个想亲手验证的问题</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">第 22—45 天</div></td>
+<td data-label="主要动作" style="text-align:center"><div class="cell">做完第一版，留下原始材料、一次错误和修正过程</div></td>
+<td data-label="可以拿出来看的结果" style="text-align:center"><div class="cell">一个能展示的小样</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">第 46—60 天</div></td>
+<td data-label="主要动作" style="text-align:center"><div class="cell">请使用者或同行实际试一次，观察他卡在哪里</div></td>
+<td data-label="可以拿出来看的结果" style="text-align:center"><div class="cell">一份反馈和修改后的第二版</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">第 61—75 天</div></td>
+<td data-label="主要动作" style="text-align:center"><div class="cell">把经历写进简历，按条件申请实习、正式岗位或校内任务</div></td>
+<td data-label="可以拿出来看的结果" style="text-align:center"><div class="cell">一页简历和几次真实申请</div></td>
+</tr>
+<tr>
+<td data-label="时间" style="text-align:center"><div class="cell">第 76—90 天</div></td>
+<td data-label="主要动作" style="text-align:center"><div class="cell">对照最初想法，挑选下个季度最值得投入的一件事</div></td>
+<td data-label="可以拿出来看的结果" style="text-align:center"><div class="cell">继续、调整或停止的决定，以及依据</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>在小城市查不到三十条同类岗位，这本身就是一条信息。把能查到的列全，再去看相邻城市或上下游企业。急需收入时，把投递和面试移到第一天，边找工作边补经历。</p>
+<p>九十天后还没收到录用通知，翻出投递记录，看卡在哪一步。几乎无人回复，先请人核对岗位硬条件和简历前半页。经常进面试却讲不清项目，拿手机录一遍三分钟说明。能拿到录用但待遇都无法维持生活，就重选地区、岗位或食宿条件。不同的问题，下一步不同。</p>
+<p>我还会抽半小时更新最初那张岗位表，添三列。“上一届新人做什么”“现在工具接手了哪一步”“剩下哪件事我能拿作品证明”。连续两轮都看不见合适的入口，就换一组相邻岗位去试。哪天原来的团队重新开始带新人，再去申请也来得及。</p>
+<h3 id="p7-3">7.3 三张记录表</h3>
+<p><strong>第一张留给找工作时的自己。</strong> 每遇到一份真正想去的工作就填一行。没有核实过的内容写“待问”，避免把想象中的好处算进去。</p>
+<div aria-label="单位与岗位、每天做什么、入门硬条件、到手与工时、谁带新人、下一步找谁核实" class="table" role="region" tabindex="0"><table class="wide">
+<thead>
+<tr>
+<th style="text-align:center">单位与岗位</th>
+<th style="text-align:center">每天做什么</th>
+<th style="text-align:center">入门硬条件</th>
+<th style="text-align:center">到手与工时</th>
+<th style="text-align:center">谁带新人</th>
+<th style="text-align:center">下一步找谁核实</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="单位与岗位" style="text-align:center"><div class="cell">待填</div></td>
+<td data-label="每天做什么" style="text-align:center"><div class="cell">待填</div></td>
+<td data-label="入门硬条件" style="text-align:center"><div class="cell">待填</div></td>
+<td data-label="到手与工时" style="text-align:center"><div class="cell">待填</div></td>
+<td data-label="谁带新人" style="text-align:center"><div class="cell">待填</div></td>
+<td data-label="下一步找谁核实" style="text-align:center"><div class="cell">待填</div></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第二张留给每月发薪日。</strong> 如果收入不固定，分别填一个普通月和收入偏低的月份。</p>
+<div aria-label="到手收入、必要开支与还款、家庭支持、年度费用按月预留、本月可留、现有应急金可用几个月" class="table" role="region" tabindex="0"><table class="wide">
+<thead>
+<tr>
+<th style="text-align:center">到手收入</th>
+<th style="text-align:center">必要开支与还款</th>
+<th style="text-align:center">家庭支持</th>
+<th style="text-align:center">年度费用按月预留</th>
+<th style="text-align:center">本月可留</th>
+<th style="text-align:center">现有应急金可用几个月</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="到手收入" style="text-align:center"><div class="cell">待填</div></td>
+<td data-label="必要开支与还款" style="text-align:center"><div class="cell">待填</div></td>
+<td data-label="家庭支持" style="text-align:center"><div class="cell">待填</div></td>
+<td data-label="年度费用按月预留" style="text-align:center"><div class="cell">待填</div></td>
+<td data-label="本月可留" style="text-align:center"><div class="cell">待填</div></td>
+<td data-label="现有应急金可用几个月" style="text-align:center"><div class="cell">待填</div></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第三张留给每年生日。</strong> 不用给自己打分，写一件真事就好。</p>
+<div aria-label="回头看的问题、今年的回答" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">回头看的问题</th>
+<th style="text-align:center">今年的回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="回头看的问题" style="text-align:center"><div class="cell">今年哪件事，去年我还做不到？</div></td>
+<td data-label="今年的回答" style="text-align:center"><div class="cell">待填</div></td>
+</tr>
+<tr>
+<td data-label="回头看的问题" style="text-align:center"><div class="cell">如果现在的工作消失，头三天我会联系谁？</div></td>
+<td data-label="今年的回答" style="text-align:center"><div class="cell">待填</div></td>
+</tr>
+<tr>
+<td data-label="回头看的问题" style="text-align:center"><div class="cell">去年相信的哪件事，后来发现自己看错了？</div></td>
+<td data-label="今年的回答" style="text-align:center"><div class="cell">待填</div></td>
+</tr>
+<tr>
+<td data-label="回头看的问题" style="text-align:center"><div class="cell">谁在我最难的时候帮过我？我有没有好好谢谢他？</div></td>
+<td data-label="今年的回答" style="text-align:center"><div class="cell">待填</div></td>
+</tr>
+<tr>
+<td data-label="回头看的问题" style="text-align:center"><div class="cell">我和家人有没有哪一方已经承担得太多？</div></td>
+<td data-label="今年的回答" style="text-align:center"><div class="cell">待填</div></td>
+</tr>
+<tr>
+<td data-label="回头看的问题" style="text-align:center"><div class="cell">我最想重过哪一个普通日子？</div></td>
+<td data-label="今年的回答" style="text-align:center"><div class="cell">待填</div></td>
+</tr>
+<tr>
+<td data-label="回头看的问题" style="text-align:center"><div class="cell">明年我想少做一件什么事，把时间还给谁？</div></td>
+<td data-label="今年的回答" style="text-align:center"><div class="cell">待填</div></td>
+</tr>
+</tbody>
+</table></div>
+<span class="anchor" id="八十年之后"></span><h2 id="s8">八、十年之后</h2>
+<h3 id="p8-1">8.1 年龄与生活重心</h3>
+<p>二十岁时我愿意去远方试三个月，三十五岁时同样的决定，可能要先问伴侣的工作怎么安排、家里的老人谁照顾。也有人四十岁才第一次有条件离开家乡，去读一直想读的专业。看下面这张表时，可以跳过左边的年龄，找右边最像自己目前处境的那一行。</p>
+<div aria-label="年龄参考、我愿意多花精力的事、容易忽略的代价" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">年龄参考</th>
+<th style="text-align:center">我愿意多花精力的事</th>
+<th style="text-align:center">容易忽略的代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="年龄参考" style="text-align:center"><div class="cell">18—22 岁</div></td>
+<td data-label="我愿意多花精力的事" style="text-align:center"><div class="cell">学好基础，走出熟悉的圈子，试一次真实工作</div></td>
+<td data-label="容易忽略的代价" style="text-align:center"><div class="cell">太早把一次分数、一个专业当成终身评价</div></td>
+</tr>
+<tr>
+<td data-label="年龄参考" style="text-align:center"><div class="cell">23—27 岁</div></td>
+<td data-label="我愿意多花精力的事" style="text-align:center"><div class="cell">练成能独立交付的手艺，学会自己安排钱和生活</div></td>
+<td data-label="容易忽略的代价" style="text-align:center"><div class="cell">收入刚涨就增加一批长期固定支出</div></td>
+</tr>
+<tr>
+<td data-label="年龄参考" style="text-align:center"><div class="cell">28—32 岁</div></td>
+<td data-label="我愿意多花精力的事" style="text-align:center"><div class="cell">决定在哪儿生活、愿意和谁共同承担责任</div></td>
+<td data-label="容易忽略的代价" style="text-align:center"><div class="cell">把买房、结婚、换工作都挤在同一年，家里没有余力应对变故</div></td>
+</tr>
+<tr>
+<td data-label="年龄参考" style="text-align:center"><div class="cell">33—40 岁</div></td>
+<td data-label="我愿意多花精力的事" style="text-align:center"><div class="cell">保留学习和换工作的能力，谈清照护分工，维护老朋友</div></td>
+<td data-label="容易忽略的代价" style="text-align:center"><div class="cell">家里最能扛事的那个人，往往最晚才得到休息</div></td>
+</tr>
+<tr>
+<td data-label="年龄参考" style="text-align:center"><div class="cell">40 岁以后</div></td>
+<td data-label="我愿意多花精力的事" style="text-align:center"><div class="cell">给健康、关系、兴趣和新事业留出位置，把经验教给后来的人</div></td>
+<td data-label="容易忽略的代价" style="text-align:center"><div class="cell">一旦职位变化或子女离家，自己的生活突然空下来</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>如果四十岁的我还在做技术，希望那时有个年轻同事敢当面指出我的错误，我也还有兴致跟他一起去看原始记录。如果那时已经换了行业，希望我仍愿意向比自己年轻的人请教。二十岁时盼着遇到怎样的前辈，后来就尽量做那样的人。</p>
+<h3 id="p8-2">8.2 十年寄语</h3>
+<p>把十条建议压缩成五句话，我想留给未来的自己。</p>
+<ol>
+<li>时代有它的起伏，评价自己的时候，把当时手里真正有的条件算进去。</li>
+<li>别为了得到一些并不了解你的人认可，长期支付自己承受不起的代价。</li>
+<li>练一门能养活自己的手艺，养成独立判断的习惯，也学会独处和求助。</li>
+<li>见过人性的复杂以后，保留善意，知道什么时候该说“不”。</li>
+<li>即使一生都很普通，也值得用心安排每一天。</li>
+</ol>
+<p>等到 2036 年，我还想问二十岁的自己一个问题。假如从此以后，没人再问你在哪个单位、年薪多少、有没有房，你最想保留现在生活里的哪些东西？</p>
+<p>也许是做成一件难事后的满足，是有个朋友随时能约出来吃饭，是周末陪父母走走，是晚饭后还愿意读几页书。也许是终于存够了一笔钱，可以离开一份让自己越来越沉默的工作。</p>
+<p>如果今天已经有其中一样，我想从现在就好好照顾它。</p>
+<p>明天是新年的第一天。那张纸写完以后，我打算出门，给很久没见的朋友打个电话，问问他最近过得怎么样。</p>
+</article>
+<div class="source"><a data-disk="%E6%99%AE%E9%80%9A%E5%AE%B6%E5%BA%AD%E5%87%BA%E5%8F%91%E7%9A%84%E5%8D%81%E5%B9%B4%E4%BA%BA%E7%94%9F%E8%A7%84%E5%88%92%EF%BC%882027%E2%80%942036%EF%BC%89.md" hidden download>本篇 Markdown</a><a href="#top">回到页首 ↑</a></div>
+<nav class="adjacent" aria-label="篇间导航"><a href="dialogue.html"><small>上一篇</small>五类沟通场景与网络风险</a><a href="read-写给二十多岁的你——二十条人生建议.html"><small>下一篇</small>写给二十多岁的你——二十条人生建议</a></nav>
+</div>
+</main>
+</body>
+</html>

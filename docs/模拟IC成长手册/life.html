@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN" data-page="life">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大二生活、AI 与家庭开支 · AnalogIC</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<script defer src="live.js"></script>
+<link rel="stylesheet" href="speech.css">
+<script defer src="speech.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">跳到正文</a>
+<header><div class="bar">
+<a class="home" href="../../index.html#handbook">← AnalogIC</a>
+<a class="brand" href="index.html">模拟 IC 成长手册</a>
+<div class="narrator" role="group" aria-label="正文朗读">
+<button class="narrate" type="button">朗读正文</button>
+<button class="end-speech" type="button" hidden>停止</button>
+<select class="speech-rate" aria-label="朗读语速" title="朗读语速"><option value="0.75">0.75 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option><option value="1.75">1.75 倍</option><option value="2">2 倍</option></select>
+<select class="speech-voice" aria-label="本机中文语音" title="本机中文语音" hidden></select>
+<span class="speech-count" hidden></span>
+<span class="speech-message" role="status" hidden></span>
+</div>
+<button type="button" id="menu" aria-controls="chapters" aria-expanded="false">篇目</button>
+<a href="#top" class="up">回到页首 ↑</a>
+</div></header>
+<main>
+<nav id="chapters" aria-label="手册篇目"><a href="index.html">手册目录</a><b>课程与设计</b><a href="01.html"><small>01</small>模拟 IC 方向选择</a><a href="02.html"><small>02</small>本科课程与实验训练</a><a href="03.html"><small>03</small>两级运放设计与仿真</a><a href="04.html"><small>04</small>读研与课题组选择</a><b>求职与入职</b><a href="05.html"><small>05</small>上海、深圳、北京模拟 IC 校招</a><a href="06.html"><small>06</small>校招岗位与薪资对照</a><a href="07.html"><small>07</small>模拟 IC 面试练习</a><a href="08.html"><small>08</small>劳动合同核对表</a><a href="09.html"><small>09</small>薪资与福利协商</a><a href="10.html"><small>10</small>入职与转岗</a><b>生活与选择</b><a href="11.html"><small>11</small>大学初恋与相处</a><a href="life.html" aria-current="page">大二生活、AI 与家庭开支</a><a href="dialogue.html">五类沟通场景与网络风险</a><a href="years.html">普通家庭十年规划（2027—2036）</a><b>延伸阅读</b><a href="read-写给二十多岁的你——二十条人生建议.html">写给二十多岁的你——二十条人生建议</a><b>实验室</b><a href="experiments.html">前仿真实验选读</a><a href="模拟IC大二实战/从两码之差开始学模拟IC.html">SAR ADC 互动练习</a></nav>
+<div class="paper">
+<article id="article"><h1>大二生活、AI 与家庭开支</h1><details class="long-toc"><summary>本篇目录（12 节）</summary><nav aria-label="本篇小节" class="contents"><a href="#s1">一、新人岗位与带教</a><a href="#s2">二、独立练习与 AI 辅助</a><a href="#s3">三、基础课程</a><a href="#s4">四、AI 生成工程复查</a><a href="#s5">五、学习开支</a><a href="#s6">六、行业前景与家庭储蓄</a><a href="#s7">七、升学与就业行情</a><a href="#s8">八、同届比较与求职压力</a><a href="#s9">九、初恋与婚姻</a><a href="#s10">十、父母期望与城市选择</a><a href="#s11">十一、十年规划</a><a href="#s12">十二、两小时练习</a></nav></details>
+
+<p>论文里那只采样开关为什么这么接，你琢磨了两个晚上。室友把论文交给 AI，出去吃顿饭，回来时六页报告已经写好了。要是那两个晚上都拿去打球，今天再让 AI 写，能差多少？</p>
+<p>只交六页纸，可能差不多。可要是明天老师把输入频率提高十倍，问这张图还能不能信，那两个晚上的功夫就派上了用场。你至少知道该把波形放大到哪一段去看。</p>
+<h2 id="s1">一、新人岗位与带教</h2>
+<p>我更担心的是第一份工作里那段学徒的时间。以前新人替师兄跑一轮仿真，遇到几组不收敛，拿着日志去问，顺便就学了怎么排查。以后脚本把表都填好了，主管只问一句“这版能送出去吗”，新人上哪儿学会回答这句话？</p>
+<p><a href="https://cdxb.sufe.edu.cn/J/j00003/Article/Html/A0q1Upsb7H-8Z7I-n4ce-FutC-yuaG7oZhZBuh" rel="noreferrer">何勤、李鑫悦基于 2022—2023 年中国招聘数据的研究</a>发现，常规职业的招聘需求收缩得更明显，没要求工作经验的岗位受到的冲击也更大。<a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" rel="noreferrer">国际劳工组织 2025 年研究</a>考察了各类职业中有多少任务会受影响。至于你毕业时，上海某个模拟设计组会少招几个人，得看这个组接了多少新项目、手头缺什么人。</p>
+<p>每学期花一个晚上，去看看上学期收藏的那几家公司。城市、部门、职位编号和届别都记下来，几所学校转发同一个岗位就算一次。去年写着“熟悉仿真”，今年又加了“能维护回归脚本”，可以拿现成的工程练习查漏跑的工况。要是几家心仪的团队连续两轮都只收硕士，读研这件事就得早些打算了。</p>
+<h2 id="s2">二、独立练习与 AI 辅助</h2>
+<p>得看这三个月花在哪儿。记一串菜单的位置，换个软件就得重来。学会估一眼 2 pF 的电容用多大电流才能在规定时间内充好电，哪天软件给了个离谱的结果，你还有机会当场发现。</p>
+<div aria-label="学到什么程度、拿什么练、怎么知道学会了" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">学到什么程度</th>
+<th style="text-align:center">拿什么练</th>
+<th style="text-align:center">怎么知道学会了</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="学到什么程度" style="text-align:center"><div class="cell">闭卷能判断方向和数量级</div></td>
+<td data-label="拿什么练" style="text-align:center"><div class="cell">KCL、电荷守恒、负反馈、小信号、量纲、采样</div></td>
+<td data-label="怎么知道学会了" style="text-align:center"><div class="cell">给一张陌生图，十分钟内预测改动方向</div></td>
+</tr>
+<tr>
+<td data-label="学到什么程度" style="text-align:center"><div class="cell">看资料能重新推出来</div></td>
+<td data-label="拿什么练" style="text-align:center"><div class="cell">某类拓扑的完整传递函数、噪声积分、统计方法</div></td>
+<td data-label="怎么知道学会了" style="text-align:center"><div class="cell">改一个前提，能解释原公式何时失效</div></td>
+</tr>
+<tr>
+<td data-label="学到什么程度" style="text-align:center"><div class="cell">交给工具做，自己能查错</div></td>
+<td data-label="拿什么练" style="text-align:center"><div class="cell">文件格式、画图、重复脚本、排版</div></td>
+<td data-label="怎么知道学会了" style="text-align:center"><div class="cell">拿一个算过的例子和一个故意做错的例子试试</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>也有些推导，读到第三遍还是卡在同一个地方。要是这一步暂时用不上，先在书边写清楚“这里假设管子仍在饱和区”，接着把电路搭完。等扫到某个共模电压，增益突然掉下去，再翻回这一页，往往就知道自己上次没看懂什么了。</p>
+<h2 id="s3">三、基础课程</h2>
+<p>比如五档比较器。五个档位的平均宽度都很准，能不能说明每颗芯片都分得清相邻两档？做过这道题，大概就明白为什么随机数学课上要费劲区分“先取平均”和“先取最小值”了。</p>
+<div aria-label="课程、做项目时碰到的事、可以试一次的办法" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">课程</th>
+<th style="text-align:center">做项目时碰到的事</th>
+<th style="text-align:center">可以试一次的办法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="课程" style="text-align:center"><div class="cell">高数与线代</div></td>
+<td data-label="做项目时碰到的事" style="text-align:center"><div class="cell">输出偏了两码，有多少是整体增益造成的</div></td>
+<td data-label="可以试一次的办法" style="text-align:center"><div class="cell">用 64 个码中心拟合直线，画残差，再把两端饱和点加回来比较</div></td>
+</tr>
+<tr>
+<td data-label="课程" style="text-align:center"><div class="cell">信号与系统</div></td>
+<td data-label="做项目时碰到的事" style="text-align:center"><div class="cell">同一串输出码，为什么有人算出完全不同的频谱</div></td>
+<td data-label="可以试一次的办法" style="text-align:center"><div class="cell">用 256 点正弦，把整周期改为非整周期，观察泄漏</div></td>
+</tr>
+<tr>
+<td data-label="课程" style="text-align:center"><div class="cell">随机数学</div></td>
+<td data-label="做项目时碰到的事" style="text-align:center"><div class="cell">每档的平均值都合格，怎么还有样品分不清两档</div></td>
+<td data-label="可以试一次的办法" style="text-align:center"><div class="cell">对每个样本算四个档差，取其中最小的一个，再看这批最小值的分布</div></td>
+</tr>
+<tr>
+<td data-label="课程" style="text-align:center"><div class="cell">器件与模电</div></td>
+<td data-label="做项目时碰到的事" style="text-align:center"><div class="cell">比较器中心移动，是哪条支路电流不平衡</div></td>
+<td data-label="可以试一次的办法" style="text-align:center"><div class="cell">画出两种输出状态，标每只管的电压余量</div></td>
+</tr>
+<tr>
+<td data-label="课程" style="text-align:center"><div class="cell">数电与编程</div></td>
+<td data-label="做项目时碰到的事" style="text-align:center"><div class="cell">输出是上一帧的，分析程序为什么没发现</div></td>
+<td data-label="可以试一次的办法" style="text-align:center"><div class="cell">加一帧 EOC 缺失，要求程序拒绝给出正常结论</div></td>
+</tr>
+<tr>
+<td data-label="课程" style="text-align:center"><div class="cell">专业英语和写作</div></td>
+<td data-label="做项目时碰到的事" style="text-align:center"><div class="cell">数据手册的典型值能否作为最坏值</div></td>
+<td data-label="可以试一次的办法" style="text-align:center"><div class="cell">找到一条脚注，把它改写成测试台的约束</div></td>
+</tr>
+<tr>
+<td data-label="课程" style="text-align:center"><div class="cell">通识课</div></td>
+<td data-label="做项目时碰到的事" style="text-align:center"><div class="cell">团队出了争议，怎样让对方听懂你为什么不同意</div></td>
+<td data-label="可以试一次的办法" style="text-align:center"><div class="cell">写一封不责备任何人、能约定复核范围和期限的短邮件</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>选课还有一笔很实际的账。想推免，先查自己学院这一届的课程权重和申请门槛。你当然可以喜欢数据转换器，可要是周五考的那门课占了好几个学分，这周就让那篇 ADC 论文等一等。</p>
+<h2 id="s4">四、AI 生成工程复查</h2>
+<p>先别从第一行代码往下读。打开<a href="模拟IC大二实战/从两码之差开始学模拟IC.html">寒假那份 SAR 工程</a>，挑一个你敢在白板上算的输入，比如 0.604 V。给自己两个晚上，弄明白它是怎么变成输出码 823 的。</p>
+<p>第一晚，存好能跑通的版本。纸上画四个框，采样、DAC、比较器、控制。画到两个框之间的连线时，写上谁发时钟、谁通知比较完成、谁最后读码。哪条线接不上，先去看那段代码。
+算一遍理想码 821。在波形上找出采样瞬间、十次比较和转换结束信号 EOC。把每次判决写成一位，十位拼起来，应该和最后从总线上读出的数一样。你会发现，第一次判决不同的地方离输入端已经很远了。
+然后只在副本里改一件事。把其中一帧标成无效，再看程序还能不能若无其事地报出一串漂亮的数字。恢复那一帧，换成把毫伏误作伏，看看这回它会在哪里报错。
+第二晚，把 AI 窗口关掉。保留原来的文件解析和画图代码，自己写几行算差分电压、理想码和误差的程序。要是两套算法算得一样，还得看一眼有没有共用同一个错误的输入。
+至于报告里的图例为什么总挤到右上角，可以以后再研究。决定哪一帧算有效的那几行，却要在交报告以前读懂。课程或课题组要求注明工具使用情况，就把分工写清。未公开的工艺文件和数据留在获准的环境里。</p>
+<p>下次请 AI 改程序，可以把任务说得小一点。</p>
+<blockquote>
+<p>这次只改读码函数。先告诉我它在什么时候读哪几根线。保留原来的测试，再加一帧没有 EOC 的数据。如果它还能正常输出结果，先查为什么。</p>
+</blockquote>
+<p>找同学随便改一个参数。先别运行，告诉他你猜哪条波形会变、往哪边变。猜错了也没关系，能找到错在哪儿，比把那份报告再读一遍有用。</p>
+<h2 id="s5">五、学习开支</h2>
+<p>实验室的电脑已经能跑完任务，换电脑的钱就可以先留着。等到暑假，万一有一次去外地跟着做测试的机会，车票和头一个月的住宿费可能都得自己先垫。那时候手头有钱，你才能答应一声“我能去”。</p>
+<div aria-label="在考虑的事、什么时候值得投入、花钱以前先试试" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">在考虑的事</th>
+<th style="text-align:center">什么时候值得投入</th>
+<th style="text-align:center">花钱以前先试试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="在考虑的事" style="text-align:center"><div class="cell">腾出时间</div></td>
+<td data-label="什么时候值得投入" style="text-align:center"><div class="cell">每周终于有一整个下午能进实验室</div></td>
+<td data-label="花钱以前先试试" style="text-align:center"><div class="cell">少报一项只为填简历的活动</div></td>
+</tr>
+<tr>
+<td data-label="在考虑的事" style="text-align:center"><div class="cell">买课</div></td>
+<td data-label="什么时候值得投入" style="text-align:center"><div class="cell">最近三个月一直卡在同一类问题上，课程恰好有相应实验和答疑</div></td>
+<td data-label="花钱以前先试试" style="text-align:center"><div class="cell">借书、旁听或用学校的工具先做一节</div></td>
+</tr>
+<tr>
+<td data-label="在考虑的事" style="text-align:center"><div class="cell">请人指点</div></td>
+<td data-label="什么时候值得投入" style="text-align:center"><div class="cell">对方愿意看具体电路，也愿意讲你错在哪儿</div></td>
+<td data-label="花钱以前先试试" style="text-align:center"><div class="cell">带一页图去参加组会或教师答疑</div></td>
+</tr>
+<tr>
+<td data-label="在考虑的事" style="text-align:center"><div class="cell">去外地</div></td>
+<td data-label="什么时候值得投入" style="text-align:center"><div class="cell">面试、实习或进实验室的安排已定</div></td>
+<td data-label="花钱以前先试试" style="text-align:center"><div class="cell">确认到岗日期、住处和哪些费用能报销</div></td>
+</tr>
+<tr>
+<td data-label="在考虑的事" style="text-align:center"><div class="cell">留一笔随时能用的钱</div></td>
+<td data-label="什么时候值得投入" style="text-align:center"><div class="cell">已知道哪天要交多少学费、房租</div></td>
+<td data-label="花钱以前先试试" style="text-align:center"><div class="cell">把回家、生活和急用的钱分开算，同一笔钱别安排两回</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>再算笔小账。手里有 5,000 元，假设两种选择的年收益率相差 3 个百分点，一年相差约 150 元，实际也可能亏钱。花 2,000 元报一门上了两节就不想去的课，影响倒是立刻就能看见。交钱前先找一份作业做做，再问清能否试听、怎样退费。</p>
+<h2 id="s6">六、行业前景与家庭储蓄</h2>
+<p>比方说你看好数据中心供电。选工作时，值得查的是哪些团队在做电源转换、热设计、电流检测，愿不愿意带应届生。要判断一家企业能挣多少钱，还得看良率、成本和客户。就算企业很挣钱，买得太贵，投资的人照样可能亏。</p>
+<p>学模拟的同学可以留意精密测量与传感器、数据转换、供电与能源效率、高速互连、芯片测试自动化。真要拿一个学期去试，挑两个方向足够了。每个方向找三家企业，读两份产品手册，尽量约一位在岗的人聊聊。新闻看了一大堆，连毕业后有机会去哪儿干什么都说不出，就再等等。</p>
+<p>学费、房租和家里的急用钱，先保证要用的时候拿得出来。有一笔很久用不上的钱，再去弄清楚波动、分散和费用，想想亏到什么程度会影响自己的生活。未来十年回报最高的资产，今天很难排得出来。有个风险倒是现在就能看见。假如自己在一家公司上班，奖金看它，家里大半积蓄也跟着它的业绩走，那么公司一遇到困难，几笔钱就会一起出问题。别借钱追热点。<a href="https://www.csrc.gov.cn/liaoning/c106377/c7525817/content.shtml" rel="noreferrer">证监局适当性提示</a>与<a href="https://www.csrc.gov.cn/shenzhen/c105615/c7068024/content.shtml" rel="noreferrer">防范非法集资提示</a>可用来识别收益承诺和风险错配。</p>
+<h2 id="s7">七、升学与就业行情</h2>
+<p>假定三年后工资没涨，工作也一样难找。这三年里，有没有人带你从头做完一个模块，等芯片回来后再跟着测一遍？想去的团队，拿到硕士学位能不能进面试？这两件事都有着落，读研就有很实在的好处。要是进组以后只能整理别人的数据，毕业时间和补助也一直说不清，值得再看几家。</p>
+<p>算钱时，读研这边用学费和必要的生活开支减去已确定的奖助与稳定补贴。工作那边用到手收入减去房租、通勤、吃饭等开销。读研会放弃的是工作后原本能剩下的钱，别把整份税前年薪都算成损失。还没批下来的奖学金，也先别花。可对照<a href="04.html">课题组选择</a>和<a href="05.html">三城岗位样本</a>。</p>
+<h2 id="s8">八、同届比较与求职压力</h2>
+<p>看到同校的师兄师姐晒出一份好工作，心里酸一下，挺正常。也许他报的数里有一次性的签字费、股票和还没发的奖金。也许把这些都扣掉，他还是比你挣得多。后一种情况更难受，因为连一句“其实也差不多”都安慰不了自己。</p>
+<p>关系不错的话，倒有个问题值得问他。“你面试那天，哪页项目讲得最久？他们一直在追问什么？” 他要是说，十分钟都在讲一次后仿真为什么跑坏了，你就知道下次见老师该带哪张图了。至于人家愿不愿意说薪水、给你看简历，由他自己决定。</p>
+<h2 id="s9">九、初恋与婚姻</h2>
+<p>刚认识时，先看两个人是否都愿意再见一次面。连她愿不愿意跟你出去吃饭都没弄清，已经在想她将来肯不肯去深圳，难免让自己紧张，也容易错过眼前这个人的意思。</p>
+<p>熟了以后，有些事会慢慢看出来。你说这个月手头紧，她会不会觉得一起在食堂吃饭也挺好？她拿到了一个盼了很久的异地机会，你心里舍不得，能不能先让她把好消息讲完？上次吵完架说好要改的那件事，后来谁还记得？</p>
+<p>真准备一起生活了，再把城市、职业、家务、照护父母、要不要孩子和长期债务谈清楚。有些答案会变，隔一段时间还得再谈。</p>
+<p>希望第一次就走得长远，这份心意很好。后来发现两个人想过的日子相差太远，也可以承认当初没想到。别为了守住“只谈一次”这句话，忍受控制、羞辱或威胁。第一次邀约与面对拒绝见<a href="11.html">给大二还没谈过恋爱的男生</a>。</p>
+<h2 id="s10">十、父母期望与城市选择</h2>
+<p>父母说“离家近点，稳定”，你听到的可能是“别去上海”。再多问一句，有时他们担心的是你付完房租没钱吃饭，有时是家里真有事，临时找不到人。前一件事可以一起算预算，后一件事得坐下来谈谁能赶到、你多久能回家一次。一年需要你往家里给多少钱，也值得问个实数。</p>
+<p>“我想去那边试两年，除了这家公司，还有几家做相近产品的。头半年奖金先按零算，这是我看过的房租。等过年回来，咱们再算算实际存了多少，看看我在组里能不能自己做一块电路。” 如果连首薪前的房租都要家里垫，动身前就把这笔钱说清楚。</p>
+<h2 id="s11">十一、十年规划</h2>
+<p>十年后在哪座城、领多少钱，现在写得太细，用处有限。倒是有几件事可以提早想好，免得过两年只因为舍不得已经花掉的时间，就一直拖下去。进组一学期，画的图始终没人看，约一次正式评审。连续两个招聘季，想去的组都不招新人，找一家愿意让你跟回片的相邻团队。要是每周都拿“这个项目马上就结束了”推掉周末的约，翻翻日历，看看上次说这句话是什么时候。</p>
+<p>也给自己留几个没排计划的晚上，去打打球，见见朋友，或者听父母把电话里那件小事讲完。</p>
+<h2 id="s12">十二、两小时练习</h2>
+<div aria-label="用时、一次能完成的事" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">用时</th>
+<th style="text-align:center">一次能完成的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="用时" style="text-align:center"><div class="cell">20 分钟</div></td>
+<td data-label="一次能完成的事" style="text-align:center"><div class="cell">从三城表里选两份真想做的岗位，抄下共同的技术要求</div></td>
+</tr>
+<tr>
+<td data-label="用时" style="text-align:center"><div class="cell">40 分钟</div></td>
+<td data-label="一次能完成的事" style="text-align:center"><div class="cell">手算一帧 SAR，记录第一个看不懂的地方</div></td>
+</tr>
+<tr>
+<td data-label="用时" style="text-align:center"><div class="cell">25 分钟</div></td>
+<td data-label="一次能完成的事" style="text-align:center"><div class="cell">把一个问题写成给老师看的半页，不求当晚给出答案</div></td>
+</tr>
+<tr>
+<td data-label="用时" style="text-align:center"><div class="cell">15 分钟</div></td>
+<td data-label="一次能完成的事" style="text-align:center"><div class="cell">算清本学期有多少钱已经有了用途，查查下次自动续费是哪天</div></td>
+</tr>
+<tr>
+<td data-label="用时" style="text-align:center"><div class="cell">20 分钟</div></td>
+<td data-label="一次能完成的事" style="text-align:center"><div class="cell">约个想见的朋友，商量这周哪天有空</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>四十分钟到了，要是还没弄懂那两码差在哪儿，就把卡住的那一行圈出来。给老师的半页纸，可以从这里写起。</p>
+<blockquote>
+<p>老师，前八次判决我都对上了。第九次，手算的残差是负的，波形上读到的却是正的。我把读数时刻标在图上了，想请您看看，这个点选得合适吗？</p>
+</blockquote>
+</article>
+<div class="source"><a data-disk="%E6%99%AE%E9%80%9A%E5%AE%B6%E5%BA%AD%E7%9A%84%E5%A4%A7%E4%BA%8C%E5%AD%A6%E7%94%9F%EF%BC%8C%E6%80%8E%E6%A0%B7%E9%9D%A2%E5%AF%B9AI%E3%80%81%E9%87%91%E9%92%B1%E4%B8%8E%E4%BA%BA%E7%94%9F%E9%80%89%E6%8B%A9.md" hidden download>本篇 Markdown</a><a href="#top">回到页首 ↑</a></div>
+<nav class="adjacent" aria-label="篇间导航"><a href="11.html"><small>上一篇</small>大学初恋与相处</a><a href="dialogue.html"><small>下一篇</small>五类沟通场景与网络风险</a></nav>
+</div>
+</main>
+</body>
+</html>

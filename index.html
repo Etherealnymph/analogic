@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="portal/site.css?v=3">
 <link rel="stylesheet" href="portal/hub.css?v=5">
 <script defer src="portal/art.js?v=3"></script>
+<link rel="stylesheet" href="docs/模拟IC成长手册/shelf.css">
+<script defer src="docs/模拟IC成长手册/live.js"></script>
 <script defer src="portal/projects.js?v=5"></script>
 <script defer src="portal/home.js?v=5"></script>
 
@@ -35,12 +37,53 @@
 <div class="copy">
 <div class="eyebrow"><span></span> GUANLAN <b>/</b> ANALOG IC LAB</div>
 <h1 id="title">模拟集成电路<span class="seal" aria-hidden="true">观澜</span></h1>
-<p>读<a href="doc/circuits-and-systems-classroom/index.html">课堂讲义</a>，查<a href="circuit-reference/index.html">电路拓扑</a>，动手搭电路、看波形。<br>查看<a href="razavi-bench/index.html">AI 跑分榜</a>、<a href="ciciec/11ciciecindex.html">集创赛题</a>和<a href="ic-careers/index.html">就业行情</a>。</p>
+<p>读<a href="#handbook">成长手册</a>和<a href="doc/circuits-and-systems-classroom/index.html">课堂讲义</a>，查<a href="circuit-reference/index.html">电路拓扑</a>。<br>做<a href="#recent-labs">仿真实验</a>，看<a href="razavi-bench/index.html">AI 跑分榜</a>、<a href="ciciec/11ciciecindex.html">集创赛题</a>和<a href="ic-careers/index.html">就业行情</a>。</p>
 <div class="actions"><a class="primary" href="projects.html">浏览工程 <i data-i="chevron"></i></a><a href="downloads.html"><i data-i="download"></i> 下载中心</a></div>
 <div class="runtime" id="runtime" title="起点为北京时间 2026 年 12 月 14 日 00:00"><i data-i="pulse"></i><span id="elapsed-label">运行时间</span><time id="elapsed" role="timer"></time><small>北京时间</small></div>
 </div>
 <div id="ocean" aria-hidden="true"></div>
 </div>
+</section>
+<section class="wrap block" id="handbook" aria-labelledby="handbook-heading">
+<div class="section-head"><h2 id="handbook-heading"><i data-i="book"></i>模拟 IC 成长手册</h2><a class="more" href="docs/模拟IC成长手册/index.html">手册目录<i data-i="chevron"></i></a></div>
+<div class="shelf">
+<a class="shelf-lab" href="docs/模拟IC成长手册/模拟IC大二实战/从两码之差开始学模拟IC.html#sar">
+<small>大二实验　 /　10 位 SAR ADC</small>
+<h3>相差两码，哪一位先判错了？</h3>
+<div class="bits" aria-label="理想码 821，输出码 823，差异在 D1">
+<span>821</span><code>11001101<mark>0</mark>1</code>
+<span>823</span><code>11001101<mark>1</mark>1</code>
+</div>
+<b>查看十次判决 <i data-i="chevron"></i></b>
+</a>
+<div class="shelf-list">
+<div><h3>课程与设计</h3><a href="docs/模拟IC成长手册/01.html">方向选择</a><a href="docs/模拟IC成长手册/02.html">本科课程</a><a href="docs/模拟IC成长手册/03.html">十二周两级运放</a><a href="docs/模拟IC成长手册/04.html">读研与选组</a></div>
+<div><h3>求职与入职</h3><a href="docs/模拟IC成长手册/05.html">三地校招</a><a href="docs/模拟IC成长手册/06.html">薪资对照</a><a href="docs/模拟IC成长手册/07.html">面试 36 题</a><a href="docs/模拟IC成长手册/08.html">劳动合同</a><a href="docs/模拟IC成长手册/09.html">谈薪</a><a href="docs/模拟IC成长手册/10.html">转岗</a></div>
+<div><h3>生活与选择</h3><a href="docs/模拟IC成长手册/11.html">大学初恋与相处</a><a href="docs/模拟IC成长手册/life.html">AI 与家庭开支</a><a href="docs/模拟IC成长手册/dialogue.html">沟通情景 200 例</a><a href="docs/模拟IC成长手册/years.html">十年规划</a></div>
+<div><h3>延伸阅读</h3><a href="docs/模拟IC成长手册/read-写给二十多岁的你——二十条人生建议.html">写给二十多岁的你——二十条人生建议</a></div>
+</div>
+</div>
+</section>
+<section class="wrap block" id="recent-labs" aria-labelledby="lab-heading">
+<div class="section-head"><h2 id="lab-heading"><i data-i="pulse"></i>新增仿真实验</h2><a class="more" href="docs/模拟IC成长手册/experiments.html">实验选读<i data-i="chevron"></i></a></div>
+<div class="recent-grid">
+<div><a href="docs/模拟IC成长手册/experiments.html#s1"><b>电流源失配与 DNL</b><span>第 31 码到第 32 码的步长</span></a><a data-workspace="20261230-CurrentDNL/film/仿真读数台.html" hidden>仿真读数台 ↗</a></div>
+<div><a href="docs/模拟IC成长手册/experiments.html#s2"><b>差分对与五管 OTA</b><span>尾电流源与输入共模范围</span></a><a data-workspace="20261228-OTA5/五管OTA-单管查表.html" hidden>单管查表 ↗</a></div>
+<div><a href="docs/模拟IC成长手册/experiments.html#s3"><b>流水线与循环 ADC</b><span>两条转换路径的失调校正</span></a><a data-workspace="ADC-3D-Deep/互动课堂.html" hidden>互动课堂 ↗</a></div>
+<div><a href="docs/模拟IC成长手册/experiments.html#s4"><b>10 位 ADC 与电容 DAC</b><span>寄生电容补偿前后对照</span></a><a data-workspace="20261229-ADCDAC10/compare.png" hidden>对照图 ↗</a></div>
+<div><a href="docs/模拟IC成长手册/experiments.html#s5"><b>带隙与 100 µA 电流基准</b><span>标称电流、温漂与工艺角</span></a><a data-workspace="20261229-Bandgap/仿真报告.pdf" hidden>报告 PDF ↗</a></div>
+<div><a href="docs/模拟IC成长手册/experiments.html#s6"><b>1.2 V LDO</b><span>软启动与负载跳变</span></a><a data-workspace="20261229-LDO/仿真报告.pdf" hidden>报告 PDF ↗</a></div>
+<div><a href="docs/模拟IC成长手册/experiments.html#s7"><b>单调切换 SAR ADC</b><span>50 MS/s 下的判决时序</span></a><a data-workspace="20261229-LiuSAR/仿真报告.pdf" hidden>报告 PDF ↗</a></div>
+<div><a href="docs/模拟IC成长手册/experiments.html#s8"><b>模拟集成电路九讲</b><span>从晶体管尺寸到模数转换</span></a><a data-workspace="IC-Cinema/B站投稿/选集.html" hidden>视频选集 ↗</a></div>
+</div>
+<script>
+if(location.protocol==="file:"){
+  for(const a of document.querySelectorAll("[data-workspace]")){
+    a.href="pre-simulation/"+a.dataset.workspace;
+    a.hidden=false;
+  }
+}
+</script>
 </section>
 <section class="wrap block" aria-labelledby="picks">
 <div class="section-head"><h2 id="picks"><i data-i="grid"></i>常用工程</h2><a class="more" href="projects.html">全部工程 <span id="project-count"></span><i data-i="chevron"></i></a></div>
@@ -49,6 +92,13 @@
 <a href="circuitjs/index.html"><b>CircuitJS 工作台</b><span>调元件，看波形</span></a>
 <a href="cadence-bridge/v2/web.html"><b>Cadence Bridge</b><span>对比运放 PVT 指标</span></a>
 <a href="PaperDB/index.html"><b>PaperDB 论文库</b><span>检索 JSSC 与 ISSCC 题录</span></a>
+</div>
+<div class="guide-links" role="navigation" aria-label="中英文使用指南">
+<b>中英文指南</b>
+<a href="files.html?dir=opencircuit-eda%2Fguides">OpenCircuit 设计与仿真</a>
+<a href="files.html?dir=ciciec%2Fguides">集创赛选题与企业资料</a>
+<a href="files.html?dir=skills%2Fguides">Skill 使用说明</a>
+<a href="files.html?dir=portal%2Fguides">网站与下载</a>
 </div>
 <div class="quicklinks">
 <a href="skills.html"><i data-i="code"></i><b>Skill 库</b><span>按用途查找与下载</span><i data-i="chevron"></i></a>

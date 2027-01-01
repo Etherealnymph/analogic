@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN" data-page="01">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模拟 IC 方向选择 · AnalogIC</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="reader.js"></script>
+<script defer src="live.js"></script>
+<link rel="stylesheet" href="speech.css">
+<script defer src="speech.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">跳到正文</a>
+<header><div class="bar">
+<a class="home" href="../../index.html#handbook">← AnalogIC</a>
+<a class="brand" href="index.html">模拟 IC 成长手册</a>
+<div class="narrator" role="group" aria-label="正文朗读">
+<button class="narrate" type="button">朗读正文</button>
+<button class="end-speech" type="button" hidden>停止</button>
+<select class="speech-rate" aria-label="朗读语速" title="朗读语速"><option value="0.75">0.75 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option><option value="1.75">1.75 倍</option><option value="2">2 倍</option></select>
+<select class="speech-voice" aria-label="本机中文语音" title="本机中文语音" hidden></select>
+<span class="speech-count" hidden></span>
+<span class="speech-message" role="status" hidden></span>
+</div>
+<button type="button" id="menu" aria-controls="chapters" aria-expanded="false">篇目</button>
+<a href="#top" class="up">回到页首 ↑</a>
+</div></header>
+<main>
+<nav id="chapters" aria-label="手册篇目"><a href="index.html">手册目录</a><b>课程与设计</b><a href="01.html" aria-current="page"><small>01</small>模拟 IC 方向选择</a><a href="02.html"><small>02</small>本科课程与实验训练</a><a href="03.html"><small>03</small>两级运放设计与仿真</a><a href="04.html"><small>04</small>读研与课题组选择</a><b>求职与入职</b><a href="05.html"><small>05</small>上海、深圳、北京模拟 IC 校招</a><a href="06.html"><small>06</small>校招岗位与薪资对照</a><a href="07.html"><small>07</small>模拟 IC 面试练习</a><a href="08.html"><small>08</small>劳动合同核对表</a><a href="09.html"><small>09</small>薪资与福利协商</a><a href="10.html"><small>10</small>入职与转岗</a><b>生活与选择</b><a href="11.html"><small>11</small>大学初恋与相处</a><a href="life.html">大二生活、AI 与家庭开支</a><a href="dialogue.html">五类沟通场景与网络风险</a><a href="years.html">普通家庭十年规划（2027—2036）</a><b>延伸阅读</b><a href="read-写给二十多岁的你——二十条人生建议.html">写给二十多岁的你——二十条人生建议</a><b>实验室</b><a href="experiments.html">前仿真实验选读</a><a href="模拟IC大二实战/从两码之差开始学模拟IC.html">SAR ADC 互动练习</a></nav>
+<div class="paper">
+<article id="article"><h1>模拟 IC 方向选择</h1><nav aria-label="本篇小节" class="contents"><a href="#s1">一、水温显示误差</a><a href="#s2">二、五组电路实验</a><a href="#s3">三、研究方向与岗位需求</a><a href="#s4">四、芯片订单与招聘</a><a href="#s5">五、自动化工具与设计判断</a><a href="#s6">六、五档迟滞比较器</a></nav>
+
+<h2 id="s1">一、水温显示误差</h2>
+<p>水温控制实验里，温度计一直指着同一格，屏幕上的末位数字却跳个不停。换一支探头，还是跳。下一步，你想把示波器接在哪儿？</p>
+<p>传感器把温度变成电信号，前端负责放大、滤波，模数转换器把它变成一串数，控制器再据此调节加热功率。旁边还有一组稳压电路给它们供电。</p>
+<p>几个人围着同一块板子，感兴趣的地方可能完全不同。</p>
+<ul>
+<li><strong>模拟 IC 设计。</strong> 把放大器拆到晶体管一级，看看哪对管子贡献的噪声最多。换尺寸、改偏置，各能改善多少？</li>
+<li><strong>混合信号设计。</strong> 读数跳了一格，采样、量化、时钟和数字校准各占多少？</li>
+<li><strong>应用工程或芯片验证。</strong> 拿示波器顺着板子查，电源、走线、参考电压和软件时序，先排除哪一个？</li>
+<li><strong>产品工程或量产测试开发。</strong> 一批样品只有几颗偶尔出错，怎样在有限的测试时间里把它们找出来？</li>
+<li><strong>模拟版图设计。</strong> 原理图没动，换了器件位置和走线，为什么两条本该对称的支路有了偏差？</li>
+</ul>
+<p>如果已经用单片机和 PCB 做过温控，下一次可以挑板上那颗现成的放大器，试着画出里面的输入级。读数据手册时觉得理所当然的“输入范围”，到这时就得自己一只管、一只管地算了。简历里也能说清楚，板子、芯片内部电路和测试分别做到了哪一步。</p>
+<h2 id="s2">二、五组电路实验</h2>
+<div aria-label="方向、芯片里的工作、适合怎样的兴趣、本科阶段的小试验" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">方向</th>
+<th style="text-align:center">芯片里的工作</th>
+<th style="text-align:center">适合怎样的兴趣</th>
+<th style="text-align:center">本科阶段的小试验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方向" style="text-align:center"><div class="cell">电源管理 PMIC</div></td>
+<td data-label="芯片里的工作" style="text-align:center"><div class="cell">基准、低压差稳压器 LDO、开关电源、充电管理</div></td>
+<td data-label="适合怎样的兴趣" style="text-align:center"><div class="cell">喜欢反馈、控制、瞬态和负载变化</div></td>
+<td data-label="本科阶段的小试验" style="text-align:center"><div class="cell">给稳压电路换负载，解释电压下冲和恢复时间</div></td>
+</tr>
+<tr>
+<td data-label="方向" style="text-align:center"><div class="cell">精密信号链与传感器</div></td>
+<td data-label="芯片里的工作" style="text-align:center"><div class="cell">运放、仪表放大器、传感器前端</div></td>
+<td data-label="适合怎样的兴趣" style="text-align:center"><div class="cell">能耐心查微小误差从哪儿来</div></td>
+<td data-label="本科阶段的小试验" style="text-align:center"><div class="cell">给一条温度采集链做失调、噪声和漂移预算</div></td>
+</tr>
+<tr>
+<td data-label="方向" style="text-align:center"><div class="cell">数据转换器</div></td>
+<td data-label="芯片里的工作" style="text-align:center"><div class="cell">ADC、DAC、采样开关、比较器、电容阵列</div></td>
+<td data-label="适合怎样的兴趣" style="text-align:center"><div class="cell">喜欢信号与系统、概率和电路一起用</div></td>
+<td data-label="本科阶段的小试验" style="text-align:center"><div class="cell">先用 Python 做逐次逼近 ADC 模型，再加失调和电容失配</div></td>
+</tr>
+<tr>
+<td data-label="方向" style="text-align:center"><div class="cell">时钟与高速接口</div></td>
+<td data-label="芯片里的工作" style="text-align:center"><div class="cell">PLL、振荡器、时钟恢复、收发前端</div></td>
+<td data-label="适合怎样的兴趣" style="text-align:center"><div class="cell">喜欢频域分析、时序、抖动与寄生效应</div></td>
+<td data-label="本科阶段的小试验" style="text-align:center"><div class="cell">搭一个行为级锁相环，比较带宽变化对锁定过程的影响</div></td>
+</tr>
+<tr>
+<td data-label="方向" style="text-align:center"><div class="cell">电机驱动与工业接口</div></td>
+<td data-label="芯片里的工作" style="text-align:center"><div class="cell">电流检测、栅极驱动、保护、隔离接口</div></td>
+<td data-label="适合怎样的兴趣" style="text-align:center"><div class="cell">想知道一颗芯片怎样与整机共同工作</div></td>
+<td data-label="本科阶段的小试验" style="text-align:center"><div class="cell">用仿真比较采样时刻变化对电流读数的影响</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>暂时拿不定主意，可以从精密信号链和电源管理里各选一个题目。同一颗运放，今天放在传感器后面做缓冲，明天放进稳压器做误差放大器，测试时关心的事就变了。如果学校恰好有老师愿意带你做 ADC 或时钟，跟着他做完一轮、有人帮你看图，也很值得。</p>
+<p>从<a href="https://www.southchip.com/" rel="noreferrer">南芯的产品目录</a>、<a href="https://www.novosns.com/" rel="noreferrer">纳芯微的产品与应用</a>各找一份数据手册，圈出典型值、保证范围和测试条件。尤其看看表格底下那行小字。有些数字只在规定的负载和温度下才有意义，抄进设计指标时别把条件丢了。</p>
+<h2 id="s3">三、研究方向与岗位需求</h2>
+<p>试着替一家已经有供应商的客户想一想，凭什么要换成你们的芯片？做消费电子充电，效率多一点、温升低一点，值不值得多花钱？做工业传感器，客户更在意出厂那天的误差，还是几年以后要不要重新校准？</p>
+<p>再问组里的工程师，客户说新板上读数不稳，这个问题最后会回到谁手里？要是设计者能跟着测，一路查到某条支路，还能在下一版验证自己的判断，这样的经历值得花时间。</p>
+<h2 id="s4">四、芯片订单与招聘</h2>
+<p>站在 2026 年底看，<a href="https://www.stats.gov.cn/zwfwck/sjfb/202610/t20261019_1965618.html" rel="noreferrer">前三季度国内生产总值同比增长 4.6%</a>。同年<a href="https://www.stats.gov.cn/zwfwck/sjfb/202612/t20261215_1966084.html" rel="noreferrer">前十一个月，社会消费品零售总额同比增长 1.0%，制造业投资下降 3.7%</a>。经济总量继续增长，消费增长偏慢，部分企业对扩张更谨慎。对我来说，最直接的风险是毕业那年，目标团队把原计划招聘的新人名额推迟了。</p>
+<p>一家公司的两个组，也可能一个刚立项，另一个还在等客户验收。读完财报，见到研发主管可以问得具体些。“这个名额是新项目加的人，还是原来的同事调走了？客户要是把验证推迟了，我来实习会接着做哪一块？”</p>
+<div aria-label="如果我在看这个方向、经济压力可能怎样传到岗位上、和团队核实的细节" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">如果我在看这个方向</th>
+<th style="text-align:center">经济压力可能怎样传到岗位上</th>
+<th style="text-align:center">和团队核实的细节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="如果我在看这个方向" style="text-align:center"><div class="cell">消费电子电源</div></td>
+<td data-label="经济压力可能怎样传到岗位上" style="text-align:center"><div class="cell">客户压价或推迟换代，原计划的新设计可能改为旧方案降本</div></td>
+<td data-label="和团队核实的细节" style="text-align:center"><div class="cell">新人会负责哪项改动？能看到改版后的成本和实测结果吗？</div></td>
+</tr>
+<tr>
+<td data-label="如果我在看这个方向" style="text-align:center"><div class="cell">汽车、工业信号链</div></td>
+<td data-label="经济压力可能怎样传到岗位上" style="text-align:center"><div class="cell">客户验证拉长，产品从样片到量产可能经历多次调整</div></td>
+<td data-label="和团队核实的细节" style="text-align:center"><div class="cell">现在处于送样、验证还是量产？客户反馈由谁带新人跟进？</div></td>
+</tr>
+<tr>
+<td data-label="如果我在看这个方向" style="text-align:center"><div class="cell">数据中心供电与高速接口</div></td>
+<td data-label="经济压力可能怎样传到岗位上" style="text-align:center"><div class="cell">总需求很热，团队仍可能只缺少数有特定经验的人</div></td>
+<td data-label="和团队核实的细节" style="text-align:center"><div class="cell">本届实际开放哪些校招岗位？哪些任务允许应届生独立做？</div></td>
+</tr>
+<tr>
+<td data-label="如果我在看这个方向" style="text-align:center"><div class="cell">小团队的新产品</div></td>
+<td data-label="经济压力可能怎样传到岗位上" style="text-align:center"><div class="cell">项目资金或客户变化，下一次流片时间可能后移</div></td>
+<td data-label="和团队核实的细节" style="text-align:center"><div class="cell">最近一次回片是什么时候？假如下次延后，新人还能学到什么？</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>比方说，两份实习都够付房租和生活费。一家名气大，工作是反复跑现成脚本。另一家愿意分个小模块给我，每周有人看图。我倾向于去第二家。可如果再问一句，才知道第一家跑的那批数据正好用来查量产异常，新人能跟着看样品，而第二家的设备还没到，那就得重新考虑。</p>
+<h2 id="s5">五、自动化工具与设计判断</h2>
+<p>公司减少招聘，未必先发一份裁员通知。原来做一个型号的人手，现在接了两个型号，或者有人走了，组里一直没招人补上。等到秋招，你看到的也许只是当年师兄投过的职位，今年没再挂出来。</p>
+<p><a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" rel="noreferrer">国际劳工组织 2025 年职业研究</a>讨论了哪些任务会受到影响，具体到某个设计组，新人名额还得向组里打听。<a href="https://www5.cadence.com/virtuoso_ai_studio_info.html" rel="noreferrer">Cadence 公布的 Virtuoso AI Studio 功能</a>已经涉及批量仿真、版图自动化、工艺迁移和设计优化。学校和公司各有自己的授权、模型和验证要求，实际用到哪一步也会有差别。</p>
+<p>作品里要是只有一页自动生成的曲线，面试官很难看出你做了什么。可以带上你检查它的办法。</p>
+<div aria-label="容易被工具加速的任务、面试时带上的记录" class="table" role="region" tabindex="0"><table class="normal">
+<thead>
+<tr>
+<th style="text-align:center">容易被工具加速的任务</th>
+<th style="text-align:center">面试时带上的记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="容易被工具加速的任务" style="text-align:center"><div class="cell">生成脚本，整理上百组结果</div></td>
+<td data-label="面试时带上的记录" style="text-align:center"><div class="cell">主动放进一次仿真失败、一处单位混用，检查脚本会不会把它们算成通过</div></td>
+</tr>
+<tr>
+<td data-label="容易被工具加速的任务" style="text-align:center"><div class="cell">给定目标后搜索晶体管尺寸</div></td>
+<td data-label="面试时带上的记录" style="text-align:center"><div class="cell">解释为什么把某项设为硬约束，换负载后最优解为什么会变</div></td>
+</tr>
+<tr>
+<td data-label="容易被工具加速的任务" style="text-align:center"><div class="cell">复用现有版图，自动完成部分布线</div></td>
+<td data-label="面试时带上的记录" style="text-align:center"><div class="cell">对照提取结果，找出哪个节点的寄生变化足以解释性能偏差</div></td>
+</tr>
+<tr>
+<td data-label="容易被工具加速的任务" style="text-align:center"><div class="cell">汇总数据手册和测试报告</div></td>
+<td data-label="面试时带上的记录" style="text-align:center"><div class="cell">找出一条漏读的脚注，说明它怎样改变验收条件</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>碰到已经用上这些工具的团队，值得多问一句。“上一届新人第一次参加送版评审，自己要为哪几项结果负责？”</p>
+<h2 id="s6">六、五档迟滞比较器</h2>
+<p>拿大创的五档迟滞比较器做个小实验。头一个下午先固定一档，分别画出输出为高和低时的反馈支路，猜哪只管子的变化会把两个门限一起推高。第二个下午换个位置，假设你就是用这套设备的人，在同一段有干扰的波形里找出误报、漏检，量一量干扰过去多久才能恢复。</p>
+<p>哪一天下午结束时，你还想多待半小时？如果惦记的是那只管子，去看看精密模拟或传感器前端。如果更想弄清比较器、采样和数字校准各能容许多大误差，数据转换与混合信号也许更合适。</p>
+<p>再从<a href="05.html">三城岗位表</a>挑两个感兴趣的岗位，各找一份相关产品手册。下次有人问为什么想来这个组，可以从手册里那条你最想亲自测一遍的指标讲起。</p>
+
+
+</article>
+<div class="source"><a data-disk="%E6%A8%A1%E6%8B%9FIC%E6%9C%AC%E7%A7%91%E7%94%9F%E6%8C%87%E5%8D%97/01-%E8%A1%8C%E4%B8%9A%E4%B8%8E%E6%96%B9%E5%90%91%E6%80%8E%E4%B9%88%E9%80%89.md" hidden download>本篇 Markdown</a><a href="#top">回到页首 ↑</a></div>
+<nav class="adjacent" aria-label="篇间导航"><a href="index.html"><small>上一篇</small>手册目录</a><a href="02.html"><small>下一篇</small>本科课程与实验训练</a></nav>
+</div>
+</main>
+</body>
+</html>
